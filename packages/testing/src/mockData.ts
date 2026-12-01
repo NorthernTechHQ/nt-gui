@@ -358,7 +358,7 @@ export const mockApiResponses = {
   },
   organization: {
     organization: {
-      id: '1',
+      id: '6afb62f48cfaf505efbbe6b7',
       addons: [],
       name: 'test',
       plan: 'os',
