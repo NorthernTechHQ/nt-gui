@@ -178,7 +178,7 @@ export const mockState = {
   intentId: 'testIntent',
   organization: {
     addons: [],
-    id: '1',
+    id: '6afb62f48cfaf505efbbe6b7',
     name: 'test',
     plan: 'os',
     trial: false
