@@ -192,6 +192,18 @@ export type DeviceLimitTenantPut = {
 };
 
 /**
+ * Tenant identifier
+ */
+export type TenantId = string;
+
+/**
+ * Device Identifier
+ *
+ * Must be a valid UUID or bson ObjectId (legacy)
+ */
+export type DeviceId = string;
+
+/**
  * Identifier consisting of up to 256 characters from the set
  * `[A-Za-z0-9._-]`.
  *
@@ -3842,12 +3854,12 @@ export type CardSetupData = {
 };
 
 export type AddressUpdate = {
-  country?: string;
-  state?: string;
-  city?: string;
-  postal_code?: string;
-  line1?: string;
-  line2?: string;
+  country?: Name;
+  state?: Name;
+  city?: Name;
+  postal_code?: Name;
+  line1?: Name;
+  line2?: Name;
 };
 
 export type Address = AddressUpdate & unknown;
@@ -3860,11 +3872,11 @@ export type BillingProfile = {
   /**
    * The customer's email address.
    */
-  email: string;
+  email: Email;
   /**
    * The customer's full name or business name.
    */
-  name: string;
+  name: Name;
   /**
    * The customer's phone number.
    */
@@ -3878,7 +3890,7 @@ export type BillingProfile = {
     /**
      * Name of the recipient.
      */
-    name?: string;
+    name?: Name;
     /**
      * Phone number of the recipient (including extension).
      */
@@ -3894,11 +3906,11 @@ export type BillingProfileUpdate = {
   /**
    * The customer's email address.
    */
-  email?: string;
+  email?: Email;
   /**
    * The customer's full name or business name.
    */
-  name?: string;
+  name?: Name;
   /**
    * The customer's phone number.
    */
@@ -3912,7 +3924,7 @@ export type BillingProfileUpdate = {
     /**
      * Name of the recipient.
      */
-    name?: string;
+    name?: Name;
     /**
      * Phone number of the recipient (including extension).
      */
@@ -4035,11 +4047,11 @@ export type SupportRequest = {
   /**
    * Message subject.
    */
-  subject: string;
+  subject: Name;
   /**
    * Message body.
    */
-  body: string;
+  body: Text;
 };
 
 /**
@@ -4054,16 +4066,16 @@ export type NewTenantTypeManagement = {
   /**
    * Name of the tenant.
    */
-  name?: string;
+  name?: Name;
   admin?: {
     /**
      * Email address of the admin user
      */
-    email?: string;
+    email?: Email;
     /**
      * Password of the admin user, must be provided if not using SSO
      */
-    password?: string;
+    password?: Name;
     /**
      * Alternative SSO login schemes, must be provided if password is empty
      */
@@ -4079,11 +4091,11 @@ export type NewTenantTypeManagement = {
     /**
      * Email address of an existing user to be added to the newly created tenant
      */
-    email?: string;
+    email?: Email;
     /**
      * Role of the user to be added
      */
-    role?: string;
+    role?: Identifier;
   }>;
   /**
    * Device limit of standard devices for the tenant.
@@ -4106,7 +4118,7 @@ export type NewTenantTypeManagement = {
  * Cancellation request of a tenant account.
  */
 export type CancelRequest = {
-  reason: string;
+  reason: Text;
 };
 
 /**
@@ -4121,7 +4133,7 @@ export type UpdateChildTenant = {
   /**
    * Name of the tenant.
    */
-  name?: string;
+  name?: Name;
   device_limit?: number;
   device_limits?: DeviceLimitsPut;
 };
@@ -4139,7 +4151,7 @@ export type DeviceLimitsPut = {
  * Device limit.
  */
 export type DeviceLimitPut = {
-  Name: string;
+  Name: Name;
   value: number;
 };
 
@@ -4147,11 +4159,11 @@ export type DeviceLimitPut = {
  * Plan/add-on change request of a tenant account.
  */
 export type PlanChangeRequest = {
-  current_plan?: string;
-  requested_plan?: string;
-  current_addons?: string;
-  requested_addons?: string;
-  user_message?: string;
+  current_plan?: Name;
+  requested_plan?: Name;
+  current_addons?: Name;
+  requested_addons?: Name;
+  user_message?: Text;
 };
 
 /**
@@ -4331,12 +4343,12 @@ export type Plan = {
    * Unique name of the plan.
    *
    */
-  name: string;
+  name: Name;
   /**
    * Short information about the plan.
    *
    */
-  display_name: string;
+  display_name: Name;
   features: Features;
 };
 
@@ -4463,7 +4475,7 @@ export type PersonalAccessTokenRequest = {
   /**
    * Name of a token.
    */
-  name: string;
+  name: Name;
   /**
    * Expiration time in seconds (maximum one year - 31536000s).
    * If you omit it or set it to zero, the Personal Access Token will never expire.
@@ -4483,7 +4495,7 @@ export type PersonalAccessToken = {
   /**
    * Name of a token.
    */
-  name: string;
+  name: Name;
   /**
    * Date of last usage of a token. The accuracy is 5 minutes.
    *
@@ -15600,17 +15612,17 @@ export type CreateNewTenantResponses = {
 export type SignUpData = {
   body: {
     /**
-     * Organization name (ASCII characters only, max 100 characters)
+     * Organization name
      */
-    organization: string;
+    organization: Name;
     /**
      * Email address (ASCII characters only)
      */
-    email: string;
+    email: Email;
     /**
      * Password
      */
-    password: string;
+    password: Name;
     /**
      * reCAPTCHA response
      */
@@ -15618,7 +15630,7 @@ export type SignUpData = {
     /**
      * customer name
      */
-    name?: string;
+    name?: Name;
     subscription_type?: 'trial' | 'azure';
     /**
      * Subscription token is used to resolve the externally managed
@@ -15632,7 +15644,7 @@ export type SignUpData = {
     /**
      * Campaign
      */
-    campaign?: string;
+    campaign?: Identifier;
     /**
      * captcha timestamp
      */
@@ -15681,17 +15693,17 @@ export type SignUpResponses = {
 export type CreateTrialAccountData = {
   body: {
     /**
-     * Organization name (ASCII characters only, max 100 characters)
+     * Organization name
      */
-    organization: string;
+    organization: Name;
     /**
      * Email address (ASCII characters only)
      */
-    email: string;
+    email: Email;
     /**
      * Password
      */
-    password: string;
+    password: Name;
     /**
      * reCAPTCHA response
      */
@@ -15699,7 +15711,7 @@ export type CreateTrialAccountData = {
     /**
      * customer name
      */
-    name?: string;
+    name?: Name;
     /**
      * customer plan
      */
@@ -15711,7 +15723,7 @@ export type CreateTrialAccountData = {
     /**
      * Campaign
      */
-    campaign?: string;
+    campaign?: Identifier;
     /**
      * captcha timestamp
      */
@@ -15840,7 +15852,7 @@ export type DeleteInactiveAccountData = {
     /**
      * Tenant ID.
      */
-    id: string;
+    id: ObjectId;
   };
   query?: never;
   url: '/api/management/v2/tenantadm/tenants/{id}';
@@ -15884,7 +15896,7 @@ export type CancelAccountData = {
     /**
      * Tenant ID.
      */
-    id: string;
+    id: ObjectId;
   };
   query?: never;
   url: '/api/management/v2/tenantadm/tenants/{id}/cancel';
@@ -15933,7 +15945,7 @@ export type UpdateChildTenantData = {
     /**
      * Tenant ID.
      */
-    id: string;
+    id: ObjectId;
   };
   query?: never;
   url: '/api/management/v2/tenantadm/tenants/{id}/child';
@@ -15976,7 +15988,7 @@ export type UpdatePlanData = {
     /**
      * Tenant ID.
      */
-    id: string;
+    id: ObjectId;
   };
   query?: never;
   url: '/api/management/v2/tenantadm/tenants/{id}/plan';
@@ -16022,7 +16034,7 @@ export type InitTenantRemovalData = {
     /**
      * Tenant ID.
      */
-    id: string;
+    id: ObjectId;
   };
   query?: never;
   url: '/api/management/v2/tenantadm/tenants/{id}/remove/start';
@@ -16062,7 +16074,7 @@ export type ActivateAccountData = {
     /**
      * Tenant ID.
      */
-    id: string;
+    id: ObjectId;
   };
   query?: never;
   url: '/api/management/v2/tenantadm/tenants/{id}/status';
@@ -16406,7 +16418,7 @@ export type ListUsersInternalData = {
     /**
      * Tenant ID.
      */
-    tenant_id: string;
+    tenant_id: ObjectId;
   };
   query?: {
     /**
@@ -16556,7 +16568,7 @@ export type DeleteUserInternalData = {
     /**
      * Tenant ID.
      */
-    tenant_id: string;
+    tenant_id: ObjectId;
     /**
      * User ID.
      */
@@ -16595,7 +16607,7 @@ export type RevokeUserTokensData = {
     /**
      * Tenant ID.
      */
-    tenant_id: string;
+    tenant_id: ObjectId;
     /**
      * User ID.
      */
