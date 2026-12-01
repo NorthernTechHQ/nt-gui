@@ -10889,20 +10889,23 @@ paths:
               type: object
               properties:
                 organization:
-                  type: string
-                  description: Organization name (ASCII characters only, max 100 characters)
+                  allOf:
+                    - $ref: '#/components/schemas/Name'
+                  description: Organization name
                 email:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Email'
                   description: Email address (ASCII characters only)
-                  format: email
                 password:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Name'
                   description: Password
                 g-recaptcha-response:
                   type: string
                   description: reCAPTCHA response
                 name:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Name'
                   description: customer name
                 subscription_type:
                   type: string
@@ -10919,7 +10922,8 @@ paths:
                   type: boolean
                   description: User has opted in to marketing communications
                 campaign:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Identifier'
                   description: Campaign
                 ts:
                   type: integer
@@ -10978,20 +10982,23 @@ paths:
               type: object
               properties:
                 organization:
-                  type: string
-                  description: Organization name (ASCII characters only, max 100 characters)
+                  allOf:
+                    - $ref: '#/components/schemas/Name'
+                  description: Organization name
                 email:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Email'
                   description: Email address (ASCII characters only)
-                  format: email
                 password:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Name'
                   description: Password
                 g-recaptcha-response:
                   type: string
                   description: reCAPTCHA response
                 name:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Name'
                   description: customer name
                 plan:
                   type: string
@@ -11005,7 +11012,8 @@ paths:
                   type: boolean
                   description: User has opted in to marketing communications.
                 campaign:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Identifier'
                   description: Campaign
                 ts:
                   type: integer
@@ -11021,20 +11029,23 @@ paths:
               type: object
               properties:
                 organization:
-                  type: string
-                  description: Organization name (ASCII characters only, max 100 characters)
+                  allOf:
+                    - $ref: '#/components/schemas/Name'
+                  description: Organization name
                 email:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Email'
                   description: Email address (ASCII characters only)
-                  format: email
                 password:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Name'
                   description: Password
                 g-recaptcha-response:
                   type: string
                   description: reCAPTCHA response
                 name:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Name'
                   description: customer name
                 plan:
                   type: string
@@ -11048,7 +11059,8 @@ paths:
                   type: boolean
                   description: User has opted in to marketing communications.
                 campaign:
-                  type: string
+                  allOf:
+                    - $ref: '#/components/schemas/Identifier'
                   description: Campaign
                 ts:
                   type: integer
@@ -11174,7 +11186,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       responses:
         '204':
           description: Tenant removed.
@@ -11212,7 +11224,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       requestBody:
         description: Cancellation request
         content:
@@ -11258,7 +11270,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       requestBody:
         description: Updated Tenant
         content:
@@ -11302,7 +11314,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       requestBody:
         description: Plan change request
         content:
@@ -11350,7 +11362,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       responses:
         '202':
           description: Request to cancel the tenant upgrade was accepted
@@ -11383,7 +11395,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       requestBody:
         description: Target suspension status
         content:
@@ -11696,7 +11708,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
         - name: id
           in: query
           description: |
@@ -11839,7 +11851,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
         - name: user_id
           in: path
           description: User ID.
@@ -11871,7 +11883,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
         - name: user_id
           in: query
           description: User ID.
@@ -14945,6 +14957,21 @@ components:
       example:
         name: max_micro_devices
         value: 1024
+    TenantID:
+      type: string
+      description: Tenant identifier
+      pattern: ^([0-9a-fA-F]{24}|)$
+      maxLength: 24
+      example: 6afb62f48cfaf505efbbe6b7
+    DeviceID:
+      type: string
+      description: |-
+        Device Identifier
+
+        Must be a valid UUID or bson ObjectId (legacy)
+      pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9a-fA-F]{24})$
+      minLength: 24
+      maxLength: 36
     Identifier:
       description: |
         Identifier consisting of up to 256 characters from the set
@@ -14973,8 +15000,8 @@ components:
       pattern: ^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]*$
     Email:
       description: |
-        A valid ASCII-only email address. 
-        Must be between 6 and 254 characters in length and conform 
+        A valid ASCII-only email address.
+        Must be between 6 and 254 characters in length and conform
         to standard email formatting (W3C HTML5 / RFC 5322).
       type: string
       format: email
@@ -20423,17 +20450,17 @@ components:
       type: object
       properties:
         country:
-          type: string
+          $ref: '#/components/schemas/Name'
         state:
-          type: string
+          $ref: '#/components/schemas/Name'
         city:
-          type: string
+          $ref: '#/components/schemas/Name'
         postal_code:
-          type: string
+          $ref: '#/components/schemas/Name'
         line1:
-          type: string
+          $ref: '#/components/schemas/Name'
         line2:
-          type: string
+          $ref: '#/components/schemas/Name'
     Address:
       allOf:
         - $ref: '#/components/schemas/AddressUpdate'
@@ -20451,11 +20478,13 @@ components:
       type: object
       properties:
         email:
-          type: string
           description: The customer's email address.
+          allOf:
+            - $ref: '#/components/schemas/Email'
         name:
-          type: string
           description: The customer's full name or business name.
+          allOf:
+            - $ref: '#/components/schemas/Name'
         phone:
           type: string
           description: The customer's phone number.
@@ -20468,7 +20497,8 @@ components:
           type: object
           properties:
             name:
-              type: string
+              allOf:
+                - $ref: '#/components/schemas/Name'
               description: Name of the recipient.
             phone:
               type: string
@@ -20486,10 +20516,12 @@ components:
       type: object
       properties:
         email:
-          type: string
+          allOf:
+            - $ref: '#/components/schemas/Email'
           description: The customer's email address.
         name:
-          type: string
+          allOf:
+            - $ref: '#/components/schemas/Name'
           description: The customer's full name or business name.
         phone:
           type: string
@@ -20503,7 +20535,8 @@ components:
           type: object
           properties:
             name:
-              type: string
+              allOf:
+                - $ref: '#/components/schemas/Name'
               description: Name of the recipient.
             phone:
               type: string
@@ -20665,10 +20698,12 @@ components:
       type: object
       properties:
         subject:
-          type: string
+          allOf:
+            - $ref: '#/components/schemas/Name'
           description: Message subject.
         body:
-          type: string
+          allOf:
+            - $ref: '#/components/schemas/Text'
           description: Message body.
       description: Contact support request.
       example:
@@ -20678,16 +20713,19 @@ components:
       type: object
       properties:
         name:
-          type: string
+          allOf:
+            - $ref: '#/components/schemas/Name'
           description: Name of the tenant.
         admin:
           type: object
           properties:
             email:
-              type: string
+              allOf:
+                - $ref: '#/components/schemas/Email'
               description: Email address of the admin user
             password:
-              type: string
+              allOf:
+                - $ref: '#/components/schemas/Name'
               description: Password of the admin user, must be provided if not using SSO
             login:
               type: object
@@ -20702,10 +20740,12 @@ components:
             type: object
             properties:
               email:
-                type: string
+                allOf:
+                  - $ref: '#/components/schemas/Email'
                 description: Email address of an existing user to be added to the newly created tenant
               role:
-                type: string
+                allOf:
+                  - $ref: '#/components/schemas/Identifier'
                 description: Role of the user to be added
         device_limit:
           type: integer
@@ -20732,7 +20772,7 @@ components:
       type: object
       properties:
         reason:
-          type: string
+          $ref: '#/components/schemas/Text'
       description: Cancellation request of a tenant account.
       example:
         reason: Reason for cancelling the tenant
@@ -20740,7 +20780,8 @@ components:
       type: object
       properties:
         name:
-          type: string
+          allOf:
+            - $ref: '#/components/schemas/Name'
           description: Name of the tenant.
         device_limit:
           type: integer
@@ -20767,7 +20808,7 @@ components:
       type: object
       properties:
         Name:
-          type: string
+          $ref: '#/components/schemas/Name'
         value:
           type: integer
       required:
@@ -20780,15 +20821,15 @@ components:
       type: object
       properties:
         current_plan:
-          type: string
+          $ref: '#/components/schemas/Name'
         requested_plan:
-          type: string
+          $ref: '#/components/schemas/Name'
         current_addons:
-          type: string
+          $ref: '#/components/schemas/Name'
         requested_addons:
-          type: string
+          $ref: '#/components/schemas/Name'
         user_message:
-          type: string
+          $ref: '#/components/schemas/Text'
       description: Plan/add-on change request of a tenant account.
       example:
         current_plan: Professional
@@ -21053,13 +21094,15 @@ components:
       type: object
       properties:
         name:
-          type: string
           description: |
             Unique name of the plan.
+          allOf:
+            - $ref: '#/components/schemas/Name'
         display_name:
-          type: string
           description: |
             Short information about the plan.
+          allOf:
+            - $ref: '#/components/schemas/Name'
         features:
           $ref: '#/components/schemas/Features'
       description: Plan descriptor.
@@ -21240,8 +21283,9 @@ components:
       type: object
       properties:
         name:
-          type: string
           description: Name of a token.
+          allOf:
+            - $ref: '#/components/schemas/Name'
         expires_in:
           type: integer
           description: |
@@ -21263,8 +21307,9 @@ components:
           type: string
           description: Token identifier.
         name:
-          type: string
           description: Name of a token.
+          allOf:
+            - $ref: '#/components/schemas/Name'
         last_used:
           type: string
           description: |
