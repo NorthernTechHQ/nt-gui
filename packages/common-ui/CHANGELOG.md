@@ -1,13 +1,42 @@
 ---
-## [0.11.1](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/common-ui-0.11.0...@northern.tech/common-ui-0.11.1) (2026-11-03)
+## 0.11.2 - 2026-12-02
 
 
-### Bug Fixes
 
-* **common-ui:** add critical variant for ConfirmModal ([3b98f1e](https://github.com/NorthernTechHQ/nt-gui/commit/3b98f1e4a43bc60b98efdbbf22a122f2d76a463b))
-* **common-ui:** add critical variant for ConfirmModal ([e7c1e27](https://github.com/NorthernTechHQ/nt-gui/commit/e7c1e274e6106e0eecbd2be1559684dbec733591))
+### Bug fixes
 
-## 0.11.0 - 2026-10-27
+#### store
+
+- Eased docstips typing for consumers ([94d3b8e](https://github.com/NorthernTechHQ/nt-gui/commit/94d3b8e010d8a6a09868e7077ee9b1359e866c74)) by @mzedel
+
+### Dependency updates
+
+#### deps
+
+- Update dependency jsdom to v31 ([539f1d1](https://github.com/NorthernTechHQ/nt-gui/commit/539f1d1f68474197460286d410c6844214bc7c0f)) by @renovate-ring[bot]
+- Update development-dependencies ([7315b30](https://github.com/NorthernTechHQ/nt-gui/commit/7315b30678b1288e4625230b9cd7e42fb3229dae)) by @renovate-ring[bot]
+- Update dependency @testing-library/jest-dom to v8 ([417052c](https://github.com/NorthernTechHQ/nt-gui/commit/417052c4485028f0551a595c73266e5deecdf524)) by @renovate-ring[bot]
+- Update dependency monaco-editor to ^0.58.0 ([071c84f](https://github.com/NorthernTechHQ/nt-gui/commit/071c84fd3b537eea1bb64db0e72bf1db4883c887)) by @renovate-ring[bot]
+
+- Bumped typescript to v7 to speed up checks ([6256a74](https://github.com/NorthernTechHQ/nt-gui/commit/6256a74bf75b85eb66954b577006a3791872434a)) by @mzedel
+## @northern.tech/common-ui-0.11.1 - 2026-11-03
+
+
+
+### Bug fixes
+
+#### common-ui
+
+- Add critical variant for ConfirmModal ([MEN-10308](https://northerntech.atlassian.net/browse/MEN-10308)) ([e7c1e27](https://github.com/NorthernTechHQ/nt-gui/commit/e7c1e274e6106e0eecbd2be1559684dbec733591)) by @mineralsfree
+
+---
+### All tickets resolved in this release
+
+| Ticket |
+|---|
+| [MEN-10308](https://northerntech.atlassian.net/browse/MEN-10308) |
+
+## @northern.tech/common-ui-0.11.0 - 2026-10-27
 
 
 
