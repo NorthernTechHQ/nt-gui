@@ -1999,7 +1999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TenantNew'
+              $ref: '#/components/schemas/ProvisionTenant'
         description: New tenant descriptor.
         required: true
       responses:
@@ -5627,7 +5627,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TenantNew'
+              $ref: '#/components/schemas/ProvisionTenant'
       responses:
         '201':
           description: Tenant was successfully provisioned.
@@ -6594,7 +6594,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TenantNew'
+              $ref: '#/components/schemas/ProvisionTenant'
       responses:
         '201':
           description: Tenant initialized successfully.
@@ -7880,7 +7880,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TenantNew'
+              $ref: '#/components/schemas/ProvisionTenant'
         required: true
       responses:
         '201':
@@ -9484,7 +9484,7 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant the device belongs to.
       requestBody:
@@ -9516,7 +9516,7 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant to remove.
       responses:
@@ -9574,13 +9574,13 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant the device belongs to.
         - in: path
           name: deviceId
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: ID of the target device.
       responses:
@@ -9598,7 +9598,7 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant the device belongs to.
         - in: path
@@ -9775,7 +9775,7 @@ paths:
         - name: deviceId
           in: path
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: The unique ID of the device.
       responses:
@@ -9805,7 +9805,7 @@ paths:
         - name: deviceId
           in: path
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: The unique ID of the device.
       responses:
@@ -9838,13 +9838,14 @@ paths:
         - name: deviceId
           in: path
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: The unique ID of the device.
         - name: integrationId
           in: path
           schema:
             type: string
+            format: uuid
           required: true
           description: The unique ID of the integration.
       requestBody:
@@ -9881,13 +9882,14 @@ paths:
         - name: deviceId
           in: path
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: The unique ID of the device.
         - name: integrationId
           in: path
           schema:
             type: string
+            format: uuid
           required: true
           description: The unique ID of the integration.
       responses:
@@ -11627,7 +11629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TenantNew'
+              $ref: '#/components/schemas/ProvisionTenant'
         required: true
       responses:
         '201':
@@ -11649,7 +11651,7 @@ paths:
           description: Tenant ID to assign the SSO to.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       requestBody:
         description: Existing tenant ID to get the SSO configuration from.
         content:
@@ -11682,7 +11684,7 @@ paths:
           description: Tenant ID to delete.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       responses:
         '204':
           description: The tenant data was successfully deleted.
@@ -11814,7 +11816,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
         - name: device_id
           in: path
           description: Device ID.
@@ -11910,7 +11912,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       responses:
         '200':
           description: Successful response.
@@ -11933,7 +11935,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       requestBody:
         content:
           application/json:
@@ -11978,7 +11980,7 @@ paths:
           description: Tenant ID.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       responses:
         '200':
           description: Successful response - a plan information is returned.
@@ -14470,14 +14472,14 @@ paths:
             type: string
       requestBody:
         description: Contains the definition of the job to be started.
-        required: true
         content:
           application/json:
             schema:
               type: array
               items:
                 type: object
-                additionalProperties: {}
+                additionalProperties: true
+        required: true
       responses:
         '201':
           description: Workflows created successfully
@@ -14666,7 +14668,7 @@ components:
     JobStatus:
       example:
         workflowName: workflowName
-        id: id
+        id: 3ab02315-6f53-44ff-bdd4-b58f46769c7d
         inputParameters:
           - name: key
             value: parameter
@@ -14710,9 +14712,9 @@ components:
         status: status
       properties:
         id:
-          type: string
+          $ref: '#/components/schemas/Identifier'
         workflowName:
-          type: string
+          $ref: '#/components/schemas/Name'
         inputParameters:
           items:
             $ref: '#/components/schemas/InputParameter'
@@ -14730,7 +14732,7 @@ components:
         value: parameter
       properties:
         name:
-          type: string
+          $ref: '#/components/schemas/Name'
         value:
           type: string
       required:
@@ -14816,12 +14818,11 @@ components:
         body:
           type: string
       type: object
-    TenantNew:
+    ProvisionTenant:
       type: object
       properties:
         tenant_id:
-          type: string
-          description: ID of new tenant.
+          $ref: '#/components/schemas/TenantID'
       required:
         - tenant_id
     SourceTenant:
@@ -14845,11 +14846,14 @@ components:
       description: AuthSet describes the identity a device uses to authenticate with the Mender server.
       properties:
         id:
-          type: string
-          description: The unique ID of the authentication set.
+          allOf:
+            - $ref: '#/components/schemas/DeviceID'
+            - description: |-
+                AuthSet Identifier
+
+                Must be a valid UUID or bson ObjectId (legacy)
         device_id:
-          type: string
-          description: The unique ID of the device the authentication set belongs.
+          $ref: '#/components/schemas/DeviceID'
         identity_data:
           $ref: '#/components/schemas/IdentityData'
         pubkey:
@@ -14873,9 +14877,7 @@ components:
       type: object
       properties:
         device_id:
-          type: string
-          format: uuid
-          description: ID of the new device.
+          $ref: '#/components/schemas/DeviceID'
       required:
         - device_id
     TenantLimit:
@@ -15771,10 +15773,9 @@ components:
           description: List of user roles.
           items:
             title: ListOfRoles
-            type: string
             description: Role name
-            maxLength: 256
-            pattern: ^[A-Za-z0-9._-]+$
+            allOf:
+              - $ref: '#/components/schemas/Identifier'
         send_reset_password:
           type: boolean
           description: Flag indicating whether to trigger password reset on user creation.
@@ -15784,13 +15785,17 @@ components:
           items:
             $ref: '#/components/schemas/SsoObject'
         tenant_id:
-          type: string
           description: Tenant identifier of a tenant, user will log in to by default.
+          anyOf:
+            - $ref: '#/components/schemas/ObjectId'
+            - type: string
+              maxLength: 0
         tenant_ids:
           type: array
+          minItems: 0
           description: List of tenant Ids user can login to.
           items:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       description: User descriptor.
       example:
         email: user@acme.com
@@ -15804,11 +15809,13 @@ components:
       type: object
       properties:
         id:
-          type: string
           description: Tenant identifier.
+          allOf:
+            - $ref: '#/components/schemas/ObjectId'
         name:
-          type: string
           description: Tenant name.
+          allOf:
+            - $ref: '#/components/schemas/Name'
     DeviceArtifact:
       description: Detailed artifact.
       example:
@@ -19975,8 +19982,7 @@ components:
         credentials:
           $ref: '#/components/schemas/Credentials'
         description:
-          type: string
-          description: A short human readable description (max 1024 characters).
+          $ref: '#/components/schemas/Text'
         scopes:
           type: array
           items:
@@ -20881,10 +20887,9 @@ components:
       type: object
       properties:
         name:
-          type: string
           description: Permission set name.
-          pattern: ^[a-zA-Z0-9._-]+$
-          maxLength: 256
+          allOf:
+            - $ref: '#/components/schemas/Name'
         scope:
           $ref: '#/components/schemas/PermissionSetScope'
     PermissionSetScope:
@@ -20936,13 +20941,14 @@ components:
       type: object
       properties:
         tenant_id:
-          type: string
           description: Tenant identifier of a tenant, user will log in to by default.
+          allOf:
+            - $ref: '#/components/schemas/ObjectId'
         tenant_ids:
           type: array
           description: List of tenant Ids user can login to.
           items:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
     TenantsIdName:
       type: array
       items:
@@ -21177,8 +21183,9 @@ components:
             type: string
             description: tenant ids
         role:
-          type: string
           description: 'Optional RBAC role name to assign to the user. Defaults to: RBAC_ROLE_OBSERVER.'
+          allOf:
+            - $ref: '#/components/schemas/Identifier'
       description: Tenant ids data.
       example:
         tenant_ids:
@@ -21216,10 +21223,9 @@ components:
           description: 'Optional RBAC roles to assign to the user. Defaults to: RBAC_ROLE_PERMIT_ALL.'
           items:
             title: ListOfRoles
-            type: string
             description: Role name
-            maxLength: 256
-            pattern: ^[A-Za-z0-9._-]+$
+            allOf:
+              - $ref: '#/components/schemas/Identifier'
         send_reset_password:
           type: boolean
           description: Flag indicating whether to trigger password reset on user creation.
@@ -21238,10 +21244,9 @@ components:
           description: List of roles for the user. If not provided existing roles are kept.
           items:
             title: ListOfRoles
-            type: string
             description: Role name
-            maxLength: 256
-            pattern: ^[A-Za-z0-9._-]+$
+            allOf:
+              - $ref: '#/components/schemas/Identifier'
       description: Update user information.
       example:
         roles:
@@ -21430,11 +21435,13 @@ components:
       type: object
       properties:
         name:
-          type: string
           description: A unique name.
+          allOf:
+            - $ref: '#/components/schemas/Name'
         description:
-          type: string
           description: Description of the role, as shown in the UI.
+          allOf:
+            - $ref: '#/components/schemas/Text'
         permissions:
           type: array
           items:
@@ -21517,13 +21524,13 @@ components:
       type: object
       properties:
         name:
-          type: string
           description: A unique name.
-          pattern: ^[A-Za-z0-9._-]+$
-          maxLength: 256
+          allOf:
+            - $ref: '#/components/schemas/Identifier'
         description:
-          type: string
           description: Description of the role, as shown in the UI.
+          allOf:
+            - $ref: '#/components/schemas/Text'
         permissions:
           type: array
           items:
@@ -21553,17 +21560,17 @@ components:
       type: object
       properties:
         name:
-          type: string
           description: A unique name.
-          maxLength: 256
-          pattern: ^[A-Za-z0-9._-]+$
+          allOf:
+            - $ref: '#/components/schemas/Identifier'
         action:
           type: string
         object:
           type: string
         description:
-          type: string
           description: Description of the permission set.
+          allOf:
+            - $ref: '#/components/schemas/Text'
         permissions:
           type: array
           items:
@@ -21582,9 +21589,9 @@ components:
           minimum: 1
           maximum: 5
         message:
-          type: string
           description: Optional feedback from the user.
-          maxLength: 2000
+          allOf:
+            - $ref: '#/components/schemas/Text'
       description: General product feedback
     FeedbackAI:
       required:
