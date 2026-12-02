@@ -158,7 +158,7 @@ export const useSession = ({ onClose, onHealthCheckFailed, onMessageReceived, on
       setSessionId(undefined);
       cookies.set('JWT', token, { path: '/', secure: true, sameSite: 'strict', maxAge: 5 });
       try {
-        socketRef.current = new WebSocket(uri, 'wss');
+        socketRef.current = new WebSocket(uri);
       } catch (error) {
         console.log(error);
       }
