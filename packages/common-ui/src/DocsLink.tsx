@@ -60,12 +60,6 @@ const useStyles = makeStyles()(theme => ({
   }
 }));
 
-export interface DocsTip {
-  content?: ReactNode;
-  id: string;
-  path: string;
-}
-
 const docsTips = {
   deltaArtifacts: { id: 'deltaArtifacts', path: 'artifact-creation/server-side-generation-of-delta-artifacts' },
   deviceConfig: { id: 'deviceConfig', path: 'add-ons/configure' },
@@ -79,11 +73,17 @@ const docsTips = {
   pausedDeployments: { id: 'pausedDeployments', path: 'overview/customize-the-update-process#synchronized-updates' },
   retryDeployments: { id: 'retryDeployments', path: 'overview/deployment' },
   releases: { id: 'releases', path: 'overview/artifact' }
-};
+} as const;
 
 export type DocsTipId = keyof typeof docsTips;
 
-export const DOCSTIPS: Record<string, DocsTip> = docsTips;
+export interface DocsTip {
+  content?: ReactNode;
+  id: DocsTipId;
+  path: string;
+}
+
+export const DOCSTIPS: Record<DocsTipId, DocsTip> = docsTips;
 
 export interface DocsTooltipProps {
   [key: string]: unknown;
