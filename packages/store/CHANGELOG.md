@@ -1,5 +1,14 @@
 ---
-## 0.51.2 - 2026-11-30
+## 0.51.3 - 2026-12-02
+
+
+
+### Bug fixes
+
+#### store
+
+- Point deviceconnect socket straight to a secure connection to help include auth cookie ([1a7d9af](https://github.com/NorthernTechHQ/nt-gui/commit/1a7d9afa880ed36254faacc33a7646614132e1f9)) by @mzedel
+## @northern.tech/store-0.51.2 - 2026-11-30
 
 
 
