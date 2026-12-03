@@ -12,14 +12,14 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import { defaultState, render } from '@/testUtils';
-import { undefineds } from '@northern.tech/testing/mockData';
+import { defaultDeviceId, undefineds } from '@northern.tech/testing/mockData';
 import { describe, expect, it } from 'vitest';
 
 import { LastChangedNote } from './LastChangedNote';
 
 describe('LastChangedNote Component', () => {
   it('renders correctly', async () => {
-    const { baseElement } = render(<LastChangedNote updateTime={defaultState.devices.byId.a1.updated_ts} />);
+    const { baseElement } = render(<LastChangedNote updateTime={defaultState.devices.byId[defaultDeviceId].updated_ts} />);
     const view = baseElement.firstChild?.firstChild as HTMLElement;
     expect(view).toMatchSnapshot();
     expect(view).toEqual(expect.not.stringMatching(undefineds));

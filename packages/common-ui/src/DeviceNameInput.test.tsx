@@ -12,7 +12,7 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import { defaultState, render } from '@/testUtils';
-import { undefineds } from '@northern.tech/testing/mockData';
+import { defaultDeviceId, undefineds } from '@northern.tech/testing/mockData';
 import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -21,7 +21,7 @@ import DeviceNameInput from './DeviceNameInput';
 
 describe('DeviceNameInput Component', () => {
   it('renders correctly', async () => {
-    const { baseElement } = render(<DeviceNameInput device={defaultState.devices.byId.a1} isHovered />);
+    const { baseElement } = render(<DeviceNameInput device={defaultState.devices.byId[defaultDeviceId]} isHovered />);
     const view = baseElement.firstChild?.firstChild as HTMLElement;
     expect(view).toMatchSnapshot();
     expect(view).toEqual(expect.not.stringMatching(undefineds));
@@ -29,7 +29,7 @@ describe('DeviceNameInput Component', () => {
 
   it('works as intended', async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
-    const ui = <DeviceNameInput device={{ ...defaultState.devices.byId.a1, tags: { name: 'testname' } }} isHovered />;
+    const ui = <DeviceNameInput device={{ ...defaultState.devices.byId[defaultDeviceId], tags: { name: 'testname' } }} isHovered />;
     const { rerender, store } = render(ui);
     expect(screen.queryByDisplayValue(/testname/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button'));
@@ -38,6 +38,6 @@ describe('DeviceNameInput Component', () => {
     await user.click(screen.getAllByRole('button')[0]);
     await act(async () => vi.runAllTicks());
     await waitFor(() => expect(store.getState().app.snackbar.message).toBe('Device name changed'));
-    await waitFor(() => expect(store.getState().devices.byId.a1.tags).toStrictEqual({ name: 'testnamesomething' }));
+    await waitFor(() => expect(store.getState().devices.byId[defaultDeviceId].tags).toStrictEqual({ name: 'testnamesomething' }));
   });
 });
