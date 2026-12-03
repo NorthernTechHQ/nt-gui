@@ -15,7 +15,7 @@
 import { deploymentsApiUrl, deploymentsApiUrlV2, headerNames, limitDefault } from '@northern.tech/utils/constants';
 import { HttpResponse, http } from 'msw/http';
 
-import { mockApiResponses } from '../mockData';
+import { defaultDeviceId, mockApiResponses } from '../mockData';
 import { validated } from './validation';
 
 const createdDeployment = {
@@ -26,9 +26,9 @@ const createdDeployment = {
   created: '2019-01-01T12:30:00.000Z',
   device_count: 1,
   devices: {
-    a1: {
+    [defaultDeviceId]: {
       attributes: {},
-      id: 'a1',
+      id: defaultDeviceId,
       image: { size: 123 },
       status: 'installing'
     }
@@ -217,7 +217,7 @@ export const deploymentHandlers = [
     })
   ),
   http.get(`${deploymentsApiUrl}/deployments/devices/:deviceId`, ({ params: { deviceId } }) => {
-    if (deviceId === mockApiResponses.devices.byId.a1.id) {
+    if (deviceId === mockApiResponses.devices.byId[defaultDeviceId].id) {
       return new HttpResponse(
         JSON.stringify([
           {
@@ -244,7 +244,7 @@ export const deploymentHandlers = [
   }),
   http.delete(`${deploymentsApiUrl}/deployments/devices/:deviceId/history`, () => new HttpResponse(null, { status: 204 })),
   http.get(`/api/management/v1alpha1/deployments/deployments/:deploymentId/devices/:deviceId/log/explain`, ({ params: { deploymentId, deviceId } }) => {
-    if (deploymentId === mockApiResponses.deployments.byId.d1.id && deviceId === mockApiResponses.devices.byId.a1.id) {
+    if (deploymentId === mockApiResponses.deployments.byId.d1.id && deviceId === mockApiResponses.devices.byId[defaultDeviceId].id) {
       const mockAnalysis = `## Summary
 The deployment failed during the artifact download phase. The device was unable to establish a secure connection to the artifact repository.
 

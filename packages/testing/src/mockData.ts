@@ -183,6 +183,10 @@ const defaultUser = {
 
 const deviceTypes = { qemu: 'qemux86-64' };
 
+export const defaultDeviceId = '5c4f2a1b3d6e7f8091a2b3c4';
+export const secondDeviceId = '3f2b8c1e-7a4d-4e9b-b6c5-1d2e3f4a5b6c';
+export const pendingDeviceId = '5c4f2a1b3d6e7f8091a2b3c6';
+
 const checkInTimeRounded = '2019-01-01T00:00:00.000Z';
 const checkInTimeExact = '2019-01-01T10:25:00.000Z';
 
@@ -194,8 +198,8 @@ export const mockApiResponses = {
         name: 'test deployment',
         created: '2019-01-01T12:30:00.000Z',
         devices: {
-          a1: {
-            id: 'a1',
+          [defaultDeviceId]: {
+            id: defaultDeviceId,
             status: 'installing',
             attributes: {},
             image: { size: 123 }
@@ -224,9 +228,9 @@ export const mockApiResponses = {
         created: '2019-01-01T12:25:00.000Z',
         device_count: 1,
         devices: {
-          b1: {
+          [secondDeviceId]: {
             attributes: {},
-            id: 'b1',
+            id: secondDeviceId,
             status: 'pending'
           }
         },
@@ -291,8 +295,8 @@ export const mockApiResponses = {
   },
   devices: {
     byId: {
-      a1: {
-        id: 'a1',
+      [defaultDeviceId]: {
+        id: defaultDeviceId,
         auth_sets: [
           {
             id: 'auth1',
@@ -304,8 +308,8 @@ export const mockApiResponses = {
         ],
         updated_ts: '2019-01-01T09:25:00.000Z'
       },
-      b1: {
-        id: 'b1',
+      [secondDeviceId]: {
+        id: secondDeviceId,
         attributes: {
           ipv4_wlan0: '192.168.10.141/24',
           device_type: [deviceTypes.qemu]
@@ -335,7 +339,7 @@ export const mockApiResponses = {
     groups: {
       byId: {
         testGroup: {
-          deviceIds: ['a1', 'b1'],
+          deviceIds: [defaultDeviceId, secondDeviceId],
           filters: [],
           total: 2
         },
@@ -348,10 +352,10 @@ export const mockApiResponses = {
     },
     limits: { standard: 500, micro: 0, system: 0, test: 50 },
     byStatus: {
-      accepted: { deviceIds: ['a1', 'b1'], total: 2 },
+      accepted: { deviceIds: [defaultDeviceId, secondDeviceId], total: 2 },
       active: { deviceIds: [], total: 0 },
       inactive: { deviceIds: [], total: 0 },
-      pending: { deviceIds: ['c1'], total: 1 },
+      pending: { deviceIds: [pendingDeviceId], total: 1 },
       preauthorized: { deviceIds: [], total: 0 },
       rejected: { deviceIds: [], total: 0 }
     }
@@ -476,7 +480,7 @@ export const mockApiResponses = {
             session_id: ['abd313a8-ee88-48ab-9c99-fbcd80048e6e']
           },
           object: {
-            id: 'a1',
+            id: defaultDeviceId,
             type: 'device'
           },
           change: 'change3'
