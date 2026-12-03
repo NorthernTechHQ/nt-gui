@@ -1,4 +1,11 @@
 ---
+## [0.16.0](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/utils-0.15.3...@northern.tech/utils-0.16.0) (2026-12-03)
+
+
+### Features
+
+* **utils:** adjust help text & add error handlers in device filters ([f9f023f](https://github.com/NorthernTechHQ/nt-gui/commit/f9f023fe1b56d4d1404e0c0b8c3ddd4ae6ec3d4c))
+
 ## 0.15.3 - 2026-10-27
 
 
