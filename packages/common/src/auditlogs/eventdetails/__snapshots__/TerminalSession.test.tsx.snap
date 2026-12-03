@@ -525,7 +525,7 @@ exports[`TerminalSession Component > renders correctly 1`] = `
           <a
             class="flexbox center-aligned emotion-12"
             data-discover="true"
-            href="/devices?id=a1"
+            href="/devices?id=5c4f2a1b3d6e7f8091a2b3c4"
           >
             <div
               class="emotion-13"
@@ -534,7 +534,7 @@ exports[`TerminalSession Component > renders correctly 1`] = `
               <p
                 class="MuiTypography-root MuiTypography-body2 emotion-14"
               >
-                a1
+                5c4f2a1b3d6e7f8091a2b3c4
               </p>
             </div>
             <svg
@@ -594,7 +594,7 @@ exports[`TerminalSession Component > renders correctly 1`] = `
         >
           <a
             data-discover="true"
-            href="/auditlog?objectId=a1&objectType=device&startDate=2016-01-01"
+            href="/auditlog?objectId=5c4f2a1b3d6e7f8091a2b3c4&objectType=device&startDate=2016-01-01"
           >
             List all log entries for this device
           </a>
