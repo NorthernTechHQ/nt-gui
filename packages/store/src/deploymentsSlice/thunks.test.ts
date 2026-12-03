@@ -12,6 +12,7 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import { defaultState } from '@/testUtils';
+import { defaultDeviceId } from '@northern.tech/testing/mockData';
 import configureMockStore from 'redux-mock-store';
 import { thunk } from 'redux-thunk';
 import { describe, expect, it } from 'vitest';
@@ -84,7 +85,7 @@ const defaultResponseActions = {
     payload: {
       id: defaultState.deployments.byId.d1.id,
       devices: defaultState.deployments.byId.d1.devices,
-      selectedDeviceIds: [defaultState.deployments.byId.d1.devices.a1.id],
+      selectedDeviceIds: [defaultState.deployments.byId.d1.devices[defaultDeviceId].id],
       totalDeviceCount: 1
     }
   },
@@ -92,7 +93,7 @@ const defaultResponseActions = {
     type: actions.receivedDeploymentDeviceLog.type,
     payload: {
       id: defaultState.deployments.byId.d1.id,
-      deviceId: defaultState.deployments.byId.d1.devices.a1.id,
+      deviceId: defaultState.deployments.byId.d1.devices[defaultDeviceId].id,
       log: 'test'
     }
   },
@@ -279,7 +280,9 @@ describe('deployment actions', () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [{ type: getDeviceLog.pending.type }, defaultResponseActions.log, { type: getDeviceLog.fulfilled.type }];
     return store
-      .dispatch(getDeviceLog({ deploymentId: Object.keys(defaultState.deployments.byId)[0], deviceId: defaultState.deployments.byId.d1.devices.a1.id }))
+      .dispatch(
+        getDeviceLog({ deploymentId: Object.keys(defaultState.deployments.byId)[0], deviceId: defaultState.deployments.byId.d1.devices[defaultDeviceId].id })
+      )
       .then(() => {
         const storeActions = store.getActions();
         expect(storeActions.length).toEqual(expectedActions.length);
@@ -302,7 +305,7 @@ describe('deployment actions', () => {
       {
         type: deviceActions.receivedDevice.type,
         payload: {
-          id: defaultState.devices.byId.a1.id,
+          id: defaultState.devices.byId[defaultDeviceId].id,
           deploymentsCount: 34,
           deviceDeployments: [
             {
@@ -318,7 +321,7 @@ describe('deployment actions', () => {
       },
       { type: getDeviceDeployments.fulfilled.type }
     ];
-    await store.dispatch(getDeviceDeployments({ deviceId: defaultState.devices.byId.a1.id }));
+    await store.dispatch(getDeviceDeployments({ deviceId: defaultState.devices.byId[defaultDeviceId].id }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -331,7 +334,7 @@ describe('deployment actions', () => {
       {
         type: deviceActions.receivedDevice.type,
         payload: {
-          id: defaultState.devices.byId.a1.id,
+          id: defaultState.devices.byId[defaultDeviceId].id,
           deploymentsCount: 34,
           deviceDeployments: [
             {
@@ -348,7 +351,7 @@ describe('deployment actions', () => {
       { type: getDeviceDeployments.fulfilled.type },
       { type: resetDeviceDeployments.fulfilled.type }
     ];
-    await store.dispatch(resetDeviceDeployments(defaultState.devices.byId.a1.id));
+    await store.dispatch(resetDeviceDeployments(defaultState.devices.byId[defaultDeviceId].id));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));

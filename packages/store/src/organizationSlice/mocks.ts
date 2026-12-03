@@ -11,6 +11,8 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
+import { defaultDeviceId } from '@northern.tech/testing/mockData';
+
 import { DEVICE_LIST_DEFAULTS, PLANS } from '../constants';
 import { initialState } from './index';
 
@@ -75,7 +77,7 @@ export const mockState = {
           session_id: ['abd313a8-ee88-48ab-9c99-fbcd80048e6e']
         },
         object: {
-          id: 'a1',
+          id: defaultDeviceId,
           type: 'device'
         },
         change: 'change3'

@@ -11,6 +11,8 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
+import { defaultDeviceId, pendingDeviceId, secondDeviceId } from '@northern.tech/testing/mockData';
+
 import { DEVICE_STATES, SORTING_OPTIONS } from '../constants';
 import { initialState } from './index';
 
@@ -23,8 +25,8 @@ const defaultCreationDate = '2019-01-13T06:25:00.000Z';
 export const mockState = {
   ...initialState,
   byId: {
-    a1: {
-      id: 'a1',
+    [defaultDeviceId]: {
+      id: defaultDeviceId,
       attributes: {
         device_type: ['raspberrypi4'],
         ipv4_wlan0: '192.168.10.141/24'
@@ -50,8 +52,8 @@ export const mockState = {
         }
       ]
     },
-    b1: {
-      id: 'b1',
+    [secondDeviceId]: {
+      id: secondDeviceId,
       attributes: {
         ipv4_wlan0: '192.168.10.141/24',
         device_type: [deviceTypes.qemu]
@@ -77,8 +79,8 @@ export const mockState = {
         }
       ]
     },
-    c1: {
-      id: 'c1',
+    [pendingDeviceId]: {
+      id: pendingDeviceId,
       auth_sets: [],
       attributes: {
         device_type: ['qemux86-128']
@@ -86,8 +88,8 @@ export const mockState = {
     }
   },
   byStatus: {
-    accepted: { deviceIds: ['a1', 'b1'], counts: { micro: 0, standard: 2, system: 0 } },
-    pending: { deviceIds: ['c1'], counts: { micro: 0, standard: 1, system: 0 } },
+    accepted: { deviceIds: [defaultDeviceId, secondDeviceId], counts: { micro: 0, standard: 2, system: 0 } },
+    pending: { deviceIds: [pendingDeviceId], counts: { micro: 0, standard: 1, system: 0 } },
     preauthorized: { deviceIds: [], counts: { micro: 0, standard: 0, system: 0 } },
     rejected: { deviceIds: [], counts: { micro: 0, standard: 0, system: 0 } }
   },
@@ -118,7 +120,7 @@ export const mockState = {
   groups: {
     byId: {
       testGroup: {
-        deviceIds: ['a1', 'b1'],
+        deviceIds: [defaultDeviceId, secondDeviceId],
         filters: [],
         total: 2
       },

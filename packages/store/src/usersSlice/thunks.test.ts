@@ -12,7 +12,7 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import { defaultState } from '@/testUtils';
-import { accessTokens, defaultPassword, receivedPermissionSets, receivedRoles, testSsoId, userId } from '@northern.tech/testing/mockData';
+import { accessTokens, defaultDeviceId, defaultPassword, receivedPermissionSets, receivedRoles, testSsoId, userId } from '@northern.tech/testing/mockData';
 import { act } from '@testing-library/react';
 import configureMockStore from 'redux-mock-store';
 import { thunk } from 'redux-thunk';
@@ -76,7 +76,7 @@ const defaultRole = { ...emptyRole, name: 'test', description: 'test description
 const settings = { test: true };
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const { attributes, ...expectedDevice } = defaultState.devices.byId.a1;
+const { attributes, ...expectedDevice } = defaultState.devices.byId[defaultDeviceId];
 
 export const offlineThreshold = [
   { type: setOfflineThreshold.pending.type },

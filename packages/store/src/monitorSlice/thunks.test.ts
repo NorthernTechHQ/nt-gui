@@ -12,6 +12,7 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import { defaultState } from '@/testUtils';
+import { defaultDeviceId } from '@northern.tech/testing/mockData';
 import configureMockStore from 'redux-mock-store';
 import { thunk } from 'redux-thunk';
 import { describe, expect, it } from 'vitest';
@@ -31,11 +32,11 @@ describe('monitor actions', () => {
     expect(store.getActions()).toHaveLength(0);
     const expectedActions = [
       { type: getDeviceAlerts.pending.type },
-      { type: actions.receiveDeviceAlerts.type, payload: { deviceId: defaultState.devices.byId.a1.id, alerts: [] } },
+      { type: actions.receiveDeviceAlerts.type, payload: { deviceId: defaultState.devices.byId[defaultDeviceId].id, alerts: [] } },
       { type: actions.setAlertListState.type, payload: { total: 1 } },
       { type: getDeviceAlerts.fulfilled.type }
     ];
-    const request = store.dispatch(getDeviceAlerts({ id: defaultState.devices.byId.a1.id }));
+    const request = store.dispatch(getDeviceAlerts({ id: defaultState.devices.byId[defaultDeviceId].id }));
     await expect(request).resolves.toBeTruthy();
     await request.then(() => {
       const storeActions = store.getActions();
@@ -48,10 +49,10 @@ describe('monitor actions', () => {
     expect(store.getActions()).toHaveLength(0);
     const expectedActions = [
       { type: getLatestDeviceAlerts.pending.type },
-      { type: actions.receiveLatestDeviceAlerts.type, payload: { deviceId: defaultState.devices.byId.a1.id, alerts: [] } },
+      { type: actions.receiveLatestDeviceAlerts.type, payload: { deviceId: defaultState.devices.byId[defaultDeviceId].id, alerts: [] } },
       { type: getLatestDeviceAlerts.fulfilled.type }
     ];
-    const request = store.dispatch(getLatestDeviceAlerts({ id: defaultState.devices.byId.a1.id }));
+    const request = store.dispatch(getLatestDeviceAlerts({ id: defaultState.devices.byId[defaultDeviceId].id }));
     await expect(request).resolves.toBeTruthy();
     await request.then(() => {
       const storeActions = store.getActions();
@@ -80,10 +81,10 @@ describe('monitor actions', () => {
     expect(store.getActions()).toHaveLength(0);
     const expectedActions = [
       { type: getDeviceMonitorConfig.pending.type },
-      { type: deviceActions.receivedDevice.type, payload: { id: defaultState.devices.byId.a1.id, monitors: [{ something: 'here' }] } },
+      { type: deviceActions.receivedDevice.type, payload: { id: defaultState.devices.byId[defaultDeviceId].id, monitors: [{ something: 'here' }] } },
       { type: getDeviceMonitorConfig.fulfilled.type }
     ];
-    const request = store.dispatch(getDeviceMonitorConfig(defaultState.devices.byId.a1.id));
+    const request = store.dispatch(getDeviceMonitorConfig(defaultState.devices.byId[defaultDeviceId].id));
     await expect(request).resolves.toBeTruthy();
     await request.then(() => {
       const storeActions = store.getActions();

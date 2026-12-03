@@ -11,6 +11,8 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
+import { defaultDeviceId, secondDeviceId } from '@northern.tech/testing/mockData';
+
 import { initialState } from './index';
 
 export const mockState = {
@@ -24,9 +26,9 @@ export const mockState = {
       created: '2019-01-01T12:30:00.000Z',
       device_count: 1,
       devices: {
-        a1: {
+        [defaultDeviceId]: {
           attributes: {},
-          id: 'a1',
+          id: defaultDeviceId,
           image: { size: 123 },
           status: 'installing'
         }
@@ -56,9 +58,9 @@ export const mockState = {
       created: '2019-01-01T12:25:00.000Z',
       device_count: 1,
       devices: {
-        b1: {
+        [secondDeviceId]: {
           attributes: {},
-          id: 'b1',
+          id: secondDeviceId,
           status: 'pending'
         }
       },
