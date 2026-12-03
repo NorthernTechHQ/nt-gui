@@ -26,10 +26,10 @@ import {
 } from '@northern.tech/utils/constants';
 import { HttpResponse, http } from 'msw/http';
 
-import { defaultCreationDate, defaultMacAddress, mockApiResponses } from '../mockData';
+import { defaultCreationDate, defaultDeviceId, defaultMacAddress, mockApiResponses, pendingDeviceId, secondDeviceId } from '../mockData';
 import { validated } from './validation';
 
-export const defaultDeviceId = 'a1';
+export { defaultDeviceId };
 
 const deviceAuthDevice = {
   id: defaultDeviceId,
@@ -123,7 +123,7 @@ const searchHandler = validated(async ({ request }) => {
   const status = filter?.value || '';
   if (!status || filters.length > 1) {
     if (filters.find(filter => filter.attribute === 'group' && filter.value.includes(Object.keys(mockApiResponses.devices.groups.byId)[0]))) {
-      return new HttpResponse(JSON.stringify([inventoryDevice, { ...inventoryDevice, id: 'b1' }]), {
+      return new HttpResponse(JSON.stringify([inventoryDevice, { ...inventoryDevice, id: secondDeviceId }]), {
         headers: { [headerNames.total]: 2 }
       });
     }
@@ -138,7 +138,7 @@ const searchHandler = validated(async ({ request }) => {
   let deviceList = Array.from({ length: mockApiResponses.devices.byStatus[status].total }, (_, index) => ({
     ...inventoryDevice,
     attributes: [...inventoryDevice.attributes, { name: 'test-count', value: index, scope: 'system' }],
-    id: `${String.fromCharCode('a'.charCodeAt(0) + index)}1`
+    id: [defaultDeviceId, secondDeviceId, pendingDeviceId][index] ?? index.toString(16).padStart(24, '0')
   }));
   deviceList = deviceList.slice((page - 1) * per_page, page * per_page);
   return new HttpResponse(JSON.stringify(deviceList), { headers: { [headerNames.total]: mockApiResponses.devices.byStatus[status].total } });
