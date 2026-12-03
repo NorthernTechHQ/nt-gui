@@ -1,5 +1,14 @@
 ---
-## 0.51.3 - 2026-12-02
+## 0.51.4 - 2026-12-03
+
+
+
+### Bug fixes
+
+#### store
+
+- Revert "point deviceconnect socket straight to a secure connection to..." ([36513d6](https://github.com/NorthernTechHQ/nt-gui/commit/36513d669cfa8855b31e2c014242ab46b1c4fa4a)) by @mzedel
+## @northern.tech/store-0.51.3 - 2026-12-02
 
 
 
