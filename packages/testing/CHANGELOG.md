@@ -1,4 +1,12 @@
 ---
+## [0.19.8](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/testing-0.19.7...@northern.tech/testing-0.19.8) (2026-12-03)
+
+
+### Bug Fixes
+
+* **testing:** openapi spec update ([b92f35f](https://github.com/NorthernTechHQ/nt-gui/commit/b92f35f69b28bed889bdb8cb797fdf6b5bd01044))
+* **testing:** use ObjectId for devices mock ([19a0d93](https://github.com/NorthernTechHQ/nt-gui/commit/19a0d93525ece7b9ef82ff8bb9b74cb7c583a01b))
+
 ## 0.19.7 - 2026-12-02
 
 
