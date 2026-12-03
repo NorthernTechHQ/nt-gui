@@ -31,72 +31,45 @@ type FilterOption = {
   shortform: string;
   title: string;
   value?: boolean;
+  valueError?: string;
+  valuePlaceholder?: string;
 };
 
+const singleValueInput = { valuePlaceholder: 'e.g. "v2.3.1"', valueError: 'Enter a value to compare.' };
+const listValueInput = { valuePlaceholder: 'e.g. dev, test', valueError: 'Enter at least one value.' };
+const textComparisonHelp = (operator: string) => `"${operator}" Compares numbers and strings as text.`;
+
 export const DEVICE_FILTERING_OPTIONS: Record<FilterOperator, FilterOption> = {
-  $eq: { key: '$eq', title: 'equals', shortform: '=' },
-  $ne: { key: '$ne', title: 'not equal', shortform: '!=' },
-  $gt: {
-    key: '$gt',
-    title: '>',
-    shortform: '>',
-    help: 'The "greater than" operator can work both on numbers and strings. In the latter case, the operator applies the lexicographical order to the value strings.'
-  },
-  $gte: {
-    key: '$gte',
-    title: '>=',
-    shortform: '>=',
-    help: 'The "greater than or equal" operator can work both on numbers and strings. In the latter case, the operator applies the lexicographical order to the value strings.'
-  },
-  $lt: {
-    key: '$lt',
-    title: '<',
-    shortform: '<',
-    help: 'The "lesser than" operator can work both on numbers and strings. In the latter case, the operator applies the lexicographical order to the value strings.'
-  },
-  $lte: {
-    key: '$lte',
-    title: '<=',
-    shortform: '<=',
-    help: 'The "lesser than or equal" operator can work both on numbers and strings. In the latter case, the operator applies the lexicographical order to the value strings.'
-  },
-  $ltne: {
-    key: '$ltne',
-    title: `< or doesn't exist`,
-    shortform: 'ltne',
-    help: 'The "lesser than or does not exist" operator can work both on numbers and strings. In the latter case, the operator applies the lexicographical order to the value strings.'
-  },
-  $in: {
-    key: '$in',
-    title: 'in',
-    shortform: 'in',
-    help: 'The "in" operator accepts a list of comma-separated values. It matches if the selected field is equal to one of the specified values.'
-  },
-  $nin: {
-    key: '$nin',
-    title: 'not in',
-    shortform: 'not in',
-    help: `The "not in" operator accepts a list of comma-separated values. It matches if the selected field's value is not equal to any of the specified options.`
-  },
+  $eq: { key: '$eq', title: 'equals', shortform: '=', ...singleValueInput },
+  $ne: { key: '$ne', title: 'not equal', shortform: '!=', ...singleValueInput },
+  $gt: { key: '$gt', title: 'greater than', shortform: '>', help: textComparisonHelp('>'), ...singleValueInput },
+  $gte: { key: '$gte', title: 'greater than or equal', shortform: '>=', help: textComparisonHelp('>='), ...singleValueInput },
+  $lt: { key: '$lt', title: 'lesser than', shortform: '<', help: textComparisonHelp('<'), ...singleValueInput },
+  $lte: { key: '$lte', title: 'lesser than or equal', shortform: '<=', help: textComparisonHelp('<='), ...singleValueInput },
+  $ltne: { key: '$ltne', title: 'lesser than or does not exist', shortform: 'ltne', help: textComparisonHelp('< or no value'), ...singleValueInput },
+  $in: { key: '$in', title: 'in', shortform: 'in', help: 'Matches any value in a comma-separated list.', ...listValueInput },
+  $nin: { key: '$nin', title: 'not in', shortform: 'not in', help: 'Excludes all values in a comma-separated list.', ...listValueInput },
   $exists: {
     key: '$exists',
     title: 'exists',
     shortform: 'exists',
     value: true,
-    help: `The "exists" operator matches if the selected field's value has a value. No value needs to be provided for this operator.`
+    help: 'Matches if the field has a value (no input required).'
   },
   $nexists: {
     key: '$nexists',
     title: `doesn't exist`,
     shortform: `doesn't exist`,
     value: true,
-    help: `The "doesn't exist" operator matches if the selected field's value has no value. No value needs to be provided for this operator.`
+    help: 'Matches if the field is missing a value (no input required).'
   },
   $regex: {
     key: '$regex',
     title: `matches regular expression`,
     shortform: `matches`,
-    help: `The "regular expression" operator matches the selected field's value with a Perl compatible regular expression (PCRE), automatically anchored by ^. If the regular expression is not valid, the filter will produce no results. If you need to specify options and flags, you can provide the full regex in the format of /regex/flags, for example.`
+    help: 'Matches PCRE regex (auto-anchored with ^). Supports /regex/flags.',
+    valuePlaceholder: 'e.g. /rpi.*/i',
+    valueError: 'Enter a regular expression.'
   }
 } as const;
 
