@@ -1,5 +1,14 @@
 ---
-## 0.51.4 - 2026-12-03
+## 0.51.5 - 2026-12-03
+
+
+
+### Bug fixes
+
+#### store
+
+- Use ObjectId for devices mocks & tests ([f688009](https://github.com/NorthernTechHQ/nt-gui/commit/f688009026b8adb83d048118e8e0af07ec1a2cdd)) by @mineralsfree
+## @northern.tech/store-0.51.4 - 2026-12-03
 
 
 
