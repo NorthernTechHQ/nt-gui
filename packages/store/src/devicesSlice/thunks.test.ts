@@ -12,6 +12,7 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import { act, defaultState } from '@/testUtils';
+import { defaultDeviceId, pendingDeviceId, secondDeviceId } from '@northern.tech/testing/mockData';
 import { deviceComponents, inventoryDevice } from '@northern.tech/testing/requestHandlers/deviceHandlers';
 import type { Credentials, Integration, PreAuthSet, Status } from '@northern.tech/types/MenderTypes';
 import { TIMEOUTS } from '@northern.tech/utils/constants';
@@ -80,12 +81,12 @@ const mockStore = configureMockStore(middlewares);
 const mockFile = { name: defaultState.releases.byId.r1.name, size: 1234 } as File;
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const { attributes, check_in_time, updated_ts, ...expectedDevice } = defaultState.devices.byId.a1;
-const receivedExpectedDevice = { type: actions.receivedDevices.type, payload: { [defaultState.devices.byId.a1.id]: expectedDevice } };
+const { attributes, check_in_time, updated_ts, ...expectedDevice } = defaultState.devices.byId[defaultDeviceId];
+const receivedExpectedDevice = { type: actions.receivedDevices.type, payload: { [defaultState.devices.byId[defaultDeviceId].id]: expectedDevice } };
 const defaultDeviceListState = {
   type: actions.setDeviceListState.type,
   payload: {
-    deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.b1.id],
+    deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[secondDeviceId].id],
     isLoading: false,
     total: 2
   }
@@ -93,7 +94,7 @@ const defaultDeviceListState = {
 const acceptedDevices = {
   type: actions.setDevicesByStatus.type,
   payload: {
-    deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.b1.id],
+    deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[secondDeviceId].id],
     status: DEVICE_STATES.accepted,
     total: defaultState.devices.byStatus.accepted.counts.standard
   }
@@ -106,7 +107,7 @@ const defaultResults = {
       testGroupDynamic: {
         deviceIds: [],
         filters: [
-          { key: 'id', operator: '$in', scope: 'identity', value: ['a1'] },
+          { key: 'id', operator: '$in', scope: 'identity', value: [defaultDeviceId] },
           { key: 'mac', operator: '$nexists', scope: 'identity', value: false },
           { key: 'kernel', operator: '$exists', scope: 'identity', value: true }
         ],
@@ -124,7 +125,10 @@ const defaultResults = {
       }
     }
   },
-  receiveDefaultDevice: { type: actions.receivedDevices.type, payload: { [defaultState.devices.byId.a1.id]: defaultState.devices.byId.a1 } },
+  receiveDefaultDevice: {
+    type: actions.receivedDevices.type,
+    payload: { [defaultState.devices.byId[defaultDeviceId].id]: defaultState.devices.byId[defaultDeviceId] }
+  },
   acceptedDevices,
   receivedExpectedDevice,
   defaultDeviceListState,
@@ -134,7 +138,7 @@ const defaultResults = {
     { type: actions.setDeviceListState.type, payload: { deviceIds: [], isLoading: true, refreshTrigger: true } },
     {
       type: actions.receivedDevices.type,
-      payload: { [defaultState.devices.byId.a1.id]: { ...defaultState.devices.byId.a1, updated_ts: inventoryDevice.updated_ts } }
+      payload: { [defaultState.devices.byId[defaultDeviceId].id]: { ...defaultState.devices.byId[defaultDeviceId], updated_ts: inventoryDevice.updated_ts } }
     },
     acceptedDevices,
     { type: getDevicesWithAuth.pending.type },
@@ -143,7 +147,7 @@ const defaultResults = {
     { type: getDevicesByStatus.fulfilled.type },
     {
       type: actions.setDeviceListState.type,
-      payload: { deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.b1.id], isLoading: false, total: 2 }
+      payload: { deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[secondDeviceId].id], isLoading: false, total: 2 }
     },
     { type: setDeviceListState.fulfilled.type }
   ]
@@ -155,17 +159,17 @@ describe('selecting things', () => {
     const expectedActions = [
       { type: setDeviceListState.pending.type },
       { type: getDevicesByStatus.pending.type },
-      { type: actions.setDeviceListState.type, payload: { deviceIds: ['a1'], isLoading: true } },
+      { type: actions.setDeviceListState.type, payload: { deviceIds: [defaultDeviceId], isLoading: true } },
       defaultResults.receivedExpectedDevice,
       defaultResults.acceptedDevices,
       { type: getDevicesWithAuth.pending.type },
       defaultResults.receivedExpectedDevice,
       { type: getDevicesWithAuth.fulfilled.type },
       { type: getDevicesByStatus.fulfilled.type },
-      { type: actions.setDeviceListState.type, payload: { deviceIds: ['a1', 'b1'], isLoading: false } },
+      { type: actions.setDeviceListState.type, payload: { deviceIds: [defaultDeviceId, secondDeviceId], isLoading: false } },
       { type: setDeviceListState.fulfilled.type }
     ];
-    await store.dispatch(setDeviceListState({ deviceIds: ['a1'] }));
+    await store.dispatch(setDeviceListState({ deviceIds: [defaultDeviceId] }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -174,10 +178,10 @@ describe('selecting things', () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [
       { type: setDeviceListState.pending.type },
-      { type: actions.setDeviceListState.type, payload: { deviceIds: ['a1'], isLoading: false } },
+      { type: actions.setDeviceListState.type, payload: { deviceIds: [defaultDeviceId], isLoading: false } },
       { type: setDeviceListState.fulfilled.type }
     ];
-    await store.dispatch(setDeviceListState({ deviceIds: ['a1'], setOnly: true }));
+    await store.dispatch(setDeviceListState({ deviceIds: [defaultDeviceId], setOnly: true }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -198,21 +202,21 @@ describe('selecting things', () => {
     const groupName = 'testGroup';
     await store.dispatch(selectGroup({ group: groupName, filters: [] }));
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { attributes, updated_ts, ...expectedDevice } = defaultState.devices.byId.a1;
+    const { attributes, updated_ts, ...expectedDevice } = defaultState.devices.byId[defaultDeviceId];
     const expectedActions = [
       { type: selectGroup.pending.type },
       { type: actions.setDeviceFilters.type, payload: [] },
       { type: getGroupDevices.pending.type },
       { type: getDevicesByStatus.pending.type },
       { type: actions.selectGroup.type, payload: groupName },
-      { type: actions.receivedDevices.type, payload: { [defaultState.devices.byId.a1.id]: { ...expectedDevice, attributes } } },
+      { type: actions.receivedDevices.type, payload: { [defaultState.devices.byId[defaultDeviceId].id]: { ...expectedDevice, attributes } } },
       { type: getDevicesWithAuth.pending.type },
       defaultResults.receivedExpectedDevice,
       { type: getDevicesWithAuth.fulfilled.type },
       { type: getDevicesByStatus.fulfilled.type },
       {
         type: actions.addGroup.type,
-        payload: { group: { deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.b1.id], total: 2 }, groupName }
+        payload: { group: { deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[secondDeviceId].id], total: 2 }, groupName }
       },
       { type: getGroupDevices.fulfilled.type },
       { type: selectGroup.fulfilled.type }
@@ -364,10 +368,10 @@ describe('overall device information retrieval', () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [
       { type: getDeviceComponents.pending.type },
-      { type: actions.receivedDevice.type, payload: { id: defaultState.devices.byId.a1.id, components: deviceComponents } },
+      { type: actions.receivedDevice.type, payload: { id: defaultState.devices.byId[defaultDeviceId].id, components: deviceComponents } },
       { type: getDeviceComponents.fulfilled.type }
     ];
-    await store.dispatch(getDeviceComponents(defaultState.devices.byId.a1.id));
+    await store.dispatch(getDeviceComponents(defaultState.devices.byId[defaultDeviceId].id));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -385,14 +389,14 @@ describe('device auth handling', () => {
       { type: getDevicesWithAuth.fulfilled.type },
       { type: getDeviceAuth.fulfilled.type }
     ];
-    await store.dispatch(getDeviceAuth(defaultState.devices.byId.a1.id));
+    await store.dispatch(getDeviceAuth(defaultState.devices.byId[defaultDeviceId].id));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
   });
   it('should return device auth device as a promise result', async () => {
     const store = mockStore({ ...defaultState });
-    const device = await store.dispatch(getDeviceAuth(defaultState.devices.byId.a1.id));
+    const device = await store.dispatch(getDeviceAuth(defaultState.devices.byId[defaultDeviceId].id));
     expect(device).toBeDefined();
   });
   it('should allow single device auth updates', async () => {
@@ -411,7 +415,7 @@ describe('device auth handling', () => {
       { type: actions.setDeviceListState.type, payload: { deviceIds: [], isLoading: true, refreshTrigger: true } },
       {
         type: actions.receivedDevices.type,
-        payload: { [defaultState.devices.byId.a1.id]: { ...defaultState.devices.byId.a1, updated_ts: inventoryDevice.updated_ts } }
+        payload: { [defaultState.devices.byId[defaultDeviceId].id]: { ...defaultState.devices.byId[defaultDeviceId], updated_ts: inventoryDevice.updated_ts } }
       },
       acceptedDevices,
       { type: getDevicesWithAuth.pending.type },
@@ -420,15 +424,15 @@ describe('device auth handling', () => {
       { type: getDevicesByStatus.fulfilled.type },
       {
         type: actions.setDeviceListState.type,
-        payload: { deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.b1.id], total: 2, isLoading: false }
+        payload: { deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[secondDeviceId].id], total: 2, isLoading: false }
       },
       { type: setDeviceListState.fulfilled.type },
       { type: updateDeviceAuth.fulfilled.type }
     ];
     await store.dispatch(
       updateDeviceAuth({
-        deviceId: defaultState.devices.byId.a1.id,
-        authId: defaultState.devices.byId.a1.auth_sets![0].id!,
+        deviceId: defaultState.devices.byId[defaultDeviceId].id,
+        authId: defaultState.devices.byId[defaultDeviceId].auth_sets![0].id!,
         status: DEVICE_STATES.pending as Status['status']
       })
     );
@@ -461,7 +465,7 @@ describe('device auth handling', () => {
       { type: getDevicesByStatus.fulfilled.type },
       {
         type: actions.setDeviceListState.type,
-        payload: { deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.b1.id], total: 2, isLoading: false }
+        payload: { deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[secondDeviceId].id], total: 2, isLoading: false }
       },
       { type: setDeviceListState.fulfilled.type },
       { type: updateDeviceAuth.fulfilled.type },
@@ -474,7 +478,7 @@ describe('device auth handling', () => {
     ];
     await store.dispatch(
       updateDevicesAuth({
-        deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.c1.id],
+        deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[pendingDeviceId].id],
         status: DEVICE_STATES.pending as Status['status']
       })
     );
@@ -494,7 +498,7 @@ describe('device auth handling', () => {
       { type: appActions.setSnackbar.type, payload: { message: 'Device was successfully added to the preauthorization list', autoHideDuration: 5000 } },
       { type: preauthDevice.fulfilled.type }
     ];
-    const { id: _id, ts: _ts, status: _status, ...deviceAuthSet } = defaultState.devices.byId.a1.auth_sets![0];
+    const { id: _id, ts: _ts, status: _status, ...deviceAuthSet } = defaultState.devices.byId[defaultDeviceId].auth_sets![0];
     await store.dispatch(
       preauthDevice({
         ...deviceAuthSet,
@@ -507,7 +511,7 @@ describe('device auth handling', () => {
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
   });
   it('should notify about duplicate device preauthorization attempts', async () => {
-    const { id: _id, ts: _ts, status: _status, ...deviceAuthSet } = defaultState.devices.byId.a1.auth_sets![0];
+    const { id: _id, ts: _ts, status: _status, ...deviceAuthSet } = defaultState.devices.byId[defaultDeviceId].auth_sets![0];
 
     const store = mockStore({ ...defaultState });
     await store
@@ -524,7 +528,9 @@ describe('device auth handling', () => {
       ...defaultResults.postDeviceAuthActions,
       { type: deleteAuthset.fulfilled.type }
     ];
-    await store.dispatch(deleteAuthset({ deviceId: defaultState.devices.byId.a1.id, authId: defaultState.devices.byId.a1.auth_sets![0].id! }));
+    await store.dispatch(
+      deleteAuthset({ deviceId: defaultState.devices.byId[defaultDeviceId].id, authId: defaultState.devices.byId[defaultDeviceId].auth_sets![0].id! })
+    );
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -538,7 +544,7 @@ describe('device auth handling', () => {
       ...defaultResults.postDeviceAuthActions,
       { type: decommissionDevice.fulfilled.type }
     ];
-    await store.dispatch(decommissionDevice({ deviceId: defaultState.devices.byId.a1.id }));
+    await store.dispatch(decommissionDevice({ deviceId: defaultState.devices.byId[defaultDeviceId].id }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -554,7 +560,7 @@ describe('static grouping related actions', () => {
       { type: getDevicesByStatus.pending.type },
       {
         type: actions.receivedDevices.type,
-        payload: { [defaultState.devices.byId.a1.id]: { ...defaultState.devices.byId.a1, updated_ts: inventoryDevice.updated_ts } }
+        payload: { [defaultState.devices.byId[defaultDeviceId].id]: { ...defaultState.devices.byId[defaultDeviceId], updated_ts: inventoryDevice.updated_ts } }
       },
       { type: getDevicesWithAuth.pending.type },
       defaultResults.receiveDefaultDevice,
@@ -574,13 +580,13 @@ describe('static grouping related actions', () => {
     const expectedActions = [
       { type: addStaticGroup.pending.type },
       { type: addDevicesToGroup.pending.type },
-      { type: actions.addToGroup.type, payload: { group: groupName, deviceIds: [defaultState.devices.byId.a1.id] } },
+      { type: actions.addToGroup.type, payload: { group: groupName, deviceIds: [defaultState.devices.byId[defaultDeviceId].id] } },
       { type: getGroups.pending.type },
       { type: actions.receivedGroups.type, payload: { testGroup: defaultState.devices.groups.byId.testGroup } },
       { type: getDevicesByStatus.pending.type },
       {
         type: actions.receivedDevices.type,
-        payload: { [defaultState.devices.byId.a1.id]: { ...defaultState.devices.byId.a1, updated_ts: inventoryDevice.updated_ts } }
+        payload: { [defaultState.devices.byId[defaultDeviceId].id]: { ...defaultState.devices.byId[defaultDeviceId], updated_ts: inventoryDevice.updated_ts } }
       },
       { type: getDevicesWithAuth.pending.type },
       defaultResults.receiveDefaultDevice,
@@ -600,7 +606,7 @@ describe('static grouping related actions', () => {
       { type: getDevicesWithAuth.pending.type },
       {
         type: actions.receivedDevices.type,
-        payload: { [defaultState.devices.byId.a1.id]: { ...defaultState.devices.byId.a1, updated_ts: inventoryDevice.updated_ts } }
+        payload: { [defaultState.devices.byId[defaultDeviceId].id]: { ...defaultState.devices.byId[defaultDeviceId], updated_ts: inventoryDevice.updated_ts } }
       },
       { type: getDevicesWithAuth.fulfilled.type },
       { type: getDevicesByStatus.fulfilled.type },
@@ -608,7 +614,7 @@ describe('static grouping related actions', () => {
       { type: getGroups.fulfilled.type },
       { type: addStaticGroup.fulfilled.type }
     ];
-    await store.dispatch(addStaticGroup({ group: groupName, devices: [defaultState.devices.byId.a1] as any }));
+    await store.dispatch(addStaticGroup({ group: groupName, devices: [defaultState.devices.byId[defaultDeviceId]] as any }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -618,10 +624,10 @@ describe('static grouping related actions', () => {
     const groupName = 'createdTestGroup';
     const expectedActions = [
       { type: addDevicesToGroup.pending.type },
-      { type: actions.addToGroup.type, payload: { group: groupName, deviceIds: [defaultState.devices.byId.b1.id] } },
+      { type: actions.addToGroup.type, payload: { group: groupName, deviceIds: [defaultState.devices.byId[secondDeviceId].id] } },
       { type: addDevicesToGroup.fulfilled.type }
     ];
-    await store.dispatch(addDevicesToGroup({ group: groupName, deviceIds: [defaultState.devices.byId.b1.id], isCreation: false }));
+    await store.dispatch(addDevicesToGroup({ group: groupName, deviceIds: [defaultState.devices.byId[secondDeviceId].id], isCreation: false }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -631,11 +637,11 @@ describe('static grouping related actions', () => {
     const groupName = 'testGroup';
     const expectedActions = [
       { type: removeDevicesFromGroup.pending.type },
-      { type: actions.removeFromGroup.type, payload: { group: groupName, deviceIds: [defaultState.devices.byId.b1.id] } },
+      { type: actions.removeFromGroup.type, payload: { group: groupName, deviceIds: [defaultState.devices.byId[secondDeviceId].id] } },
       { type: appActions.setSnackbar.type, payload: { autoHideDuration: 5000, message: 'The device was removed from the group' } },
       { type: removeDevicesFromGroup.fulfilled.type }
     ];
-    await store.dispatch(removeDevicesFromGroup({ group: groupName, deviceIds: [defaultState.devices.byId.b1.id] }));
+    await store.dispatch(removeDevicesFromGroup({ group: groupName, deviceIds: [defaultState.devices.byId[secondDeviceId].id] }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -660,7 +666,7 @@ describe('static grouping related actions', () => {
       { type: removeReportsByGroupName.fulfilled.type },
       {
         type: actions.receivedDevices.type,
-        payload: { [defaultState.devices.byId.a1.id]: { ...defaultState.devices.byId.a1, updated_ts: inventoryDevice.updated_ts } }
+        payload: { [defaultState.devices.byId[defaultDeviceId].id]: { ...defaultState.devices.byId[defaultDeviceId], updated_ts: inventoryDevice.updated_ts } }
       },
       { type: getDevicesWithAuth.pending.type },
       defaultResults.receiveDefaultDevice,
@@ -679,14 +685,18 @@ describe('static grouping related actions', () => {
     const store = mockStore({ ...defaultState });
     const groupName = 'testGroup';
 
-    const { attributes, updated_ts, ...expectedDevice } = defaultState.devices.byId.a1;
+    const { attributes, updated_ts, ...expectedDevice } = defaultState.devices.byId[defaultDeviceId];
     const expectedActions = [
       { type: getGroupDevices.pending.type },
       { type: getDevicesByStatus.pending.type },
-      { type: actions.receivedDevices.type, payload: { [defaultState.devices.byId.a1.id]: { ...expectedDevice, attributes } } },
+      { type: actions.receivedDevices.type, payload: { [defaultState.devices.byId[defaultDeviceId].id]: { ...expectedDevice, attributes } } },
       {
         type: actions.setDevicesByStatus.type,
-        payload: { deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.b1.id], status: DEVICE_STATES.accepted, total: 0 }
+        payload: {
+          deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[secondDeviceId].id],
+          status: DEVICE_STATES.accepted,
+          total: 0
+        }
       },
       { type: getDevicesWithAuth.pending.type },
       { type: actions.receivedDevices.type, payload: { [expectedDevice.id]: { ...expectedDevice, updated_ts } } },
@@ -694,7 +704,7 @@ describe('static grouping related actions', () => {
       { type: getDevicesByStatus.fulfilled.type },
       {
         type: actions.addGroup.type,
-        payload: { group: { deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.b1.id], total: 2 }, groupName }
+        payload: { group: { deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[secondDeviceId].id], total: 2 }, groupName }
       },
       { type: getGroupDevices.fulfilled.type }
     ];
@@ -703,8 +713,8 @@ describe('static grouping related actions', () => {
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
     const devicesById = storeActions.find(item => item.type === actions.receivedDevices.type).payload;
-    expect(devicesById[defaultState.devices.byId.a1.id]).toBeTruthy();
-    expect(new Date(devicesById[defaultState.devices.byId.a1.id].updated_ts).getTime()).toBeGreaterThanOrEqual(new Date(updated_ts!).getTime());
+    expect(devicesById[defaultState.devices.byId[defaultDeviceId].id]).toBeTruthy();
+    expect(new Date(devicesById[defaultState.devices.byId[defaultDeviceId].id].updated_ts).getTime()).toBeGreaterThanOrEqual(new Date(updated_ts!).getTime());
   });
   it('should allow complete device retrieval for static groups', async () => {
     const store = mockStore({ ...defaultState });
@@ -714,7 +724,7 @@ describe('static grouping related actions', () => {
       defaultResults.receivedExpectedDevice,
       {
         type: actions.addGroup.type,
-        payload: { group: { deviceIds: [defaultState.devices.byId.a1.id, defaultState.devices.byId.b1.id], total: 2 }, groupName }
+        payload: { group: { deviceIds: [defaultState.devices.byId[defaultDeviceId].id, defaultState.devices.byId[secondDeviceId].id], total: 2 }, groupName }
       },
       { type: getAllGroupDevices.fulfilled.type }
     ];
@@ -827,13 +837,13 @@ describe('device retrieval ', () => {
     const store = mockStore({
       ...defaultState
     });
-    const { attributes, id } = defaultState.devices.byId.a1;
+    const { attributes, id } = defaultState.devices.byId[defaultDeviceId];
     const expectedActions = [
       { type: getDeviceById.pending.type },
       { type: actions.receivedDevice.type, payload: { attributes, id } },
       { type: getDeviceById.fulfilled.type }
     ];
-    await store.dispatch(getDeviceById(defaultState.devices.byId.a1.id));
+    await store.dispatch(getDeviceById(defaultState.devices.byId[defaultDeviceId].id));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -844,7 +854,7 @@ describe('device retrieval ', () => {
       app: { ...defaultState.app, features: { ...defaultState.app.features, isHosted: false, hasDeviceConnect: true } },
       organization: { ...defaultState.organization, addons: [], externalDeviceIntegrations: [{ ...EXTERNAL_PROVIDER['iot-hub'], id: 'test' }] }
     });
-    const { attributes, updated_ts, id, ...expectedDevice } = defaultState.devices.byId.a1;
+    const { attributes, updated_ts, id, ...expectedDevice } = defaultState.devices.byId[defaultDeviceId];
     const expectedActions = [
       { type: getDeviceInfo.pending.type },
       { type: getDeviceAuth.pending.type },
@@ -863,7 +873,7 @@ describe('device retrieval ', () => {
       { type: getDeviceAuth.fulfilled.type },
       { type: getDeviceInfo.fulfilled.type }
     ];
-    await store.dispatch(getDeviceInfo(defaultState.devices.byId.a1.id));
+    await store.dispatch(getDeviceInfo(defaultState.devices.byId[defaultDeviceId].id));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -891,7 +901,11 @@ describe('device retrieval ', () => {
       defaultResults.receivedExpectedDevice,
       {
         type: actions.setDevicesByStatus.type,
-        payload: { deviceIds: [defaultState.devices.byId.a1.id], status: DEVICE_STATES.accepted, total: defaultState.devices.byStatus.accepted.counts.standard }
+        payload: {
+          deviceIds: [defaultState.devices.byId[defaultDeviceId].id],
+          status: DEVICE_STATES.accepted,
+          total: defaultState.devices.byStatus.accepted.counts.standard
+        }
       },
       { type: getDevicesWithAuth.pending.type },
       defaultResults.receivedExpectedDevice,
@@ -939,15 +953,15 @@ describe('device retrieval ', () => {
   it('should allow retrieving devices per status and their auth data', async () => {
     const store = mockStore({ ...defaultState });
     const {
-      a1: { attributes: attributes1, ...expectedDevice1 }, // eslint-disable-line @typescript-eslint/no-unused-vars
-      b1: { attributes: attributes2, auth_sets, ...expectedDevice2 } // eslint-disable-line @typescript-eslint/no-unused-vars
+      [defaultDeviceId]: { attributes: attributes1, ...expectedDevice1 }, // eslint-disable-line @typescript-eslint/no-unused-vars
+      [secondDeviceId]: { attributes: attributes2, auth_sets, ...expectedDevice2 } // eslint-disable-line @typescript-eslint/no-unused-vars
     } = defaultState.devices.byId;
     const expectedActions = [
       { type: getDevicesWithAuth.pending.type },
       { type: actions.receivedDevices.type, payload: { [expectedDevice1.id]: expectedDevice1, [expectedDevice2.id]: expectedDevice2 } },
       { type: getDevicesWithAuth.fulfilled.type }
     ];
-    await store.dispatch(getDevicesWithAuth([defaultState.devices.byId.a1, defaultState.devices.byId.b1]));
+    await store.dispatch(getDevicesWithAuth([defaultState.devices.byId[defaultDeviceId], defaultState.devices.byId[secondDeviceId]]));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -978,7 +992,7 @@ describe('device retrieval ', () => {
 const deviceConfig = {
   configured: { aNumber: 42, something: 'else', test: true },
   reported: { aNumber: 42, something: 'else', test: true },
-  updated_ts: defaultState.devices.byId.a1.updated_ts,
+  updated_ts: defaultState.devices.byId[defaultDeviceId].updated_ts,
   reported_ts: '2019-01-01T09:25:01.000Z'
 };
 
@@ -987,10 +1001,10 @@ describe('device config ', () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [
       { type: getDeviceConfig.pending.type },
-      { type: actions.receivedDevice.type, payload: { config: deviceConfig, id: defaultState.devices.byId.a1.id } },
+      { type: actions.receivedDevice.type, payload: { config: deviceConfig, id: defaultState.devices.byId[defaultDeviceId].id } },
       { type: getDeviceConfig.fulfilled.type }
     ];
-    await store.dispatch(getDeviceConfig(defaultState.devices.byId.a1.id));
+    await store.dispatch(getDeviceConfig(defaultState.devices.byId[defaultDeviceId].id));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -1009,11 +1023,11 @@ describe('device config ', () => {
     const expectedActions = [
       { type: setDeviceConfig.pending.type },
       { type: getDeviceConfig.pending.type },
-      { type: actions.receivedDevice.type, payload: { config: deviceConfig, id: defaultState.devices.byId.a1.id } },
+      { type: actions.receivedDevice.type, payload: { config: deviceConfig, id: defaultState.devices.byId[defaultDeviceId].id } },
       { type: getDeviceConfig.fulfilled.type },
       { type: setDeviceConfig.fulfilled.type }
     ];
-    await store.dispatch(setDeviceConfig({ deviceId: defaultState.devices.byId.a1.id, config: { something: 'asdl' } }));
+    await store.dispatch(setDeviceConfig({ deviceId: defaultState.devices.byId[defaultDeviceId].id, config: { something: 'asdl' } }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -1022,7 +1036,7 @@ describe('device config ', () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [
       { type: applyDeviceConfig.pending.type },
-      { type: actions.receivedDevice.type, payload: { ...defaultState.devices.byId.a1, config: { deployment_id: 'config1' } } },
+      { type: actions.receivedDevice.type, payload: { ...defaultState.devices.byId[defaultDeviceId], config: { deployment_id: 'config1' } } },
       { type: applyDeviceConfig.fulfilled.type },
       { type: getSingleDeployment.pending.type },
       { type: deploymentActions.receivedDeployment.type, payload: { ...defaultState.deployments.byId.d1, id: 'config1', created: '2019-01-01T09:25:01.000Z' } },
@@ -1030,7 +1044,7 @@ describe('device config ', () => {
     ];
     await store.dispatch(
       applyDeviceConfig({
-        deviceId: defaultState.devices.byId.a1.id,
+        deviceId: defaultState.devices.byId[defaultDeviceId].id,
         config: { id: 'asdl' },
         isDefault: false,
         configDeploymentConfiguration: {
@@ -1046,7 +1060,7 @@ describe('device config ', () => {
   });
   it('should allow setting device tags', async () => {
     const store = mockStore({ ...defaultState });
-    const { attributes, id } = defaultState.devices.byId.a1;
+    const { attributes, id } = defaultState.devices.byId[defaultDeviceId];
     const expectedActions = [
       { type: setDeviceTags.pending.type },
       { type: getDeviceById.pending.type },
@@ -1056,14 +1070,14 @@ describe('device config ', () => {
       { type: appActions.setSnackbar.type, payload: 'Device tags changed' },
       { type: setDeviceTags.fulfilled.type }
     ];
-    await store.dispatch(setDeviceTags({ deviceId: defaultState.devices.byId.a1.id, tags: { something: 'asdl' } }));
+    await store.dispatch(setDeviceTags({ deviceId: defaultState.devices.byId[defaultDeviceId].id, tags: { something: 'asdl' } }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
   });
   it('should refresh the device and the test device count when setting test status', async () => {
     const store = mockStore({ ...defaultState });
-    const { attributes, id } = defaultState.devices.byId.a1;
+    const { attributes, id } = defaultState.devices.byId[defaultDeviceId];
     const expectedActions = [
       { type: setTestDeviceStatus.pending.type },
       { type: appActions.setSnackbar.type, payload: 'Device updated successfully' },
@@ -1092,7 +1106,7 @@ describe('troubleshooting related actions', () => {
       .dispatch(
         getSessionDetails({
           sessionId,
-          deviceId: defaultState.devices.byId.a1.id,
+          deviceId: defaultState.devices.byId[defaultDeviceId].id,
           userId: defaultState.users.currentUser!,
           endDate,
           startDate: ''
@@ -1104,7 +1118,7 @@ describe('troubleshooting related actions', () => {
   });
   it('should allow triggering device inventory updates', async () => {
     const store = mockStore({ ...defaultState });
-    const { attributes, id } = defaultState.devices.byId.a1;
+    const { attributes, id } = defaultState.devices.byId[defaultDeviceId];
     const expectedActions = [
       { type: triggerDeviceUpdate.pending.type },
       { type: appActions.setSnackbar.type, payload: 'Request has been sent.' },
@@ -1114,7 +1128,7 @@ describe('troubleshooting related actions', () => {
       { type: triggerDeviceUpdate.fulfilled.type }
     ];
     // no await here to allow moving beyond the delayed device info update in the next line
-    store.dispatch(triggerDeviceUpdate({ id: defaultState.devices.byId.a1.id, type: 'inventoryUpdate' }));
+    store.dispatch(triggerDeviceUpdate({ id: defaultState.devices.byId[defaultDeviceId].id, type: 'inventoryUpdate' }));
     await vi.advanceTimersByTimeAsync(TIMEOUTS.fiveSeconds);
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
@@ -1122,7 +1136,7 @@ describe('troubleshooting related actions', () => {
   });
   it('should allow triggering device deployment update checks', async () => {
     const store = mockStore({ ...defaultState });
-    const { attributes, id } = defaultState.devices.byId.a1;
+    const { attributes, id } = defaultState.devices.byId[defaultDeviceId];
     const expectedActions = [
       { type: triggerDeviceUpdate.pending.type },
       { type: appActions.setSnackbar.type, payload: 'Request has been sent.' },
@@ -1132,7 +1146,7 @@ describe('troubleshooting related actions', () => {
       { type: triggerDeviceUpdate.fulfilled.type }
     ];
     // no await here to allow moving beyond the delayed device info update in the next line
-    store.dispatch(triggerDeviceUpdate({ id: defaultState.devices.byId.a1.id, type: 'deploymentUpdate' }));
+    store.dispatch(triggerDeviceUpdate({ id: defaultState.devices.byId[defaultDeviceId].id, type: 'deploymentUpdate' }));
     await vi.advanceTimersByTimeAsync(TIMEOUTS.fiveSeconds);
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
@@ -1156,7 +1170,7 @@ describe('troubleshooting related actions', () => {
       { type: appActions.cleanUpUpload.type, payload: 'mock-uuid' },
       { type: deviceFileUpload.fulfilled.type }
     ];
-    await store.dispatch(deviceFileUpload({ deviceId: defaultState.devices.byId.a1.id, path: '/tmp/file', file: mockFile }));
+    await store.dispatch(deviceFileUpload({ deviceId: defaultState.devices.byId[defaultDeviceId].id, path: '/tmp/file', file: mockFile }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -1165,6 +1179,7 @@ describe('troubleshooting related actions', () => {
 
 const integrationMock: Integration = {
   ...EXTERNAL_PROVIDER['iot-hub'],
+  id: '0b3c7a5e-9f1d-4c2a-8e6b-2d4f6a8c0e1f',
   provider: 'iot-hub',
   credentials: {
     type: EXTERNAL_PROVIDER['iot-hub'].credentialsType,
@@ -1177,10 +1192,10 @@ describe('device twin related actions', () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [
       { type: getDeviceTwin.pending.type },
-      { type: actions.receivedDevice.type, payload: defaultState.devices.byId.a1 },
+      { type: actions.receivedDevice.type, payload: defaultState.devices.byId[defaultDeviceId] },
       { type: getDeviceTwin.fulfilled.type }
     ];
-    await store.dispatch(getDeviceTwin({ deviceId: defaultState.devices.byId.a1.id, integration: integrationMock }));
+    await store.dispatch(getDeviceTwin({ deviceId: defaultState.devices.byId[defaultDeviceId].id, integration: integrationMock }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
@@ -1189,12 +1204,12 @@ describe('device twin related actions', () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [
       { type: setDeviceTwin.pending.type },
-      { type: actions.receivedDevice.type, payload: defaultState.devices.byId.a1 },
+      { type: actions.receivedDevice.type, payload: defaultState.devices.byId[defaultDeviceId] },
       { type: setDeviceTwin.fulfilled.type }
     ];
     await store.dispatch(
       setDeviceTwin({
-        deviceId: defaultState.devices.byId.a1.id,
+        deviceId: defaultState.devices.byId[defaultDeviceId].id,
         integration: integrationMock,
         settings: { something: 'asdl' }
       })

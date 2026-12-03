@@ -13,6 +13,7 @@
 //    limitations under the License.
 /*eslint import/namespace: ['error', { allowComputed: true }]*/
 import { defaultState } from '@/testUtils';
+import { defaultDeviceId } from '@northern.tech/testing/mockData';
 import { describe, expect, it } from 'vitest';
 
 import reducer, { actions, initialState } from '.';
@@ -22,14 +23,14 @@ describe('deployment reducer', () => {
     expect(
       reducer(undefined, {
         type: actions.receivedDeploymentDeviceLog.type,
-        payload: { id: defaultState.deployments.byId.d1.id, deviceId: defaultState.deployments.byId.d1.devices.a1.id, log: 'foo' }
-      }).byId.d1.devices.a1.log
+        payload: { id: defaultState.deployments.byId.d1.id, deviceId: defaultState.deployments.byId.d1.devices[defaultDeviceId].id, log: 'foo' }
+      }).byId.d1.devices[defaultDeviceId].log
     ).toEqual('foo');
     expect(
       reducer(initialState, {
         type: actions.receivedDeploymentDeviceLog.type,
-        payload: { id: defaultState.deployments.byId.d1.id, deviceId: defaultState.deployments.byId.d1.devices.a1.id, log: 'bar' }
-      }).byId.d1.devices.a1.log
+        payload: { id: defaultState.deployments.byId.d1.id, deviceId: defaultState.deployments.byId.d1.devices[defaultDeviceId].id, log: 'bar' }
+      }).byId.d1.devices[defaultDeviceId].log
     ).toEqual('bar');
   });
   it('should handle RECEIVE_DEPLOYMENT_DEVICES', async () => {
@@ -37,14 +38,14 @@ describe('deployment reducer', () => {
     expect(
       reducer(undefined, {
         type: actions.receivedDeploymentDevices.type,
-        payload: { id, devices, selectedDeviceIds: [devices.a1.id], totalDeviceCount: 500 }
+        payload: { id, devices, selectedDeviceIds: [devices[defaultDeviceId].id], totalDeviceCount: 500 }
       }).byId.d1.totalDeviceCount
     ).toEqual(500);
     expect(
       // @ts-ignore
       reducer(defaultState.deployments, {
         type: actions.receivedDeploymentDevices.type,
-        payload: { id, devices, selectedDeviceIds: [devices.a1.id], totalDeviceCount: 500 }
+        payload: { id, devices, selectedDeviceIds: [devices[defaultDeviceId].id], totalDeviceCount: 500 }
       }).byId.d1.statistics
     ).toEqual(defaultState.deployments.byId.d1.statistics);
   });

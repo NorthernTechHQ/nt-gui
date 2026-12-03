@@ -11,6 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
+import { defaultDeviceId } from '@northern.tech/testing/mockData';
 import type { DeviceIssueOption } from '@northern.tech/utils/constants';
 
 import { DEVICE_ISSUE_OPTIONS, DEVICE_LIST_DEFAULTS } from '../constants';
@@ -21,13 +22,13 @@ export const mockState = {
   alerts: {
     alertList: { ...DEVICE_LIST_DEFAULTS, total: 0 },
     byDeviceId: {
-      a1: {
+      [defaultDeviceId]: {
         alerts: [
           {
             description: 'something',
             id: '31346239-3839-6262-2d63-3365622d3437',
             name: 'SSH Daemon is not running',
-            device_id: 'a1',
+            device_id: defaultDeviceId,
             level: 'CRITICAL',
             subject: {
               name: 'sshd',
