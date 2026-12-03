@@ -12,7 +12,7 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import { defaultState, render } from '@/testUtils';
-import { undefineds } from '@northern.tech/testing/mockData';
+import { defaultDeviceId, undefineds } from '@northern.tech/testing/mockData';
 import { ATTRIBUTE_SCOPES } from '@northern.tech/utils/constants';
 import { describe, expect, it } from 'vitest';
 
@@ -27,7 +27,7 @@ describe('DeviceIdentityDisplay Component', () => {
         globalSettings: { ...defaultState.users.globalSettings, id_attribute: { attribute: 'mac', scope: ATTRIBUTE_SCOPES.identity } }
       }
     };
-    const { baseElement } = render(<DeviceIdentityDisplay device={defaultState.devices.byId.a1} isEditable={false} />, { preloadedState });
+    const { baseElement } = render(<DeviceIdentityDisplay device={defaultState.devices.byId[defaultDeviceId]} isEditable={false} />, { preloadedState });
     const view = baseElement.firstChild?.firstChild as HTMLElement;
     expect(view).toMatchSnapshot();
     expect(view).toEqual(expect.not.stringMatching(undefineds));
