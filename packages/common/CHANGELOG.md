@@ -1,14 +1,45 @@
 ---
-## [0.6.1](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/common-0.6.0...@northern.tech/common-0.6.1) (2026-10-30)
+## 0.6.2 - 2026-12-03
 
 
-### Bug Fixes
 
-* **common-ui:** ensure details indicator always invites to be interacted with ([9ccd863](https://github.com/NorthernTechHQ/nt-gui/commit/9ccd863da5d426f319325570b83faf35031716ab))
-* **common:** made package esm only ([08959ae](https://github.com/NorthernTechHQ/nt-gui/commit/08959aec750dd7979a030bb7a57cf384605431c3))
-* **common:** made the auditlog list & details work with mui v9 themes ([330398f](https://github.com/NorthernTechHQ/nt-gui/commit/330398fbfdbe8d8c0797f6249f7b3f64e747ffb4))
+### Improvements
 
-## 0.6.0 - 2026-10-27
+#### common
+
+- Use typed store interactions where easily possible ([8f18d24](https://github.com/NorthernTechHQ/nt-gui/commit/8f18d2438293a16b102782a2b512dbb123fe3d49)) by @mzedel
+
+### Bug fixes
+
+#### common
+
+- Use ObjectId in devices tests ([477c866](https://github.com/NorthernTechHQ/nt-gui/commit/477c8660e8dd09f65837ed1d3a6a67d8317cad50)) by @mineralsfree
+
+### Dependency updates
+
+#### deps
+
+- Update dependency eslint to v10 ([fbfa677](https://github.com/NorthernTechHQ/nt-gui/commit/fbfa6775ece54ee4e27919186fab5879e39a4a92)) by @renovate-ring[bot]
+- Update dependency jsdom to v31 ([539f1d1](https://github.com/NorthernTechHQ/nt-gui/commit/539f1d1f68474197460286d410c6844214bc7c0f)) by @renovate-ring[bot]
+- Update development-dependencies ([7315b30](https://github.com/NorthernTechHQ/nt-gui/commit/7315b30678b1288e4625230b9cd7e42fb3229dae)) by @renovate-ring[bot]
+
+- Bumped typescript to v7 to speed up checks ([6256a74](https://github.com/NorthernTechHQ/nt-gui/commit/6256a74bf75b85eb66954b577006a3791872434a)) by @mzedel
+## @northern.tech/common-0.6.1 - 2026-10-30
+
+
+
+### Bug fixes
+
+#### common
+
+- Made the auditlog list & details work with mui v9 themes ([330398f](https://github.com/NorthernTechHQ/nt-gui/commit/330398fbfdbe8d8c0797f6249f7b3f64e747ffb4)) by @mzedel
+
+### Dependency updates
+
+#### deps
+
+- Update development-dependencies ([c87eba5](https://github.com/NorthernTechHQ/nt-gui/commit/c87eba5e8c643b8a687239c25efdbf9f88a1a82a)) by @renovate-ring[bot]
+## @northern.tech/common-ui-0.11.0 - 2026-10-27
 
 
 
