@@ -4755,7 +4755,7 @@ export type HttpParams = {
  * Task definition
  */
 export type Task = {
-  name: string;
+  name: Name;
   type: string;
   retries?: number;
   retryDelaySeconds?: number;
@@ -4765,8 +4765,8 @@ export type Task = {
 };
 
 export type Workflow = {
-  name: string;
-  description?: string;
+  name: Name;
+  description?: Text;
   version: number;
   schemaversion?: number;
   tasks: Array<Task>;
@@ -11056,7 +11056,7 @@ export type DeviceConfigInternalDeleteTenantData = {
     /**
      * ID of tenant.
      */
-    tenantId: string;
+    tenantId: TenantId;
   };
   query?: never;
   url: '/api/internal/v1/deviceconfig/tenants/{tenantId}';
@@ -11086,7 +11086,7 @@ export type DeviceConfigInternalProvisionDeviceData = {
     /**
      * ID of tenant the device belongs to.
      */
-    tenantId: string;
+    tenantId: TenantId;
   };
   query?: never;
   url: '/api/internal/v1/deviceconfig/tenants/{tenantId}/devices';
@@ -11118,11 +11118,11 @@ export type DeviceConfigInternalDecommissionDeviceData = {
     /**
      * ID of tenant the device belongs to.
      */
-    tenantId: string;
+    tenantId: TenantId;
     /**
      * ID of the target device.
      */
-    deviceId: string;
+    deviceId: DeviceId;
   };
   query?: never;
   url: '/api/internal/v1/deviceconfig/tenants/{tenantId}/devices/{deviceId}';
@@ -11153,11 +11153,11 @@ export type DeviceConfigInternalDeployDeviceConfigurationData = {
     /**
      * ID of the device.
      */
-    deviceId: string;
+    deviceId: DeviceId;
     /**
      * ID of the tenant.
      */
-    tenantId: string;
+    tenantId: TenantId;
   };
   query?: never;
   url: '/api/internal/v1/deviceconfig/tenants/{tenantId}/configurations/device/{deviceId}/deploy';
@@ -11197,7 +11197,7 @@ export type DeviceConfigManagementGetDeviceConfigurationData = {
     /**
      * ID of the device to query.
      */
-    deviceId: string;
+    deviceId: DeviceId;
   };
   query?: never;
   url: '/api/management/v1/deviceconfig/configurations/device/{deviceId}';
@@ -11237,7 +11237,7 @@ export type DeviceConfigManagementSetDeviceConfigurationData = {
     /**
      * ID of the device to query.
      */
-    deviceId: string;
+    deviceId: DeviceId;
   };
   query?: never;
   url: '/api/management/v1/deviceconfig/configurations/device/{deviceId}';
@@ -11273,7 +11273,7 @@ export type DeviceConfigManagementDeployDeviceConfigurationData = {
     /**
      * ID of the device.
      */
-    deviceId: string;
+    deviceId: DeviceId;
   };
   query?: never;
   url: '/api/management/v1/deviceconfig/configurations/device/{deviceId}/deploy';
@@ -19411,7 +19411,7 @@ export type DeleteTenantDataInternalWorkflowsData = {
     /**
      * Tenant id to remove.
      */
-    id: string;
+    id: TenantId;
   };
   query?: never;
   url: '/api/v1/tenants/{id}';
@@ -19446,7 +19446,7 @@ export type StartWorkflowData = {
     /**
      * Workflow identifier.
      */
-    name: string;
+    name: Name;
   };
   query?: never;
   url: '/api/v1/workflow/{name}';
@@ -19488,7 +19488,7 @@ export type StartBatchWorkflowsData = {
     /**
      * Workflow identifier.
      */
-    name: string;
+    name: Name;
   };
   query?: never;
   url: '/api/v1/workflow/{name}/batch';
@@ -19572,7 +19572,7 @@ export type JobStructureData = {
     /**
      * Job identifier
      */
-    id: string;
+    id: ObjectId;
   };
   query?: never;
   url: '/api/v1/jobs/{id}';
