@@ -61,6 +61,7 @@ import {
   removeDynamicGroup,
   removeReportsByGroupName,
   removeStaticGroup,
+  searchDevices,
   searchIdentities,
   selectGroup,
   setDeviceConfig,
@@ -973,6 +974,19 @@ describe('device retrieval ', () => {
       .dispatch(
         searchIdentities({ attributes: [{ attribute: 'mac', scope: 'identity' }], attribute: { name: 'mac', scope: 'identity' }, value_prefix: '00:01:' })
       )
+      .unwrap();
+    expect(total).toEqual(1);
+    expect(devices).toHaveLength(1);
+    expect(devices[0]).toMatchObject({ id: inventoryDevice.id });
+    const storeActions = store.getActions();
+    expect(storeActions.length).toEqual(expectedActions.length);
+    expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
+  });
+  it('should allow searching devices by text with additional attributes', async () => {
+    const store = mockStore({ ...defaultState });
+    const expectedActions = [{ type: searchDevices.pending.type }, { type: searchDevices.fulfilled.type }];
+    const { devices, total } = await store
+      .dispatch(searchDevices({ attributes: [{ attribute: 'mac', scope: 'identity' }], page: 1, perPage: 10, searchTerm: 'next!' }))
       .unwrap();
     expect(total).toEqual(1);
     expect(devices).toHaveLength(1);
