@@ -163,7 +163,7 @@ export const convertDeviceListStateToFilters = ({
   return { applicableFilters: nonMonitorFilters, filterTerms: mapFiltersToTerms(effectiveFilters) };
 };
 
-const filterCompare = (filter: DeviceFilter, item: DeviceFilter): boolean =>
+export const filterCompare = (filter: DeviceFilter, item: DeviceFilter): boolean =>
   Object.keys(emptyFilter).every(key => item[key as keyof DeviceFilter]?.toString() === filter[key as keyof DeviceFilter]?.toString());
 
 export const filtersFilter = (item: DeviceFilter, index: number, array: DeviceFilter[]): boolean => {
