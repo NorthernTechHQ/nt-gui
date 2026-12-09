@@ -11,16 +11,11 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import { deepCompare } from '@northern.tech/utils/helpers';
 import Cookies from 'universal-cookie';
 
-import type { SearchState } from '.';
 import { actions, sliceName } from '.';
 import { getOfflineThresholdSettings } from '../selectors';
-import type { AppDispatch } from '../store';
 import { createAppAsyncThunk } from '../store';
-import { searchDevices } from '../thunks';
-import { getSearchState } from './selectors';
 
 const cookies = new Cookies();
 
@@ -51,32 +46,4 @@ export const setOfflineThreshold = createAppAsyncThunk(`${sliceName}/setOfflineT
     return;
   }
   return dispatch(actions.setOfflineThreshold(value));
-});
-
-export const setSearchState = createAppAsyncThunk(`${sliceName}/setSearchState`, (searchState: Partial<SearchState>, { dispatch, getState }) => {
-  const currentState = getSearchState(getState());
-  const nextState = {
-    ...currentState,
-    ...searchState,
-    sort: {
-      ...currentState.sort,
-      ...searchState.sort
-    }
-  };
-  const tasks: Promise<ReturnType<AppDispatch> | unknown>[] = [];
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { isSearching: currentSearching, deviceIds: currentDevices, searchTotal: currentTotal, ...currentRequestState } = currentState;
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { isSearching: nextSearching, deviceIds: nextDevices, searchTotal: nextTotal, ...nextRequestState } = nextState;
-  if (nextRequestState.searchTerm && !deepCompare(currentRequestState, nextRequestState)) {
-    nextState.isSearching = true;
-    tasks.push(
-      dispatch(searchDevices(nextState))
-        .unwrap()
-        .then(searchResult => dispatch(actions.setSearchState({ ...searchResult, isSearching: false })))
-        .catch(() => dispatch(actions.setSearchState({ isSearching: false, searchTotal: 0 })))
-    );
-  }
-  tasks.push(Promise.resolve(dispatch(actions.setSearchState(nextState))));
-  return Promise.all(tasks);
 });

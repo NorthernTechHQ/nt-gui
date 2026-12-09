@@ -15,13 +15,6 @@ import { initialState } from './index';
 
 export const mockState = {
   ...initialState,
-  searchState: {
-    ...initialState.searchState,
-    deviceIds: [],
-    searchTerm: '',
-    searchTotal: 0,
-    sort: {}
-  },
   snackbar: {},
   uploadsById: {},
   versionInformation: {}

@@ -18,7 +18,7 @@ import { createSelector } from '@reduxjs/toolkit';
 import dayjs from 'dayjs';
 
 import { ADDONS, PLANS, defaultReports } from './appSlice/constants';
-import { getFeatures, getSearchedDevices } from './appSlice/selectors';
+import { getFeatures } from './appSlice/selectors';
 import { ATTRIBUTE_SCOPE_LABELS, DEVICE_LIST_MAXIMUM_LENGTH, UNGROUPED_GROUP } from './commonConstants';
 import { ALL_DEVICES, ATTRIBUTE_SCOPES, DEVICE_ISSUE_OPTIONS, rolesById, rolesByName, serviceProviderRolesById, uiPermissionsById } from './constants';
 import type { Role } from './constants';
@@ -252,8 +252,7 @@ export const getDeviceReportsForUser = createSelector(
 );
 
 const listTypeDeviceIdMap = {
-  deviceList: getListedDevices,
-  search: getSearchedDevices
+  deviceList: getListedDevices
 };
 const deviceMapDefault = { defaultObject: { auth_sets: [] }, cutOffSize: DEVICE_LIST_MAXIMUM_LENGTH };
 const getDeviceMappingDefaults = () => deviceMapDefault;
