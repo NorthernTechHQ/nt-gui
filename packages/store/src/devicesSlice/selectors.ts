@@ -17,6 +17,7 @@ import { createSelector } from '@reduxjs/toolkit';
 import type { DeviceFilter, DeviceGroup, DeviceSliceType } from '.';
 import type { DeviceAuthState, DeviceTier } from '../constants';
 import { DEVICE_STATES, DEVICE_TIERS, UNGROUPED_GROUP } from '../constants';
+import { filterCompare } from '../utils';
 
 export type DevicesState = { devices: DeviceSliceType };
 
@@ -89,6 +90,12 @@ export const getSelectedGroupInfo = createSelector(
     return { groupCount, selectedGroup, groupFilters };
   }
 );
+
+export const getDeviceFilterChanges = createSelector([getDeviceFilters, getSelectedGroupInfo], (filters, { groupFilters }) => {
+  const pendingFilters = filters.filter(filter => !groupFilters.some(groupFilter => filterCompare(groupFilter, filter)));
+  const removedFilters = groupFilters.filter(groupFilter => !filters.some(filter => filterCompare(groupFilter, filter)));
+  return { hasPendingChanges: !!(pendingFilters.length || removedFilters.length), pendingFilters, removedFilters };
+});
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const getGroupsByIdWithoutUngrouped = createSelector([getGroupsById], ({ [UNGROUPED_GROUP.id]: ungrouped, ...groups }) => groups);
