@@ -42,7 +42,6 @@ import type { Device, DeviceFilter, DeviceGroup, DeviceGroups, DeviceListState, 
 import { actions, sliceName } from '.';
 import storeActions from '../actions';
 import GeneralApi from '../api/general-api';
-import type { SearchState } from '../appSlice';
 import {
   ALL_DEVICE_STATES,
   DEVICE_FILTERING_OPTIONS,
@@ -65,7 +64,7 @@ import {
   iotManagerBaseURL,
   rootfsImageVersion
 } from '../constants';
-import type { DeviceAuthState, DeviceIssueOptionKey } from '../constants';
+import type { DeviceAuthState, DeviceIssueOptionKey, PaginationOptions } from '../constants';
 import {
   getAcceptedDevices,
   getDeviceReports,
@@ -679,29 +678,25 @@ export const getAllDevicesByStatus = createAppAsyncThunk(
   }
 );
 
-type SearchDevicesPayload = SearchState & { sortOptions: SortCriteria[] };
-export const searchDevices = createAppAsyncThunk(
-  `${sliceName}/searchDevices`,
-  async (passedOptions: Partial<SearchDevicesPayload> = {}, { dispatch, getState }) => {
-    const state = getState();
-    const options = { ...state.app.searchState, ...passedOptions };
-    const { page = defaultPage, searchTerm, sortOptions = [] } = options;
-    const { columnSelection = [] } = getUserSettings(state);
-    const selectedAttributes = columnSelection.map(column => ({ attribute: column.key, scope: column.scope }));
-    const attributes = attributeDuplicateFilter([...defaultAttributes, getIdAttribute(state), ...selectedAttributes], 'attribute');
-    const response = await GeneralApi.post(`${inventoryApiUrlV2}/filters/search`, {
-      page,
-      per_page: 10,
-      filters: [],
-      sort: sortOptions,
-      text: searchTerm,
-      attributes
-    }).catch(err => commonErrorHandler(err, `devices couldn't be searched.`, dispatch, commonErrorFallback));
-    const deviceAccu = reduceReceivedDevices(response.data, [], getState());
-    dispatch(actions.receivedDevices(deviceAccu.devicesById));
-    return { deviceIds: deviceAccu.ids, searchTotal: Number(response.headers[headerNames.total]) };
-  }
-);
+type SearchDevicesPayload = {
+  attributes?: SelectAttribute[];
+  searchTerm: string;
+  sortOptions?: SortCriteria[];
+} & Partial<PaginationOptions>;
+
+export const searchDevices = createAppAsyncThunk(`${sliceName}/searchDevices`, async (options: SearchDevicesPayload, { dispatch, getState }) => {
+  const { attributes: additionalAttributes = [], page = defaultPage, perPage = defaultPerPage, searchTerm, sortOptions = [] } = options;
+  const response = await GeneralApi.post<ReceivedDevice[]>(`${inventoryApiUrlV2}/filters/search`, {
+    attributes: attributeDuplicateFilter([...defaultAttributes, ...additionalAttributes], 'attribute'),
+    filters: [],
+    page,
+    per_page: perPage,
+    sort: sortOptions,
+    text: searchTerm
+  }).catch(err => commonErrorHandler(err, `devices couldn't be searched.`, dispatch, commonErrorFallback));
+  const { devicesById, ids } = reduceReceivedDevices(response.data, [], getState());
+  return { devices: ids.map(id => devicesById[id]), total: Number(response.headers[headerNames.total]) };
+});
 
 export const searchIdentities = createAppAsyncThunk(`${sliceName}/searchIdentities`, async (options: SearchIdentityParams, { dispatch, getState }) => {
   const { attributes: additionalAttributes = [], page = defaultPage, per_page = defaultPerPage, ...remainder } = options;

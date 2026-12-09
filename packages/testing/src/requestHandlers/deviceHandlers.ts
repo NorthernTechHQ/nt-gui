@@ -115,9 +115,12 @@ const deviceAttributes = [
 ];
 
 const searchHandler = validated(async ({ request }) => {
-  const { page, per_page, filters } = await request.json();
+  const { page, per_page, filters, text } = await request.json();
   if ([page, per_page, filters].some(item => !item)) {
     return new HttpResponse(null, { status: 509 });
+  }
+  if (text) {
+    return new HttpResponse(JSON.stringify([inventoryDevice]), { headers: { [headerNames.total]: 1 } });
   }
   const filter = filters.find(filter => filter.scope === 'identity' && filter.attribute === 'status' && Object.values(DEVICE_STATES).includes(filter.value));
   const status = filter?.value || '';
