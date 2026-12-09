@@ -16,9 +16,6 @@ import type { SnackbarProps } from '@mui/material';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 
-import type { SortOptions } from '../constants';
-import { SORTING_OPTIONS } from '../constants';
-
 export const sliceName = 'app';
 
 const getYesterday = () => {
@@ -29,16 +26,6 @@ const getYesterday = () => {
 
 export interface SnackbarContent extends Pick<SnackbarProps, 'action' | 'autoHideDuration' | 'message' | 'open'> {
   preventClickToCopy?: boolean;
-}
-
-export interface SearchState {
-  deviceIds: string[];
-  isSearching: boolean;
-  page?: number;
-  perPage?: number;
-  searchTerm: string;
-  searchTotal: number;
-  sort: SortOptions;
 }
 
 export interface Upload {
@@ -75,7 +62,6 @@ export type AppSliceType = {
   newThreshold: string;
   offlineThreshold: string;
   recaptchaSiteKey: string;
-  searchState: SearchState;
   sentry: SentryConfig;
   snackbar: SnackbarContent;
   stripeAPIKey: string;
@@ -116,17 +102,6 @@ export const initialState: AppSliceType = {
   hostedAnnouncement: '',
   docsVersion: '',
   recaptchaSiteKey: '',
-  searchState: {
-    deviceIds: [],
-    searchTerm: '',
-    searchTotal: 0,
-    isSearching: false,
-    sort: {
-      direction: SORTING_OPTIONS.desc
-      // key: null,
-      // scope: null
-    }
-  },
   sentry: {
     location: '',
     replaysSessionSampleRate: 0.1,
@@ -176,12 +151,6 @@ export const appSlice = createSlice({
     },
     setAnnouncement: (state, action: PayloadAction<string>) => {
       state.hostedAnnouncement = action.payload;
-    },
-    setSearchState: (state, action) => {
-      state.searchState = {
-        ...state.searchState,
-        ...action.payload
-      };
     },
     setOfflineThreshold: (state, action: PayloadAction<string>) => {
       state.offlineThreshold = action.payload;

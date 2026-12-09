@@ -20,7 +20,6 @@ export type AppState = { app: AppSliceType };
 export const getDocsVersion = (state: AppState) => state.app.docsVersion;
 export const getFeatures = (state: AppState) => state.app.features;
 export const getVersionInformation = (state: AppState) => state.app.versionInformation;
-export const getSearchState = (state: AppState) => state.app.searchState;
 export const getUploads = (state: AppState) => state.app.uploadsById;
 export const getSnackbar = (state: AppState) => state.app.snackbar;
 export const getHostAddress = (state: AppState) => state.app.hostAddress;
@@ -35,6 +34,5 @@ export const getFeedbackProbability = (state: AppState) => state.app.feedbackPro
 export const getAppInitDone = (state: AppState) => state.app.appInitDone;
 
 export const getIsUploading = createSelector([getUploads], uploadsById => !!Object.keys(uploadsById).length);
-export const getSearchedDevices = createSelector([getSearchState], ({ deviceIds }) => deviceIds);
 
 export const getIsPreview = createSelector([getVersionInformation], ({ version }) => version === 'next');

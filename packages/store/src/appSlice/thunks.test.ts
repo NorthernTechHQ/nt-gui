@@ -17,10 +17,8 @@ import { thunk } from 'redux-thunk';
 import { describe, expect, it } from 'vitest';
 
 import { actions } from '.';
-import { actions as deviceActions } from '../devicesSlice';
 import { commonErrorHandler } from '../store';
-import { searchDevices } from '../thunks';
-import { setFirstLoginAfterSignup, setOfflineThreshold, setSearchState } from './thunks';
+import { setFirstLoginAfterSignup, setOfflineThreshold } from './thunks';
 
 const middlewares = [thunk];
 const mockStore = configureMockStore(middlewares);
@@ -60,22 +58,6 @@ describe('app actions', () => {
       { type: setOfflineThreshold.fulfilled.type }
     ];
     await store.dispatch(setOfflineThreshold());
-    const storeActions = store.getActions();
-    expect(storeActions.length).toEqual(expectedActions.length);
-    expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
-  });
-  it('should handle searching', async () => {
-    const store = mockStore({ ...defaultState });
-    const expectedActions = [
-      { type: setSearchState.pending.type },
-      { type: searchDevices.pending.type },
-      { type: actions.setSearchState.type, payload: { ...defaultState.app.searchState, isSearching: true, searchTerm: 'next!' } },
-      { type: deviceActions.receivedDevices.type, payload: {} },
-      { type: searchDevices.fulfilled.type },
-      { type: actions.setSearchState.type, payload: { deviceIds: [], isSearching: false, searchTotal: 0 } },
-      { type: setSearchState.fulfilled.type }
-    ];
-    await store.dispatch(setSearchState({ searchTerm: 'next!' }));
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
