@@ -6612,7 +6612,7 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant.
       responses:
@@ -6630,7 +6630,7 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant the device belongs to.
       requestBody:
@@ -6655,13 +6655,13 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant the device belongs to.
         - in: path
           name: deviceId
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: ID of the target device.
       responses:
@@ -6684,13 +6684,13 @@ paths:
         - in: path
           name: deviceId
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: ID of the device.
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of the tenant.
       responses:
@@ -6716,8 +6716,7 @@ paths:
         - in: path
           name: deviceId
           schema:
-            type: string
-            format: uuid
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: ID of the device to query.
       responses:
@@ -6751,7 +6750,7 @@ paths:
         - in: path
           name: deviceId
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: ID of the device to query.
       responses:
@@ -6781,7 +6780,7 @@ paths:
         - in: path
           name: deviceId
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: ID of the device.
       responses:
@@ -14410,7 +14409,7 @@ paths:
           description: Tenant id to remove.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
       responses:
         '204':
           description: Tenant data removed
@@ -14430,7 +14429,7 @@ paths:
           description: Workflow identifier.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Name'
       requestBody:
         description: Contains the definition of the job to be started.
         content:
@@ -14469,7 +14468,7 @@ paths:
           description: Workflow identifier.
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/Name'
       requestBody:
         description: Contains the definition of the job to be started.
         content:
@@ -14549,7 +14548,7 @@ paths:
           description: Job identifier
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/ObjectId'
       responses:
         '200':
           description: Successful query
@@ -21668,7 +21667,7 @@ components:
       type: object
       properties:
         name:
-          type: string
+          $ref: '#/components/schemas/Name'
         type:
           type: string
         retries:
@@ -21692,9 +21691,9 @@ components:
       type: object
       properties:
         name:
-          type: string
+          $ref: '#/components/schemas/Name'
         description:
-          type: string
+          $ref: '#/components/schemas/Text'
         version:
           type: integer
         schemaversion:
