@@ -14,9 +14,9 @@
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import dayjs from 'dayjs';
 
+import preview from '../../../../.storybook/preview';
 import { Form } from './Form';
 import { TimeframePicker } from './TimeframePicker';
 
@@ -24,7 +24,7 @@ const now = dayjs();
 const weekAgo = now.subtract(7, 'days');
 const monthAgo = now.subtract(30, 'days');
 
-const meta: Meta<typeof TimeframePicker> = {
+const meta = preview.meta({
   component: TimeframePicker,
   title: 'common-ui/forms/TimeframePicker',
   decorators: [
@@ -39,20 +39,16 @@ const meta: Meta<typeof TimeframePicker> = {
       </LocalizationProvider>
     )
   ]
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof TimeframePicker>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'TimeframePicker',
   args: {
     tonight: now.toISOString()
   }
-};
+});
 
-export const WithHelperText: Story = {
+export const WithHelperText = meta.story({
   name: 'With Helper Text',
   parameters: { startDate: monthAgo.toISOString() },
   args: {
@@ -60,4 +56,4 @@ export const WithHelperText: Story = {
     helperText: 'Only the last 7 days of data are available on your current plan',
     hasHelperText: ({ startDate }) => dayjs(startDate).isBefore(weekAgo)
   }
-};
+});

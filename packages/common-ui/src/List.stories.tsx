@@ -14,8 +14,8 @@
 import { Checkbox } from '@mui/material';
 
 import { SORTING_OPTIONS } from '@northern.tech/utils/constants';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import preview from '../../../.storybook/preview';
 import type { ColumnHeader, ListItemComponentProps } from './List';
 import { CommonList } from './List';
 
@@ -83,16 +83,12 @@ const listState = {
   total: sampleItems.length
 };
 
-const meta: Meta<typeof CommonList<SampleItem>> = {
+const meta = preview.meta({
   component: CommonList,
   title: 'common-ui/List'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CommonList<SampleItem>>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'List',
   args: {
     columnHeaders: sampleColumns,
@@ -108,41 +104,41 @@ export const Primary: Story = {
     onSort: (attribute: object) => console.log('Sort:', attribute),
     pageLoading: false
   }
-};
+});
 
-export const WithSelection: Story = {
+export const WithSelection = meta.story({
   name: 'With Selection',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     listState: { ...listState, selection: [0, 2] },
     onSelect: (rows: number[]) => console.log('Selected rows:', rows)
   }
-};
+});
 
-export const ResizableColumns: Story = {
+export const ResizableColumns = meta.story({
   name: 'Resizable Columns',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     customColumnSizes: [
       { name: 'status', scope: 'system' },
       { name: 'created', scope: 'system' }
     ],
     onResizeColumns: (columns: { attribute: { name: string; scope: string }; size: number }[]) => console.log('Resized columns:', columns)
   }
-};
+});
 
-export const WithSortingNotes: Story = {
+export const WithSortingNotes = meta.story({
   name: 'With Sorting Notes',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     sortingNotes: { name: 'Sorting by Name will only work properly with items that already have a name defined' }
   }
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   name: 'Loading',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     pageLoading: true
   }
-};
+});

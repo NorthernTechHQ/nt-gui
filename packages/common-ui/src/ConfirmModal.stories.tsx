@@ -11,11 +11,10 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { ConfirmModal } from './ConfirmModal';
 
-const meta: Meta<typeof ConfirmModal> = {
+const meta = preview.meta({
   title: 'common-ui/ConfirmModal',
   component: ConfirmModal,
   argTypes: {
@@ -24,13 +23,9 @@ const meta: Meta<typeof ConfirmModal> = {
       options: ['xs', 'sm', 'md', 'lg']
     }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ConfirmModal>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <ConfirmModal {...props} />,
   name: 'ConfirmModal',
   args: {
@@ -44,22 +39,22 @@ export const Primary: Story = {
     open: true,
     toType: 'my-device-name'
   }
-};
+});
 
-export const WithoutTypeConfirmation: Story = {
+export const WithoutTypeConfirmation = meta.story({
   name: 'Without Type Confirmation',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     description: 'The deployment will be aborted and all pending devices will be skipped.',
     header: 'Abort deployment?',
     toType: undefined
   }
-};
+});
 
-export const NonDestructive: Story = {
+export const NonDestructive = meta.story({
   name: 'Non Destructive',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     confirmButtonText: 'Save changes',
     description: 'The updated settings will be applied to all devices in this group.',
     header: 'Apply settings?',
@@ -67,12 +62,12 @@ export const NonDestructive: Story = {
     maxWidth: 'sm',
     toType: undefined
   }
-};
+});
 
-export const WithRichDescription: Story = {
+export const WithRichDescription = meta.story({
   name: 'With Rich Description',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     description: (
       <div className="flexbox column">
         <b>This action cannot be undone</b>
@@ -82,4 +77,4 @@ export const WithRichDescription: Story = {
     header: 'Delete release?',
     toType: 'release-1.0.0'
   }
-};
+});

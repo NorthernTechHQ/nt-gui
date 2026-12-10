@@ -13,23 +13,18 @@
 //    limitations under the License.
 import { TextField } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { ControlledAutoComplete } from './Autocomplete';
 import { Form } from './Form';
 
 const updateTypes = ['single-file', 'directory', 'rootfs-image', 'deb', 'docker'];
 
-const meta: Meta<typeof ControlledAutoComplete<string>> = {
+const meta = preview.meta({
   component: ControlledAutoComplete,
   title: 'common-ui/forms/Autocomplete'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ControlledAutoComplete<string>>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Autocomplete',
   render: args => (
     <Form defaultValues={{ updateType: null }} onSubmit={() => {}}>
@@ -43,9 +38,9 @@ export const Primary: Story = {
     options: updateTypes,
     renderInput: params => <TextField {...params} label="Update type" placeholder="Any" style={{ width: 300 }} />
   }
-};
+});
 
-export const FreeSolo: Story = {
+export const FreeSolo = meta.story({
   name: 'Free Solo',
   render: args => (
     <Form defaultValues={{ updateType: '' }} onSubmit={() => {}}>
@@ -53,14 +48,14 @@ export const FreeSolo: Story = {
     </Form>
   ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     freeSolo: true,
     handleHomeEndKeys: true,
     renderInput: params => <TextField {...params} label="Update type" placeholder="Type or select a type" style={{ width: 300 }} />
   }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled',
   render: args => (
     <Form defaultValues={{ updateType: 'rootfs-image' }} onSubmit={() => {}}>
@@ -68,7 +63,7 @@ export const Disabled: Story = {
     </Form>
   ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disabled: true
   }
-};
+});

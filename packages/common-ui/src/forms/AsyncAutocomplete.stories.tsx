@@ -11,8 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { AsyncAutocomplete, ControlledAsyncAutocomplete } from './AsyncAutocomplete';
 import { Form } from './Form';
 
@@ -36,16 +35,12 @@ const sharedProps = {
   style: { width: 400 }
 };
 
-const meta: Meta<typeof AsyncAutocomplete<ReleaseOption>> = {
+const meta = preview.meta({
   component: AsyncAutocomplete,
   title: 'common-ui/forms/AsyncAutocomplete'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof AsyncAutocomplete<ReleaseOption>>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'AsyncAutocomplete',
   args: {
     ...sharedProps,
@@ -53,33 +48,33 @@ export const Primary: Story = {
     selectionAttribute: 'id',
     onChange: (value: ReleaseOption | string | null) => console.log('onChange:', value)
   }
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   name: 'Loading Results',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     options: []
   }
-};
+});
 
-export const WithSelection: Story = {
+export const WithSelection = meta.story({
   name: 'With Preselected Value',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     value: options[1]
   }
-};
+});
 
-export const Controlled: Story = {
+export const Controlled = meta.story({
   name: 'ControlledAsyncAutocomplete',
   args: {
-    ...Primary.args
+    ...Primary.input.args
   },
   render: () => (
     <Form defaultValues={{ release: null }} onSubmit={() => {}}>
       <ControlledAsyncAutocomplete {...sharedProps} name="release" />
     </Form>
   )
-};
+});

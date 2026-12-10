@@ -11,30 +11,25 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { DrawerTitle } from './DrawerTitle';
 
-const meta: Meta<typeof DrawerTitle> = {
+const meta = preview.meta({
   component: DrawerTitle,
   includeStories: ['Primary', 'Secondary'],
   title: 'common-ui/DrawerTitle'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof DrawerTitle>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <DrawerTitle {...props} />,
   name: 'DrawerTitle',
   args: {
     onClose: () => alert('closing the drawer'),
     title: 'Some title'
   }
-};
+});
 
-export const Secondary: Story = {
+export const Secondary = meta.story({
   render: props => <DrawerTitle {...props} />,
   name: 'DrawerTitleFull',
   args: {
@@ -44,4 +39,4 @@ export const Secondary: Story = {
     preCloser: <div>anything can be put here</div>,
     title: 'Some title'
   }
-};
+});

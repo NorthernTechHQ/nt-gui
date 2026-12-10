@@ -2,7 +2,8 @@
   "extends": "@northern.tech/typescript-config/react-library.json",
   "exclude": ["dist", "build", "node_modules"],
   "compilerOptions": {
-    "rootDir": ".",
+    // to support the shared preview import from storybook
+    "rootDir": "../..",
     "paths": {
       "@/*": ["./*"]
     }

@@ -13,20 +13,15 @@
 //    limitations under the License.
 import { Button } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { ClickFilter } from './ClickFilter';
 
-const meta: Meta<typeof ClickFilter> = {
+const meta = preview.meta({
   component: ClickFilter,
   title: 'common-ui/forms/ClickFilter'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ClickFilter>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'ClickFilter',
   render: args => (
     <ClickFilter {...args}>
@@ -38,4 +33,4 @@ export const Primary: Story = {
   args: {
     disabled: true
   }
-};
+});

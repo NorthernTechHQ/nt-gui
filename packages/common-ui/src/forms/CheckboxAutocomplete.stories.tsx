@@ -11,8 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { CheckboxAutocomplete, ControlledCheckboxAutocomplete } from './CheckboxAutocomplete';
 import { Form } from './Form';
 
@@ -35,49 +34,45 @@ const sharedProps = {
   style: { width: 400 }
 };
 
-const meta: Meta<typeof CheckboxAutocomplete<GroupOption>> = {
+const meta = preview.meta({
   component: CheckboxAutocomplete,
   title: 'common-ui/forms/CheckboxAutocomplete'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CheckboxAutocomplete<GroupOption>>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'CheckboxAutocomplete',
   args: {
     ...sharedProps,
     labelAttribute: 'title',
     onChange: (value: GroupOption[]) => console.log('onChange:', value)
   }
-};
+});
 
-export const WithSelection: Story = {
+export const WithSelection = meta.story({
   name: 'With Preselected Values',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     value: [options[0], options[2]]
   }
-};
+});
 
-export const ChipDisplay: Story = {
+export const ChipDisplay = meta.story({
   name: 'Chip Display',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     chipDisplay: true,
     value: [options[0], options[1]]
   }
-};
+});
 
-export const Controlled: Story = {
+export const Controlled = meta.story({
   name: 'ControlledCheckboxAutocomplete',
   args: {
-    ...Primary.args
+    ...Primary.input.args
   },
   render: () => (
     <Form defaultValues={{ groups: [options[1]] }} onSubmit={() => {}}>
       <ControlledCheckboxAutocomplete {...sharedProps} name="groups" />
     </Form>
   )
-};
+});

@@ -15,11 +15,11 @@ import { Provider } from 'react-redux';
 
 import { defaultState as preloadedState } from '@northern.tech/store/mockState';
 import { getConfiguredStore } from '@northern.tech/store/store';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import preview from '../../../.storybook/preview';
 import { DOCSTIPS, DocsLink, DocsTextLink, DocsTooltip, InlineLaunchIcon } from './DocsLink';
 
-const meta: Meta<typeof DocsLink> = {
+const meta = preview.meta({
   component: DocsLink,
   title: 'common-ui/DocsLink',
   decorators: [
@@ -32,13 +32,9 @@ const meta: Meta<typeof DocsLink> = {
       );
     }
   ]
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof DocsLink>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <DocsLink {...props} />,
   name: 'DocsLink',
   args: {
@@ -46,9 +42,9 @@ export const Primary: Story = {
     title: 'more info shown here',
     style: {}
   }
-};
+});
 
-export const WithChildren: Story = {
+export const WithChildren = meta.story({
   render: props => (
     <DocsLink {...props}>
       read up on artifacts <InlineLaunchIcon />
@@ -59,11 +55,9 @@ export const WithChildren: Story = {
     path: 'overview/artifact',
     className: ''
   }
-};
+});
 
-type TooltipStory = StoryObj<typeof DocsTooltip>;
-
-export const Tooltip: TooltipStory = {
+export const Tooltip = meta.story({
   render: props => <DocsTooltip {...props} />,
   name: 'DocsTooltip',
   argTypes: {
@@ -76,11 +70,9 @@ export const Tooltip: TooltipStory = {
     id: DOCSTIPS.phasedDeployments.id,
     anchor: {}
   }
-};
+});
 
-type TextLinkStory = StoryObj<typeof DocsTextLink>;
-
-export const TextLink: TextLinkStory = {
+export const TextLink = meta.story({
   render: props => (
     <p>
       Delta artifacts reduce the amount of data transferred to your devices. <DocsTextLink {...props} />
@@ -98,4 +90,4 @@ export const TextLink: TextLinkStory = {
     children: 'Learn more about delta artifacts',
     typographyProps: { variant: 'body1' }
   }
-};
+});

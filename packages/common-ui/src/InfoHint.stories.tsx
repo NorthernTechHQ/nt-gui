@@ -17,13 +17,13 @@ import { BrowserRouter } from 'react-router';
 import { BENEFITS } from '@northern.tech/store/constants';
 import { defaultState as preloadedState } from '@northern.tech/store/mockState';
 import { getConfiguredStore } from '@northern.tech/store/store';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import preview from '../../../.storybook/preview';
 import { DOCSTIPS, DocsTooltip } from './DocsLink';
 import EnterpriseNotification from './EnterpriseNotification';
 import { InfoHint, InfoHintContainer } from './InfoHint';
 
-const meta: Meta<typeof InfoHint> = {
+const meta = preview.meta({
   title: 'common-ui/InfoHint',
   component: InfoHint,
   includeStories: ['Primary', 'Dense', 'Secondary'],
@@ -36,22 +36,18 @@ const meta: Meta<typeof InfoHint> = {
       ]
     }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof InfoHint>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <InfoHint {...props} />,
   name: 'InfoHint',
   args: {
     content: 'something very helpful getting hinted at here',
     style: {}
   }
-};
+});
 
-export const Dense: Story = {
+export const Dense = meta.story({
   render: props => <InfoHint {...props} />,
   name: 'Dense',
   args: {
@@ -59,11 +55,9 @@ export const Dense: Story = {
     variant: 'dense',
     className: ''
   }
-};
+});
 
-type StorySecondary = StoryObj<typeof InfoHintContainer>;
-
-export const Secondary: StorySecondary = {
+export const Secondary = meta.story({
   render: props => (
     <InfoHintContainer {...props}>
       <EnterpriseNotification id={BENEFITS.retryDeployments.id} size="small" />
@@ -84,4 +78,4 @@ export const Secondary: StorySecondary = {
   ],
   name: 'InfoHintContainer',
   args: {}
-};
+});

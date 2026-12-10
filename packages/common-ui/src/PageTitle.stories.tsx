@@ -11,18 +11,13 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { PageTitle, getPageTitle } from './PageTitle';
 
-const meta: Meta<typeof PageTitle> = {
+const meta = preview.meta({
   component: PageTitle,
   title: 'common-ui/PageTitle'
-};
-
-export default meta;
-
-type Story = StoryObj<typeof PageTitle>;
+});
 
 // the component only renders a <title>, which React hoists into the document head - so the story shows the resulting title as well
 const renderWithPreview = ({ segments }: { segments: (string | undefined)[] }) => (
@@ -34,20 +29,20 @@ const renderWithPreview = ({ segments }: { segments: (string | undefined)[] }) =
   </>
 );
 
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'PageTitle',
   render: renderWithPreview,
   args: { segments: ['Accepted', 'Devices'] }
-};
+});
 
-export const SingleSegment: Story = {
+export const SingleSegment = meta.story({
   name: 'Single Segment',
   render: renderWithPreview,
   args: { segments: ['Releases'] }
-};
+});
 
-export const WithEmptySegments: Story = {
+export const WithEmptySegments = meta.story({
   name: 'With Empty Segments',
   render: renderWithPreview,
   args: { segments: [undefined, 'Deployments', ''] }
-};
+});

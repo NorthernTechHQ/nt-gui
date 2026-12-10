@@ -11,23 +11,18 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { ExpandableAttribute } from './ExpandableAttribute';
 
 const longValue =
   'something long, something long, something long, something long, something long, something long, something long, something long, something long, something long, something long';
 
-const meta: Meta<typeof ExpandableAttribute> = {
+const meta = preview.meta({
   title: 'common-ui/ExpandableAttribute',
   component: ExpandableAttribute
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ExpandableAttribute>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <ExpandableAttribute {...props} />,
   name: 'ExpandableAttribute',
   args: {
@@ -41,38 +36,38 @@ export const Primary: Story = {
       maxHeight: 200
     }
   }
-};
+});
 
-export const Copyable: Story = {
+export const Copyable = meta.story({
   render: props => <ExpandableAttribute {...props} />,
   name: 'Copyable',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     copyToClipboard: true,
     primary: 'Device ID',
     secondary: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
     setSnackbar: (message: string) => console.log(`snack showing: ${message}`)
   }
-};
+});
 
-export const WithoutDivider: Story = {
+export const WithoutDivider = meta.story({
   render: props => <ExpandableAttribute {...props} />,
   name: 'Without divider',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     dividerDisabled: true,
     primary: 'MAC address',
     secondary: 'dc:a6:32:12:ad:bf'
   }
-};
+});
 
-export const CustomSecondaryTypography: Story = {
+export const CustomSecondaryTypography = meta.story({
   render: props => <ExpandableAttribute {...props} />,
   name: 'With custom secondary typography',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     primary: 'Artifact name',
     secondary: longValue,
     secondaryTypographyProps: { color: 'primary', variant: 'body1' }
   }
-};
+});

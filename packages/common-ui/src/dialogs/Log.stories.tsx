@@ -17,8 +17,8 @@ import { Button } from '@mui/material';
 
 import { defaultState as preloadedState } from '@northern.tech/store/mockState';
 import { getConfiguredStore } from '@northern.tech/store/store';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import preview from '../../../../.storybook/preview';
 import { LogDialog } from './Log';
 
 const sampleLogData = `2025-01-15 10:30:45 INFO: Starting deployment
@@ -30,7 +30,7 @@ const sampleLogData = `2025-01-15 10:30:45 INFO: Starting deployment
 2025-01-15 10:31:45 INFO: Device online
 2025-01-15 10:31:46 INFO: Deployment successful`;
 
-const meta: Meta<typeof LogDialog> = {
+const meta = preview.meta({
   component: LogDialog,
   title: 'common-ui/dialogs/Log',
   decorators: [
@@ -43,13 +43,9 @@ const meta: Meta<typeof LogDialog> = {
       );
     }
   ]
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof LogDialog>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Log',
   args: {
     type: 'deviceLog',
@@ -61,9 +57,9 @@ export const Primary: Story = {
     },
     onClose: () => console.log('Dialog closed')
   }
-};
+});
 
-export const ConfigLog: Story = {
+export const ConfigLog = meta.story({
   name: 'Config Update Log',
   args: {
     type: 'configUpdateLog',
@@ -73,12 +69,12 @@ export const ConfigLog: Story = {
     context: {},
     onClose: () => console.log('Dialog closed')
   }
-};
+});
 
-export const WithExtraContent: Story = {
+export const WithExtraContent = meta.story({
   name: 'With Extra Content',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     className: 'margin-top-small',
     children: (
       <div className="flexbox center-aligned space-between margin-top-small">
@@ -87,4 +83,4 @@ export const WithExtraContent: Story = {
       </div>
     )
   }
-};
+});

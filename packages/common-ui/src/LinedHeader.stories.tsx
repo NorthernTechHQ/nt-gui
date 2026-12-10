@@ -11,31 +11,26 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import LinedHeader from './LinedHeader';
 
-const meta: Meta<typeof LinedHeader> = {
+const meta = preview.meta({
   component: LinedHeader,
   title: 'common-ui/LinedHeader'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof LinedHeader>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'LinedHeader',
   args: {
     heading: 'Dashboard Header',
     className: ''
   }
-};
+});
 
-export const Centered: Story = {
+export const Centered = meta.story({
   name: 'Centered',
   args: {
     heading: 'Centered Header',
     centered: true
   }
-};
+});

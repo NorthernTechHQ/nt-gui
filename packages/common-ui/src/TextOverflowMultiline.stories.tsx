@@ -11,14 +11,13 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { TextOverflowMultiline } from './TextOverflowMultiline';
 
 const longText =
   'This release contains the delta update payload for the gateway fleet, together with the accompanying provisioning scripts, the updated device configuration defaults and a set of release notes that are deliberately long enough to be clamped by the component.';
 
-const meta: Meta<typeof TextOverflowMultiline> = {
+const meta = preview.meta({
   component: TextOverflowMultiline,
   title: 'common-ui/TextOverflowMultiline',
   decorators: [
@@ -28,40 +27,36 @@ const meta: Meta<typeof TextOverflowMultiline> = {
       </div>
     )
   ]
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof TextOverflowMultiline>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'TextOverflowMultiline',
   args: {
     children: longText,
     variant: 'body1'
   }
-};
+});
 
-export const SingleLine: Story = {
+export const SingleLine = meta.story({
   name: 'Single Line',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     lines: 1
   }
-};
+});
 
-export const ManyLines: Story = {
+export const ManyLines = meta.story({
   name: 'Many Lines',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     lines: 5
   }
-};
+});
 
-export const WithOverflowCallback: Story = {
+export const WithOverflowCallback = meta.story({
   name: 'With Overflow Callback',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onOverflowChange: (isOverflowing: boolean) => console.log('overflowing:', isOverflowing)
   }
-};
+});

@@ -82,7 +82,7 @@ import {
   Typography
 } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import preview from '../../../../.storybook/preview';
 
 const MuiComponents = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -551,18 +551,14 @@ const MuiComponents = () => {
   );
 };
 
-const meta: Meta<typeof MuiComponents> = {
+const meta = preview.meta({
   title: 'common/ThemeExplorer/AllComponents',
   component: MuiComponents,
   parameters: {
     layout: 'fullscreen'
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof MuiComponents>;
-
-export const AllComponents: Story = {
+export const AllComponents = meta.story({
   render: () => <MuiComponents />
-};
+});

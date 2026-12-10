@@ -11,20 +11,15 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { SharedSnackbar } from './SharedSnackbar';
 
-const meta: Meta<typeof SharedSnackbar> = {
+const meta = preview.meta({
   component: SharedSnackbar,
   title: 'common-ui/SharedSnackbar'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof SharedSnackbar>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'SharedSnackbar',
   args: {
     snackbar: {
@@ -34,9 +29,9 @@ export const Primary: Story = {
     },
     setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
   }
-};
+});
 
-export const PreventCopy: Story = {
+export const PreventCopy = meta.story({
   name: 'Prevent Click to Copy',
   args: {
     snackbar: {
@@ -47,9 +42,9 @@ export const PreventCopy: Story = {
     },
     setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
   }
-};
+});
 
-export const IgnoringClickaway: Story = {
+export const IgnoringClickaway = meta.story({
   name: 'Ignoring clickaway dismissals',
   args: {
     snackbar: {
@@ -60,9 +55,9 @@ export const IgnoringClickaway: Story = {
     },
     setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
   }
-};
+});
 
-export const WithCustomContent: Story = {
+export const WithCustomContent = meta.story({
   name: 'With custom content',
   args: {
     snackbar: {
@@ -71,4 +66,4 @@ export const WithCustomContent: Story = {
     },
     setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
   }
-};
+});

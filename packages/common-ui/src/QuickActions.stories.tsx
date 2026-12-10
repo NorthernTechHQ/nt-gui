@@ -13,8 +13,7 @@
 //    limitations under the License.
 import { CloudUpload as CloudUploadIcon, Delete as DeleteIcon, Link as LinkIcon } from '@mui/icons-material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import type { QuickAction } from './QuickActions';
 import { BaseQuickActions } from './QuickActions';
 
@@ -43,16 +42,12 @@ const actions: QuickAction[] = [
   }
 ];
 
-const meta: Meta<typeof BaseQuickActions> = {
+const meta = preview.meta({
   component: BaseQuickActions,
   title: 'common-ui/QuickActions'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof BaseQuickActions>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'QuickActions',
   args: {
     actions,
@@ -60,21 +55,21 @@ export const Primary: Story = {
     label: '2 releases selected',
     onToggle: (open: boolean) => console.log(`quick actions ${open ? 'opened' : 'closed'}`)
   }
-};
+});
 
-export const SingleAction: Story = {
+export const SingleAction = meta.story({
   name: 'Single Action',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     actions: [actions[0]],
     label: '1 device selected'
   }
-};
+});
 
-export const WithOnboarding: Story = {
+export const WithOnboarding = meta.story({
   name: 'With Onboarding Component',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onboardingComponent: <div className="margin-right">Onboarding tip can be anchored here</div>
   }
-};
+});

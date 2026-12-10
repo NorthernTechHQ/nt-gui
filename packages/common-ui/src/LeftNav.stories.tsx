@@ -15,8 +15,7 @@ import { BrowserRouter } from 'react-router';
 
 import { Launch, Settings as SettingsIcon } from '@mui/icons-material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { LeftNav } from './LeftNav';
 
 const sampleSections = [
@@ -44,7 +43,7 @@ const sampleSections = [
   }
 ];
 
-const meta: Meta<typeof LeftNav> = {
+const meta = preview.meta({
   component: LeftNav,
   title: 'common-ui/LeftNav',
   decorators: [
@@ -54,22 +53,18 @@ const meta: Meta<typeof LeftNav> = {
       </BrowserRouter>
     )
   ]
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof LeftNav>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'LeftNav',
   args: {
     sections: sampleSections
   }
-};
+});
 
-export const SingleSection: Story = {
+export const SingleSection = meta.story({
   name: 'Single Section',
   args: {
     sections: [sampleSections[0]]
   }
-};
+});

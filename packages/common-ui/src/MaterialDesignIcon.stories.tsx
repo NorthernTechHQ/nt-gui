@@ -12,11 +12,11 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import { mdiAccount, mdiHome, mdiImageBrokenVariant } from '@mdi/js';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import preview from '../../../.storybook/preview';
 import MaterialDesignIcon from './MaterialDesignIcon';
 
-const meta: Meta<typeof MaterialDesignIcon> = {
+const meta = preview.meta({
   component: MaterialDesignIcon,
   title: 'common-ui/MaterialDesignIcon',
   argTypes: {
@@ -29,32 +29,28 @@ const meta: Meta<typeof MaterialDesignIcon> = {
       }
     }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof MaterialDesignIcon>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'MaterialDesignIcon',
   args: {
     path: 'account',
     className: '',
     style: { fontSize: 48 }
   }
-};
+});
 
-export const Large: Story = {
+export const Large = meta.story({
   name: 'Large',
   args: {
     path: 'home',
     fontSize: 'large'
   }
-};
+});
 
-export const Fallback: Story = {
+export const Fallback = meta.story({
   name: 'Fallback',
   args: {
     style: { fontSize: 48 }
   }
-};
+});

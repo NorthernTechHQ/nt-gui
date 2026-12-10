@@ -11,8 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { ChipSelect } from './ChipSelect';
 import { Form } from './Form';
 
@@ -22,19 +21,15 @@ const options = ['raspberrypi4', 'raspberrypi5', 'beaglebone', 'qemux86-64'];
 
 const defaultValues: ChipSelectFormValues = { deviceTypes: ['raspberrypi4', 'qemux86-64'] };
 
-const meta: Meta<typeof ChipSelect<ChipSelectFormValues>> = {
+const meta = preview.meta({
   component: ChipSelect,
   title: 'common-ui/forms/ChipSelect',
   argTypes: {
     disabled: { control: { type: 'radio' }, options: [true, false] }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ChipSelect<ChipSelectFormValues>>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'ChipSelect',
   render: args => (
     <Form defaultValues={defaultValues} onSubmit={() => {}}>
@@ -50,29 +45,29 @@ export const Primary: Story = {
     options,
     placeholder: 'Select device types'
   }
-};
+});
 
-export const TruncatedList: Story = {
+export const TruncatedList = meta.story({
   name: 'Truncated Tag List',
-  render: Primary.render,
+  render: Primary.input.render,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     chipDisplay: false,
     forcePopupIcon: true
   }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled',
-  render: Primary.render,
+  render: Primary.input.render,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disabled: true,
     helperText: undefined
   }
-};
+});
 
-export const WithValidation: Story = {
+export const WithValidation = meta.story({
   name: 'With Validation',
   render: args => (
     <Form defaultValues={{ deviceTypes: [] }} onSubmit={() => {}}>
@@ -80,7 +75,7 @@ export const WithValidation: Story = {
     </Form>
   ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     rules: { required: 'At least one device type is required' }
   }
-};
+});

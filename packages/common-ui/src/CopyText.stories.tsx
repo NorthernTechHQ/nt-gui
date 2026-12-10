@@ -11,32 +11,27 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { CopyTextToClipboard as CopyText } from './CopyText';
 
-const meta: Meta<typeof CopyText> = {
+const meta = preview.meta({
   title: 'common-ui/CopyText',
   component: CopyText
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CopyText>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'CopyText',
   args: {
     notify: true,
     token: 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.mender-demo-token',
     onCopy: () => alert('copied this')
   }
-};
+});
 
-export const WithoutNotification: Story = {
+export const WithoutNotification = meta.story({
   name: 'Without notification',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     notify: false
   }
-};
+});

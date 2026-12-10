@@ -13,8 +13,7 @@
 //    limitations under the License.
 import { Button, Chip } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { ContentSection } from './ContentSection';
 import { TwoColumnData } from './TwoColumnData';
 
@@ -25,54 +24,50 @@ const deviceIdentity = {
   status: 'accepted'
 };
 
-const meta: Meta<typeof ContentSection> = {
+const meta = preview.meta({
   component: ContentSection,
   title: 'common-ui/ContentSection'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ContentSection>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'ContentSection',
   args: {
     title: 'Device identity',
     children: <TwoColumnData data={deviceIdentity} />
   }
-};
+});
 
-export const WithPostTitle: Story = {
+export const WithPostTitle = meta.story({
   name: 'With post title',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     postTitle: <Chip clickable label="Test device" size="small" />
   }
-};
+});
 
-export const AddOn: Story = {
+export const AddOn = meta.story({
   name: 'Add-on section',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     title: 'Monitoring',
     isAddOn: true,
     children: <div>Configure alerts to be notified about issues on your devices.</div>
   }
-};
+});
 
-export const WithTitleEnd: Story = {
+export const WithTitleEnd = meta.story({
   name: 'With title end',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     title: 'Installed software',
     titleEnd: <Button size="small">Refresh</Button>
   }
-};
+});
 
-export const WithoutMargin: Story = {
+export const WithoutMargin = meta.story({
   name: 'Without margin',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disableMargin: true
   }
-};
+});

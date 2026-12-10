@@ -16,8 +16,9 @@ import { Provider } from 'react-redux';
 import type { Device } from '@northern.tech/store/devicesSlice';
 import { defaultState } from '@northern.tech/store/mockState';
 import { getConfiguredStore } from '@northern.tech/store/store';
-import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator } from '@storybook/react-vite';
 
+import preview from '../../../.storybook/preview';
 import { DeviceIdentityDisplay as DeviceIdentity } from './DeviceIdentity';
 
 // the store side Device type declares `status` as the `Status` object type, which no device status value can satisfy - hence the assertion instead of a plain annotation
@@ -49,17 +50,13 @@ const storeDecorators = (idAttribute?: { attribute: string; scope: string }): De
   }
 ];
 
-const meta: Meta<typeof DeviceIdentity> = {
+const meta = preview.meta({
   title: 'common-ui/DeviceIdentity',
   component: DeviceIdentity,
   decorators: storeDecorators()
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof DeviceIdentity>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <DeviceIdentity {...props} />,
   name: 'DeviceIdentity',
   args: {
@@ -67,40 +64,40 @@ export const Primary: Story = {
     isEditable: true,
     style: {}
   }
-};
+});
 
-export const IdentifiedByMacAddress: Story = {
+export const IdentifiedByMacAddress = meta.story({
   name: 'Identified By Mac Address',
   decorators: storeDecorators({ attribute: 'mac', scope: 'identity' }),
   args: {
-    ...Primary.args
+    ...Primary.input.args
   }
-};
+});
 
-export const EditableName: Story = {
+export const EditableName = meta.story({
   name: 'Editable Name',
   decorators: storeDecorators({ attribute: 'name', scope: 'tags' }),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isHovered: true
   }
-};
+});
 
-export const NonEditableName: Story = {
+export const NonEditableName = meta.story({
   name: 'Non Editable Name',
   decorators: storeDecorators({ attribute: 'name', scope: 'tags' }),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isEditable: false
   }
-};
+});
 
-export const UntaggedDevice: Story = {
+export const UntaggedDevice = meta.story({
   name: 'Untagged Device',
   decorators: storeDecorators({ attribute: 'name', scope: 'tags' }),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     device: { ...device, tags: {} },
     isEditable: false
   }
-};
+});

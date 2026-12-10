@@ -11,41 +11,36 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { LastChangedNote } from './LastChangedNote';
 
-const meta: Meta<typeof LastChangedNote> = {
+const meta = preview.meta({
   component: LastChangedNote,
   title: 'common-ui/LastChangedNote'
-};
-
-export default meta;
-
-type Story = StoryObj<typeof LastChangedNote>;
+});
 
 const updateTime = '2025-06-02 12:34:56';
 
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'LastChangedNote',
   args: {
     isOffline: false,
     updateTime
   }
-};
+});
 
-export const Offline: Story = {
+export const Offline = meta.story({
   name: 'Offline',
   args: {
     isOffline: true,
     updateTime
   }
-};
+});
 
-export const Unknown: Story = {
+export const Unknown = meta.story({
   name: 'Without update time',
   args: {
     isOffline: false,
     updateTime: undefined
   }
-};
+});

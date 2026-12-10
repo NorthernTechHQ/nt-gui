@@ -11,8 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { Select } from './Select';
 
 interface ExpirationOption {
@@ -29,16 +28,12 @@ const expirationOptions: ExpirationOption[] = [
   { id: 'never', title: 'Never', unavailable: true }
 ];
 
-const meta: Meta<typeof Select<ExpirationOption>> = {
+const meta = preview.meta({
   component: Select,
   title: 'common-ui/forms/Select'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Select<ExpirationOption>>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Select',
   args: {
     label: 'Expiration',
@@ -46,48 +41,48 @@ export const Primary: Story = {
     value: '30d',
     width: 300
   }
-};
+});
 
-export const WithPlaceholder: Story = {
+export const WithPlaceholder = meta.story({
   name: 'With Placeholder',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: undefined,
     placeholder: 'Select an expiration',
     value: ''
   }
-};
+});
 
-export const Multiple: Story = {
+export const Multiple = meta.story({
   name: 'Multiple',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     multiple: true,
     value: ['7d', '30d']
   }
-};
+});
 
-export const WithDisabledOptions: Story = {
+export const WithDisabledOptions = meta.story({
   name: 'With Disabled Options',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     getOptionDisabled: (option: ExpirationOption) => !!option.unavailable
   }
-};
+});
 
-export const WithHelperText: Story = {
+export const WithHelperText = meta.story({
   name: 'With Helper Text',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     error: true,
     helperText: 'Please pick a shorter expiration'
   }
-};
+});
 
-export const WithCustomOptions: Story = {
+export const WithCustomOptions = meta.story({
   name: 'With Custom Option Rendering',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     renderOption: (option: ExpirationOption) => (
       <div className="flexbox space-between" style={{ width: '100%' }}>
         <span>{option.title}</span>
@@ -95,4 +90,4 @@ export const WithCustomOptions: Story = {
       </div>
     )
   }
-};
+});

@@ -13,9 +13,9 @@
 //    limitations under the License.
 import { useEffect, useRef } from 'react';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { Terminal } from '@xterm/xterm';
 
+import preview from '../../../.storybook/preview';
 import type { XtermProps, XtermRefContent } from './xterm';
 import { Xterm } from './xterm';
 
@@ -34,16 +34,12 @@ const XtermWrapper = (props: Omit<XtermProps, 'xtermRef'>) => {
   return <Xterm xtermRef={xtermRef} onData={(data: string) => terminal.current?.write(data)} {...props} />;
 };
 
-const meta: Meta<typeof Xterm> = {
+const meta = preview.meta({
   component: Xterm,
   title: 'common-ui/Xterm'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof XtermWrapper>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Xterm',
   render: args => <XtermWrapper {...args} />,
   args: {
@@ -51,14 +47,14 @@ export const Primary: Story = {
     options: { cursorBlink: true, fontSize: 14 },
     style: { height: 300, width: 600 }
   }
-};
+});
 
-export const WithResizeHandling: Story = {
+export const WithResizeHandling = meta.story({
   name: 'With resize handling',
   render: args => <XtermWrapper {...args} />,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onResize: ({ cols, rows }) => console.log('terminal resized to:', { cols, rows }),
     triggerResize: true
   }
-};
+});

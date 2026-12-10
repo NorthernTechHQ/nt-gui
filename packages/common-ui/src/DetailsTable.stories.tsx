@@ -12,8 +12,8 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import { SORTING_OPTIONS } from '@northern.tech/utils/constants';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import preview from '../../../.storybook/preview';
 import type { ColumnDefinition, ColumnRendererProps } from './DetailsTable';
 import { DetailsTable } from './DetailsTable';
 
@@ -62,16 +62,12 @@ const componentColumns: ColumnDefinition<SampleItem>[] = [
 
 const items: SampleItem[] = Array.from({ length: 10 }).map((_, index) => ({ id: `item-${index + 1}`, name: `list-entry ${index + 1}`, count: index }));
 
-const meta: Meta<typeof DetailsTable> = {
+const meta = preview.meta({
   component: DetailsTable,
   title: 'common-ui/DetailsTable'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof DetailsTable>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <DetailsTable {...props} />,
   name: 'DetailsTable',
   args: {
@@ -85,41 +81,41 @@ export const Primary: Story = {
     sort: { direction: SORTING_OPTIONS.asc, key: 'name' },
     style: {}
   }
-};
+});
 
-export const WithoutSelection: Story = {
+export const WithoutSelection = meta.story({
   name: 'DetailsTableNoSelection',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onRowSelected: undefined,
     selectedRows: []
   }
-};
+});
 
-export const SortedDescending: Story = {
+export const SortedDescending = meta.story({
   name: 'DetailsTableSortedDescending',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     sort: { direction: SORTING_OPTIONS.desc, key: 'name' }
   }
-};
+});
 
-export const Empty: Story = {
+export const Empty = meta.story({
   name: 'DetailsTableNothingness',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     items: [],
     onRowSelected: undefined,
     selectedRows: []
   }
-};
+});
 
-export const WithComponentRenderers: Story = {
+export const WithComponentRenderers = meta.story({
   name: 'DetailsTableComponentRenderers',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     columns: componentColumns,
     onRowSelected: undefined,
     selectedRows: []
   }
-};
+});

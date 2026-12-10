@@ -11,8 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { InventoryTable } from './InventoryTable';
 
 const config: Record<string, string> = {
@@ -28,24 +27,20 @@ const config: Record<string, string> = {
   rootfs_type: 'ext4'
 };
 
-const meta: Meta<typeof InventoryTable> = {
+const meta = preview.meta({
   component: InventoryTable,
   title: 'common-ui/InventoryTable'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof InventoryTable>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'InventoryTable',
   args: { config }
-};
+});
 
-export const Copyable: Story = {
+export const Copyable = meta.story({
   name: 'With Copy Support',
   args: {
     config,
     setSnackbar: (message: string) => console.log(message)
   }
-};
+});

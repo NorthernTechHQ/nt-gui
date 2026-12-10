@@ -11,43 +11,36 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { ApproximateRelativeDate, RelativeTime, Time } from './Time';
 
-const meta: Meta<typeof Time> = {
+const meta = preview.meta({
   component: Time,
   title: 'common-ui/Time',
   includeStories: ['Primary', 'Relative', 'RelativeTimeStory', 'ApproximateDate']
-};
-
-export default meta;
-
-type Story = StoryObj<typeof Time>;
+});
 
 const exampleDate = '2025-01-15 14:30';
 const recentDate = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(); // 2 hours ago
 const veryRecentDate = new Date(Date.now() - 3 * 60 * 1000).toISOString(); // 3 minutes ago
 
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Time',
   args: {
     value: exampleDate,
     relative: false
   }
-};
+});
 
-export const Relative: Story = {
+export const Relative = meta.story({
   name: 'Time, but relative',
   args: {
     value: recentDate,
     relative: true
   }
-};
+});
 
-type RelativeTimeStory = StoryObj<typeof RelativeTime>;
-
-export const RelativeTimeStory: RelativeTimeStory = {
+export const RelativeTimeStory = meta.story({
   name: 'RelativeTime Component',
   render: props => <RelativeTime {...props} />,
   args: {
@@ -61,15 +54,13 @@ export const RelativeTimeStory: RelativeTimeStory = {
       options: ['both', 'up', 'down']
     }
   }
-};
+});
 
-type ApproximateDateStory = StoryObj<typeof ApproximateRelativeDate>;
-
-export const ApproximateDate: ApproximateDateStory = {
+export const ApproximateDate = meta.story({
   name: 'ApproximateRelativeDate Component',
   render: props => <ApproximateRelativeDate {...props} />,
   args: {
     updateTime: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
     className: ''
   }
-};
+});

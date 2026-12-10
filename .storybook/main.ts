@@ -1,10 +1,10 @@
-import type { StorybookConfig } from '@storybook/react-vite';
+import { defineMain } from '@storybook/react-vite/node';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const getAbsolutePath = (value: string) => dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
 
-const config: StorybookConfig = {
+export default defineMain({
   stories: ['../packages/**/*.stories.tsx'],
   framework: {
     name: getAbsolutePath('@storybook/react-vite'),
@@ -19,8 +19,5 @@ const config: StorybookConfig = {
       define: { 'process.env': {} },
       resolve: { ...config.resolve, tsconfigPaths: true }
     };
-  },
-  addons: ['msw-storybook-addon']
-};
-
-export default config;
+  }
+});

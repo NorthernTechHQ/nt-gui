@@ -16,8 +16,8 @@ import { Provider } from 'react-redux';
 import type { Device } from '@northern.tech/store/devicesSlice';
 import { defaultState as preloadedState } from '@northern.tech/store/mockState';
 import { getConfiguredStore } from '@northern.tech/store/store';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import preview from '../../../.storybook/preview';
 import { DeviceNameInput } from './DeviceNameInput';
 
 // the store side Device type declares `status` as the `Status` object type, which no device status value can satisfy - hence the assertion instead of a plain annotation
@@ -31,7 +31,7 @@ const device = {
   updated_ts: '2019-01-01T09:25:00.000Z'
 } as unknown as Device;
 
-const meta: Meta<typeof DeviceNameInput> = {
+const meta = preview.meta({
   title: 'common-ui/DeviceNameInput',
   component: DeviceNameInput,
   decorators: [
@@ -44,33 +44,29 @@ const meta: Meta<typeof DeviceNameInput> = {
       );
     }
   ]
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof DeviceNameInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <DeviceNameInput {...props} />,
   name: 'DeviceNameInput',
   args: {
     device,
     isHovered: true
   }
-};
+});
 
-export const NotHovered: Story = {
+export const NotHovered = meta.story({
   name: 'Not Hovered',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isHovered: false
   }
-};
+});
 
-export const WithoutName: Story = {
+export const WithoutName = meta.story({
   name: 'Without Name',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     device: { ...device, tags: {} }
   }
-};
+});

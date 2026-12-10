@@ -13,11 +13,10 @@
 //    limitations under the License.
 import { MemoryRouter } from 'react-router';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { Link } from './Link';
 
-const meta: Meta<typeof Link> = {
+const meta = preview.meta({
   component: Link,
   title: 'common-ui/Link',
   decorators: [
@@ -30,40 +29,36 @@ const meta: Meta<typeof Link> = {
   argTypes: {
     underline: { control: { type: 'radio' }, options: ['always', 'hover', 'none'] }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Link>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Link',
   args: {
     children: 'Go to the device list',
     to: '/devices'
   }
-};
+});
 
-export const External: Story = {
+export const External = meta.story({
   name: 'External',
   args: {
     children: 'Mender documentation',
     external: true,
     href: 'https://docs.mender.io'
   }
-};
+});
 
-export const ButtonLike: Story = {
+export const ButtonLike = meta.story({
   name: 'Button Like',
   args: {
     children: 'Trigger an action',
     onClick: () => console.log('link clicked')
   }
-};
+});
 
-export const Plain: Story = {
+export const Plain = meta.story({
   name: 'Plain',
   args: {
     children: 'Rendered as a span - no target to navigate to'
   }
-};
+});

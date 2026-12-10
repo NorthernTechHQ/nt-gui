@@ -11,11 +11,10 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import FileSize from './FileSize';
 
-const meta: Meta<typeof FileSize> = {
+const meta = preview.meta({
   title: 'common-ui/FileSize',
   component: FileSize,
   argTypes: {
@@ -28,22 +27,18 @@ const meta: Meta<typeof FileSize> = {
       options: ['body1', 'body2', 'caption', 'h6', 'subtitle1']
     }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof FileSize>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <FileSize {...props} />,
   name: 'FileSize',
   args: {
     fileSize: 1000000,
     style: {}
   }
-};
+});
 
-export const Emphasized: Story = {
+export const Emphasized = meta.story({
   render: props => <FileSize {...props} />,
   name: 'Emphasized',
   args: {
@@ -51,4 +46,4 @@ export const Emphasized: Story = {
     variant: 'h6',
     color: 'primary'
   }
-};
+});
