@@ -12,7 +12,7 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import preview from '../../../.storybook/preview';
-import { Code, CopyCode, InlineCode } from './CopyCode';
+import { CopyCode } from './CopyCode';
 
 const multilineCode = `mender-cli login --server https://hosted.mender.io --username demo@northern.tech
 mender-cli artifacts upload --server https://hosted.mender.io release-1.2.3.mender
@@ -66,30 +66,5 @@ export const WithoutBackground = meta.story({
     ...Primary.input.args,
     noBackground: true,
     variant: 'code2'
-  }
-});
-
-export const Secondary = meta.story({
-  render: props => <Code {...props} />,
-  name: 'Code',
-  args: {
-    className: '',
-    children: 'hackety hack {} , <>/|| very 123',
-    noBackground: false,
-    size: 'full',
-    style: {}
-  }
-});
-
-export const Tertiary = meta.story({
-  render: props => (
-    <div>
-      run <InlineCode {...props} /> to get started
-    </div>
-  ),
-  name: 'InlineCode',
-  args: {
-    children: 'mender-cli login',
-    variant: 'code1'
   }
 });
