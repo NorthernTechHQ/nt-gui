@@ -16,6 +16,9 @@ declare module '*.png' {
   export default src;
 }
 
+// side-effect only css imports (e.g. the theme styles loaded by the shared storybook preview) are handled by the bundler
+declare module '*.css';
+
 // these need to be injected at build time by the Mender/ the consumer bundler
 declare const XTERM_VERSION: string;
 declare const XTERM_FIT_VERSION: string;
