@@ -1,13 +1,30 @@
 ---
-## [0.19.8](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/testing-0.19.7...@northern.tech/testing-0.19.8) (2026-12-03)
+## 0.20.0 - 2026-12-10
 
 
-### Bug Fixes
 
-* **testing:** openapi spec update ([b92f35f](https://github.com/NorthernTechHQ/nt-gui/commit/b92f35f69b28bed889bdb8cb797fdf6b5bd01044))
-* **testing:** use ObjectId for devices mock ([19a0d93](https://github.com/NorthernTechHQ/nt-gui/commit/19a0d93525ece7b9ef82ff8bb9b74cb7c583a01b))
+### New features
 
-## 0.19.7 - 2026-12-02
+#### store
+
+- Align old- and new search thunks for easier consumption ([7b7c81f](https://github.com/NorthernTechHQ/nt-gui/commit/7b7c81f46db2de283636c2d8301497c5f065c9da)) by @mzedel
+
+### Bug fixes
+
+#### testing
+
+- Openapi spec update ([c5d24ac](https://github.com/NorthernTechHQ/nt-gui/commit/c5d24ac38ac47587330b629f15e04e06c21f0722)) by @mender-test-bot
+## @northern.tech/testing-0.19.8 - 2026-12-03
+
+
+
+### Bug fixes
+
+#### testing
+
+- Openapi spec update ([b92f35f](https://github.com/NorthernTechHQ/nt-gui/commit/b92f35f69b28bed889bdb8cb797fdf6b5bd01044)) by @mender-test-bot
+- Use ObjectId for devices mock ([19a0d93](https://github.com/NorthernTechHQ/nt-gui/commit/19a0d93525ece7b9ef82ff8bb9b74cb7c583a01b)) by @mineralsfree
+## @northern.tech/testing-0.19.7 - 2026-12-02
 
 
 
