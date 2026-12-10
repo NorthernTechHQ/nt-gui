@@ -9613,8 +9613,8 @@ export type DeviceAuthInternalRevokeDeviceTokensData = {
   body?: never;
   path?: never;
   query: {
-    tenant_id: string;
-    device_id?: string;
+    tenant_id: TenantId;
+    device_id?: DeviceId;
   };
   url: '/api/internal/v1/devauth/tokens';
 };
@@ -9687,7 +9687,7 @@ export type DeviceAuthInternalClearDeviceLimitData = {
     /**
      * Tenant ID.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
     /**
      * Limit identifier.
      */
@@ -9721,7 +9721,7 @@ export type DeviceAuthInternalGetDeviceLimitData = {
     /**
      * Tenant ID.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
     /**
      * Limit identifier.
      */
@@ -9759,7 +9759,7 @@ export type DeviceAuthInternalUpdateDeviceLimitData = {
     /**
      * Tenant ID.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
     /**
      * Limit identifier.
      */
@@ -9831,8 +9831,8 @@ export type DeviceAuthInternalDeleteDeviceData = {
     'X-MEN-RequestID'?: string;
   };
   path: {
-    tid: string;
-    did: string;
+    tid: TenantId;
+    did: DeviceId;
   };
   query?: never;
   url: '/api/internal/v1/devauth/tenants/{tid}/devices/{did}';
@@ -9868,11 +9868,11 @@ export type UpdateDeviceAuthData = {
     /**
      * Tenant identifier.
      */
-    tid: string;
+    tid: TenantId;
     /**
      * Device identifier.
      */
-    did: string;
+    did: DeviceId;
   };
   query?: never;
   url: '/api/internal/v1/devauth/tenants/{tid}/devices/{did}';
@@ -9910,11 +9910,11 @@ export type DeviceAuthInternalSetExternalIdentityData = {
     /**
      * Tenant identifier.
      */
-    tid: string;
+    tid: TenantId;
     /**
      * Device identifier.
      */
-    did: string;
+    did: DeviceId;
   };
   query?: never;
   url: '/api/internal/v1/devauth/tenants/{tid}/devices/{did}/external';
@@ -9979,11 +9979,11 @@ export type DeviceAuthInternalDeviceStatusData = {
     /**
      * Tenant identifier.
      */
-    tid: string;
+    tid: TenantId;
     /**
      * Device identifier.
      */
-    did: string;
+    did: DeviceId;
   };
   query?: never;
   url: '/api/internal/v1/devauth/tenants/{tid}/devices/{did}/status';
@@ -10021,7 +10021,7 @@ export type DeviceAuthInternalListDevicesData = {
     /**
      * Tenant identifier.
      */
-    tid: string;
+    tid: TenantId;
   };
   query?: {
     /**
@@ -10031,7 +10031,7 @@ export type DeviceAuthInternalListDevicesData = {
     /**
      * Device ID filter. Can be repeated to query a set of devices.
      */
-    id?: Array<string>;
+    id?: Array<DeviceId>;
     /**
      * Results page number.
      */
@@ -10072,7 +10072,7 @@ export type DeviceAuthInternalCountDevicesData = {
     /**
      * Tenant identifier.
      */
-    tid: string;
+    tid: TenantId;
   };
   query?: {
     /**
@@ -10226,7 +10226,7 @@ export type DeviceAuthManagementListDevicesData = {
     /**
      * Device ID filter. Can be repeated to query a set of devices.
      */
-    id?: Array<string>;
+    id?: Array<DeviceId>;
     /**
      * Results page number
      */
@@ -10310,7 +10310,7 @@ export type DeviceAuthManagementSearchDevicesData = {
     /**
      * Device ID filter. Can be a string for querying for a single device.
      */
-    id?: Array<string>;
+    id?: Array<DeviceId>;
   };
   headers?: {
     /**
@@ -10370,7 +10370,7 @@ export type DeviceAuthManagementDecommissionDeviceData = {
     /**
      * Device identifier.
      */
-    id: string;
+    id: DeviceId;
   };
   query?: never;
   url: '/api/management/v2/devauth/devices/{id}';
@@ -10419,7 +10419,7 @@ export type DeviceAuthManagementGetDeviceData = {
     /**
      * Device identifier.
      */
-    id: string;
+    id: DeviceId;
   };
   query?: never;
   url: '/api/management/v2/devauth/devices/{id}';
@@ -10463,11 +10463,11 @@ export type DeviceAuthManagementRemoveAuthenticationData = {
     /**
      * Device identifier.
      */
-    id: string;
+    id: DeviceId;
     /**
      * Authentication data set identifier.
      */
-    aid: string;
+    aid: Identifier;
   };
   query?: never;
   url: '/api/management/v2/devauth/devices/{id}/auth/{aid}';
@@ -10513,11 +10513,11 @@ export type DeviceAuthManagementGetAuthenticationStatusData = {
     /**
      * Device identifier.
      */
-    id: string;
+    id: DeviceId;
     /**
      * Authentication data set identifier.
      */
-    aid: string;
+    aid: Identifier;
   };
   query?: never;
   url: '/api/management/v2/devauth/devices/{id}/auth/{aid}/status';
@@ -10563,11 +10563,11 @@ export type DeviceAuthManagementSetAuthenticationStatusData = {
     /**
      * Device identifier.
      */
-    id: string;
+    id: DeviceId;
     /**
      * Authentication data set identifier.
      */
-    aid: string;
+    aid: Identifier;
   };
   query?: never;
   url: '/api/management/v2/devauth/devices/{id}/auth/{aid}/status';
@@ -10713,7 +10713,7 @@ export type DeviceAuthManagementRevokeApiTokenData = {
     /**
      * Unique token identifier('jti').
      */
-    id: string;
+    id: Identifier;
   };
   query?: never;
   url: '/api/management/v2/devauth/tokens/{id}';
