@@ -1,5 +1,20 @@
 ---
-## 0.11.2 - 2026-12-02
+## 0.11.3 - 2026-12-10
+
+
+
+### Bug fixes
+
+#### common-ui
+
+- Use ObjectId in devices tests ([f6b96ab](https://github.com/NorthernTechHQ/nt-gui/commit/f6b96ab193a4072a6763129e6be00e11418c6ce9)) by @mineralsfree
+
+### Dependency updates
+
+#### deps
+
+- Update development-dependencies ([b7c7a41](https://github.com/NorthernTechHQ/nt-gui/commit/b7c7a41a580e0fb7ecc3571a45064eed72debb7a)) by @renovate-ring[bot]
+## @northern.tech/common-ui-0.11.2 - 2026-12-02
 
 
 
