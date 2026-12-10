@@ -36,7 +36,7 @@ const sharedProps = {
 };
 
 const meta = preview.meta({
-  component: AsyncAutocomplete,
+  component: AsyncAutocomplete<ReleaseOption>,
   title: 'common-ui/forms/AsyncAutocomplete'
 });
 

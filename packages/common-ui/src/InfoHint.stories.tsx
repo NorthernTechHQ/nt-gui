@@ -58,8 +58,8 @@ export const Dense = meta.story({
 });
 
 export const Secondary = meta.story({
-  render: props => (
-    <InfoHintContainer {...props}>
+  render: () => (
+    <InfoHintContainer>
       <EnterpriseNotification id={BENEFITS.retryDeployments.id} size="small" />
       <DocsTooltip id={DOCSTIPS.phasedDeployments.id} />
     </InfoHintContainer>
@@ -76,6 +76,5 @@ export const Secondary = meta.story({
       );
     }
   ],
-  name: 'InfoHintContainer',
-  args: {}
+  name: 'InfoHintContainer'
 });

@@ -17,6 +17,7 @@ import { defaultState as preloadedState } from '@northern.tech/store/mockState';
 import { getConfiguredStore } from '@northern.tech/store/store';
 
 import preview from '../../../.storybook/preview';
+import type { DocsTextLinkProps } from './DocsLink';
 import { DOCSTIPS, DocsLink, DocsTextLink, DocsTooltip, InlineLaunchIcon } from './DocsLink';
 
 const meta = preview.meta({
@@ -72,7 +73,7 @@ export const Tooltip = meta.story({
   }
 });
 
-export const TextLink = meta.story({
+export const TextLink = meta.type<{ args: DocsTextLinkProps }>().story({
   render: props => (
     <p>
       Delta artifacts reduce the amount of data transferred to your devices. <DocsTextLink {...props} />

@@ -69,15 +69,9 @@ export const TriggeredOnly = meta.story({
 
 export const Secondary = meta.story({
   name: 'ControlledSearch',
-  render: props => (
+  render: () => (
     <Form defaultValues={{ search: '' }} onSubmit={data => console.log('Form submitted:', data)}>
-      <ControlledSearch {...props} />
+      <ControlledSearch asFormField className="" name="search" placeholder="Filter devices" />
     </Form>
-  ),
-  args: {
-    asFormField: true,
-    className: '',
-    name: 'search',
-    placeholder: 'Filter devices'
-  }
+  )
 });

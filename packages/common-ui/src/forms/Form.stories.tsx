@@ -14,7 +14,6 @@
 import type { FieldValues } from 'react-hook-form';
 
 import preview from '../../../../.storybook/preview';
-import type { FormProps } from './Form';
 import { Form } from './Form';
 import { TextInput } from './TextInput';
 
@@ -25,20 +24,14 @@ const SampleFormContent = () => (
   </div>
 );
 
-const renderForm = (args: FormProps) => (
-  <Form {...args}>
-    <SampleFormContent />
-  </Form>
-);
-
 const meta = preview.meta({
   component: Form,
+  args: { children: <SampleFormContent /> },
   title: 'common-ui/forms/Form'
 });
 
 export const Primary = meta.story({
   name: 'Form',
-  render: renderForm,
   args: {
     defaultValues: { email: '', name: '' },
     onSubmit: (data: FieldValues) => console.log('form submitted:', data),
@@ -49,7 +42,6 @@ export const Primary = meta.story({
 
 export const WithCancel = meta.story({
   name: 'With Cancel Button',
-  render: renderForm,
   args: {
     ...Primary.input.args,
     handleCancel: () => console.log('form cancelled')
@@ -58,7 +50,6 @@ export const WithCancel = meta.story({
 
 export const WithInitialValues = meta.story({
   name: 'With Initial Values',
-  render: renderForm,
   args: {
     ...Primary.input.args,
     initialValues: { email: 'ada@example.com', name: 'Ada Lovelace' }
@@ -67,7 +58,6 @@ export const WithInitialValues = meta.story({
 
 export const ResetOnSubmit = meta.story({
   name: 'Reset On Submit',
-  render: renderForm,
   args: {
     ...Primary.input.args,
     resetOnSubmit: true,
@@ -77,7 +67,6 @@ export const ResetOnSubmit = meta.story({
 
 export const SubmitTimeValidation = meta.story({
   name: 'Submit Time Validation',
-  render: renderForm,
   args: {
     ...Primary.input.args,
     buttonColor: 'secondary',
@@ -87,7 +76,6 @@ export const SubmitTimeValidation = meta.story({
 
 export const WithoutButtons = meta.story({
   name: 'Without Buttons',
-  render: renderForm,
   args: {
     ...Primary.input.args,
     showButtons: false
