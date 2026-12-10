@@ -11,12 +11,11 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { Form } from './Form';
 import { PasswordInput } from './PasswordInput';
 
-const meta: Meta<typeof PasswordInput> = {
+const meta = preview.meta({
   component: PasswordInput,
   title: 'common-ui/forms/PasswordInput',
   decorators: [
@@ -26,13 +25,9 @@ const meta: Meta<typeof PasswordInput> = {
       </Form>
     )
   ]
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof PasswordInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'PasswordInput',
   args: {
     name: 'password',
@@ -42,20 +37,20 @@ export const Primary: Story = {
     required: false,
     create: false
   }
-};
+});
 
-export const Create: Story = {
+export const Create = meta.story({
   name: 'Create - with strength check',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: 'New password',
     create: true,
     required: true,
     validations: 'isLength:8'
   }
-};
+});
 
-export const WithConfirmation: Story = {
+export const WithConfirmation = meta.story({
   name: 'With Confirmation',
   render: args => (
     <div className="flexbox column" style={{ gap: 15 }}>
@@ -64,15 +59,15 @@ export const WithConfirmation: Story = {
     </div>
   ),
   args: {
-    ...Create.args
+    ...Create.input.args
   }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disabled: true,
     defaultValue: 'somepassword'
   }
-};
+});

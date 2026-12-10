@@ -11,8 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { Form } from './Form';
 import type { FormCheckboxProps } from './FormCheckbox';
 import { FormCheckbox } from './FormCheckbox';
@@ -23,43 +22,39 @@ const renderCheckbox = (args: FormCheckboxProps, checked = false) => (
   </Form>
 );
 
-const meta: Meta<typeof FormCheckbox> = {
+const meta = preview.meta({
   component: FormCheckbox,
   title: 'common-ui/forms/FormCheckbox'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof FormCheckbox>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'FormCheckbox',
   render: args => renderCheckbox(args),
   args: {
     name: 'terms',
     label: 'I agree to the terms and conditions'
   }
-};
+});
 
-export const Checked: Story = {
+export const Checked = meta.story({
   name: 'Checked',
   render: args => renderCheckbox(args, true),
   args: {
     name: 'notifications',
     label: 'Send me deployment notifications by email'
   }
-};
+});
 
-export const Required: Story = {
+export const Required = meta.story({
   name: 'Required',
   render: args => renderCheckbox(args),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     required: true
   }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled',
   render: args => renderCheckbox(args, true),
   args: {
@@ -67,18 +62,18 @@ export const Disabled: Story = {
     label: 'Enable audit logging (available in the Enterprise plan)',
     disabled: true
   }
-};
+});
 
-export const WithClickHandler: Story = {
+export const WithClickHandler = meta.story({
   name: 'With Click Handler',
   render: args => renderCheckbox(args),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     handleClick: () => console.log('checkbox clicked')
   }
-};
+});
 
-export const WithSlotProps: Story = {
+export const WithSlotProps = meta.story({
   name: 'With Slot Props',
   render: args => renderCheckbox(args, true),
   args: {
@@ -89,4 +84,4 @@ export const WithSlotProps: Story = {
       label: { labelPlacement: 'start' }
     }
   }
-};
+});

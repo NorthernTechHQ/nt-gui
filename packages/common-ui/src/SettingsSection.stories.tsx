@@ -14,21 +14,16 @@
 import { Add as AddIcon } from '@mui/icons-material';
 import { Alert, Button, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { SettingsItem } from './SettingsItem';
 import { SettingsSection } from './SettingsSection';
 
-const meta: Meta<typeof SettingsSection> = {
+const meta = preview.meta({
   component: SettingsSection,
   title: 'common-ui/SettingsSection'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof SettingsSection>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'SettingsSection',
   args: {
     title: 'My organization',
@@ -39,9 +34,9 @@ export const Primary: Story = {
       </>
     )
   }
-};
+});
 
-export const WithFullWidthContent: Story = {
+export const WithFullWidthContent = meta.story({
   name: 'With Actions & Full Width Content',
   args: {
     title: 'User management',
@@ -70,4 +65,4 @@ export const WithFullWidthContent: Story = {
       </Table>
     )
   }
-};
+});

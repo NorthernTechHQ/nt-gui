@@ -13,8 +13,7 @@
 //    limitations under the License.
 import { InfoOutlined as InfoOutlinedIcon } from '@mui/icons-material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import MenderTooltip from '../helptips/MenderTooltip';
 import type { HelptipProps, InputHelptip, KeyValuePairs } from './KeyValueEditor';
 import { KeyValueEditor } from './KeyValueEditor';
@@ -31,31 +30,27 @@ const initialInput: KeyValuePairs = { environment: 'production', region: 'eu-wes
 
 const onInputChange = (values: KeyValuePairs) => console.log('key value pairs changed:', values);
 
-const meta: Meta<typeof KeyValueEditor> = {
+const meta = preview.meta({
   component: KeyValueEditor,
   title: 'common-ui/forms/KeyValueEditor'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof KeyValueEditor>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'KeyValueEditor',
   args: { onInputChange }
-};
+});
 
-export const WithInitialValues: Story = {
+export const WithInitialValues = meta.story({
   name: 'With Initial Values',
   args: { initialInput, onInputChange }
-};
+});
 
-export const WithHelptips: Story = {
+export const WithHelptips = meta.story({
   name: 'With Helptips',
   args: { initialInput, inputHelpTipsMap, onInputChange }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled',
   args: { disabled: true, initialInput, onInputChange }
-};
+});

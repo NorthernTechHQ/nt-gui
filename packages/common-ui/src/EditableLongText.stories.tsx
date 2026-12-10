@@ -11,20 +11,15 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { EditableLongText } from './EditableLongText';
 
-const meta: Meta<typeof EditableLongText> = {
+const meta = preview.meta({
   title: 'common-ui/EditableLongText',
   component: EditableLongText
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof EditableLongText>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <EditableLongText {...props} />,
   name: 'EditableLongText',
   args: {
@@ -33,32 +28,32 @@ export const Primary: Story = {
     onChange: async changed => alert(`changed to ${changed}`),
     placeholder: 'some placeholder'
   }
-};
+});
 
-export const FullWidth: Story = {
+export const FullWidth = meta.story({
   name: 'Full Width',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     fullWidth: true,
     original:
       'a much longer note that spans across multiple lines to demonstrate how the component grows to the full width of its container while staying limited to a maximum number of rows'
   }
-};
+});
 
-export const ControlledEditing: Story = {
+export const ControlledEditing = meta.story({
   name: 'Controlled Editing',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isEditing: true,
     onEditToggle: (editing: boolean) => console.log(`editing ${editing ? 'started' : 'stopped'}`)
   }
-};
+});
 
-export const ControlledDisplay: Story = {
+export const ControlledDisplay = meta.story({
   name: 'Controlled Display',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isEditing: false,
     onEditToggle: (editing: boolean) => console.log(`editing ${editing ? 'started' : 'stopped'}`)
   }
-};
+});

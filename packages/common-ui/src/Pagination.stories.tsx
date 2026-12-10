@@ -11,20 +11,15 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import Pagination, { TablePaginationActions } from './Pagination';
 
-const meta: Meta<typeof Pagination> = {
+const meta = preview.meta({
   component: Pagination,
   title: 'common-ui/Pagination'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Pagination>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Pagination',
   args: {
     className: '',
@@ -36,36 +31,34 @@ export const Primary: Story = {
     onChangePage: (page: number) => console.log('Page changed to:', page),
     onChangeRowsPerPage: (perPage: number) => console.log('Rows per page changed to:', perPage)
   }
-};
+});
 
-export const WithoutCountInfo: Story = {
+export const WithoutCountInfo = meta.story({
   name: 'Without count info',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     showCountInfo: false
   }
-};
+});
 
-export const CustomRowsPerPageOptions: Story = {
+export const CustomRowsPerPageOptions = meta.story({
   name: 'Custom rows per page options',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     rowsPerPage: 50,
     rowsPerPageOptions: [50, 100, 250]
   }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disabled: true
   }
-};
+});
 
-type ActionsStory = StoryObj<typeof TablePaginationActions>;
-
-export const Secondary: ActionsStory = {
+export const Secondary = meta.story({
   render: props => <TablePaginationActions {...props} />,
   name: 'TablePaginationActions',
   args: {
@@ -75,4 +68,4 @@ export const Secondary: ActionsStory = {
     showCountInfo: true,
     onPageChange: (page: number) => console.log('Page changed to:', page)
   }
-};
+});

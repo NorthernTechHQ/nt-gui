@@ -13,8 +13,7 @@
 //    limitations under the License.
 import type { FieldValues } from 'react-hook-form';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import type { FormProps } from './Form';
 import { Form } from './Form';
 import { TextInput } from './TextInput';
@@ -32,16 +31,12 @@ const renderForm = (args: FormProps) => (
   </Form>
 );
 
-const meta: Meta<typeof Form> = {
+const meta = preview.meta({
   component: Form,
   title: 'common-ui/forms/Form'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Form>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Form',
   render: renderForm,
   args: {
@@ -50,51 +45,51 @@ export const Primary: Story = {
     showButtons: true,
     submitLabel: 'Save'
   }
-};
+});
 
-export const WithCancel: Story = {
+export const WithCancel = meta.story({
   name: 'With Cancel Button',
   render: renderForm,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     handleCancel: () => console.log('form cancelled')
   }
-};
+});
 
-export const WithInitialValues: Story = {
+export const WithInitialValues = meta.story({
   name: 'With Initial Values',
   render: renderForm,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     initialValues: { email: 'ada@example.com', name: 'Ada Lovelace' }
   }
-};
+});
 
-export const ResetOnSubmit: Story = {
+export const ResetOnSubmit = meta.story({
   name: 'Reset On Submit',
   render: renderForm,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     resetOnSubmit: true,
     submitLabel: 'Add another'
   }
-};
+});
 
-export const SubmitTimeValidation: Story = {
+export const SubmitTimeValidation = meta.story({
   name: 'Submit Time Validation',
   render: renderForm,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     buttonColor: 'secondary',
     validationMode: 'onSubmit'
   }
-};
+});
 
-export const WithoutButtons: Story = {
+export const WithoutButtons = meta.story({
   name: 'Without Buttons',
   render: renderForm,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     showButtons: false
   }
-};
+});

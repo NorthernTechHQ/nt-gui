@@ -15,11 +15,11 @@ import { Provider } from 'react-redux';
 
 import { defaultState as preloadedState } from '@northern.tech/store/mockState';
 import { getConfiguredStore } from '@northern.tech/store/store';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import preview from '../../../../.storybook/preview';
 import { FileUpload } from './FileUpload';
 
-const meta: Meta<typeof FileUpload> = {
+const meta = preview.meta({
   component: FileUpload,
   title: 'common-ui/forms/FileUpload',
   decorators: [
@@ -32,13 +32,9 @@ const meta: Meta<typeof FileUpload> = {
       );
     }
   ]
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof FileUpload>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'FileUpload',
   args: {
     enableContentReading: true,
@@ -47,42 +43,42 @@ export const Primary: Story = {
     placeholder: 'Drag here or click to browse for a file to upload',
     style: { maxWidth: 500 }
   }
-};
+});
 
-export const WithRichPlaceholder: Story = {
+export const WithRichPlaceholder = meta.story({
   name: 'With Rich Placeholder',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     placeholder: (
       <>
         Drag here or <b>click to browse</b> for your <code>id_rsa.pub</code>
       </>
     )
   }
-};
+});
 
-export const WithSelectedFile: Story = {
+export const WithSelectedFile = meta.story({
   name: 'With Selected File',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     fileNameSelection: 'id_rsa.pub'
   }
-};
+});
 
-export const WithValidatedFile: Story = {
+export const WithValidatedFile = meta.story({
   name: 'With Validated File',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     fileNameSelection: 'release-v2.1.0.mender',
     isValid: true
   }
-};
+});
 
-export const WithoutContentReading: Story = {
+export const WithoutContentReading = meta.story({
   name: 'Without Content Reading',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     enableContentReading: false,
     placeholder: 'Only the file reference is passed on - the content is not read'
   }
-};
+});

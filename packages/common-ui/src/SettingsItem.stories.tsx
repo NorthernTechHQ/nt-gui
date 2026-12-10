@@ -13,49 +13,44 @@
 //    limitations under the License.
 import { Alert, Button } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { SettingsItem, ToggleSettingsItem } from './SettingsItem';
 
-const meta: Meta<typeof SettingsItem> = {
+const meta = preview.meta({
   component: SettingsItem,
   title: 'common-ui/SettingsItem'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof SettingsItem>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'SettingsItem',
   args: {
     title: 'Current plan',
     description: 'The plan your organization is currently subscribed to.',
     secondary: 'Mender Professional - billed yearly'
   }
-};
+});
 
-export const WithSideBarContent: Story = {
+export const WithSideBarContent = meta.story({
   name: 'With Sidebar Content',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     sideBarContent: (
       <Button variant="text" onClick={() => console.log('upgrading')}>
         Upgrade
       </Button>
     )
   }
-};
+});
 
-export const WithNotification: Story = {
+export const WithNotification = meta.story({
   name: 'With Notification',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     notification: <Alert severity="warning">Your trial expires in 3 days.</Alert>
   }
-};
+});
 
-export const Toggleable: Story = {
+export const Toggleable = meta.story({
   name: 'ToggleSettingsItem',
   render: args => <ToggleSettingsItem {...args} checked onClick={() => console.log('toggling the setting')} />,
   args: {
@@ -63,4 +58,4 @@ export const Toggleable: Story = {
     description: 'Require a second authentication factor for all users of this organization.',
     secondary: 'Enabled for 4 of 12 users'
   }
-};
+});

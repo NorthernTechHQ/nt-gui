@@ -13,21 +13,16 @@
 //    limitations under the License.
 import { Alert } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { BaseDrawer } from './BaseDrawer';
 
-const meta: Meta<typeof BaseDrawer> = {
+const meta = preview.meta({
   component: BaseDrawer,
   title: 'common-ui/BaseDrawer',
   argTypes: {
     size: { control: 'select', options: ['sm', 'md', 'lg', 'xl', 'auto'] }
   }
-};
-
-export default meta;
-
-type Story = StoryObj<typeof BaseDrawer>;
+});
 
 const content = (
   <div className="flexbox column">
@@ -36,7 +31,7 @@ const content = (
   </div>
 );
 
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'BaseDrawer',
   args: {
     children: content,
@@ -45,30 +40,30 @@ export const Primary: Story = {
     size: 'md',
     slotProps: { header: { title: 'Device details' } }
   }
-};
+});
 
-export const Small: Story = {
+export const Small = meta.story({
   name: 'Small',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     size: 'sm',
     slotProps: { header: { title: 'A small drawer' } }
   }
-};
+});
 
-export const WithNotification: Story = {
+export const WithNotification = meta.story({
   name: 'With Notification',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     notification: <Alert severity="warning">This device has not been seen in a while.</Alert>,
     slotProps: { header: { title: 'Device details' } }
   }
-};
+});
 
-export const WithFullHeader: Story = {
+export const WithFullHeader = meta.story({
   name: 'With Full Header',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     size: 'lg',
     slotProps: {
       header: {
@@ -79,4 +74,4 @@ export const WithFullHeader: Story = {
       }
     }
   }
-};
+});

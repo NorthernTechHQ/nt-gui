@@ -13,11 +13,10 @@
 //    limitations under the License.
 import { InputAdornment } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { NumberField } from './NumberField';
 
-const meta: Meta<typeof NumberField> = {
+const meta = preview.meta({
   component: NumberField,
   title: 'common-ui/forms/NumberField',
   argTypes: {
@@ -26,13 +25,9 @@ const meta: Meta<typeof NumberField> = {
       options: ['small', 'medium']
     }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof NumberField>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'NumberField',
   args: {
     id: 'deviceLimit',
@@ -42,12 +37,12 @@ export const Primary: Story = {
     max: 1000,
     helperText: 'The maximum number of devices allowed to authenticate'
   }
-};
+});
 
-export const WithSteppers: Story = {
+export const WithSteppers = meta.story({
   name: 'With Steppers',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     id: 'retries',
     label: 'Retries',
     defaultValue: 3,
@@ -56,27 +51,27 @@ export const WithSteppers: Story = {
     showSteps: true,
     helperText: 'Number of times a failed deployment is retried'
   }
-};
+});
 
-export const Small: Story = {
+export const Small = meta.story({
   name: 'Small',
   args: {
-    ...WithSteppers.args,
+    ...WithSteppers.input.args,
     size: 'small'
   }
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'With Error',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultValue: 1200,
     error: true,
     helperText: 'The device limit has to be between 0 and 1000'
   }
-};
+});
 
-export const WithEndAdornment: Story = {
+export const WithEndAdornment = meta.story({
   name: 'With End Adornment',
   args: {
     id: 'retention',
@@ -87,9 +82,9 @@ export const WithEndAdornment: Story = {
     endAdornment: <InputAdornment position="end">days</InputAdornment>,
     helperText: 'Number of days deployment reports are kept'
   }
-};
+});
 
-export const Grouped: Story = {
+export const Grouped = meta.story({
   name: 'Grouped Formatting',
   args: {
     id: 'storage',
@@ -98,20 +93,20 @@ export const Grouped: Story = {
     format: { useGrouping: true },
     endAdornment: <InputAdornment position="end">MB</InputAdornment>
   }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled',
   args: {
-    ...WithSteppers.args,
+    ...WithSteppers.input.args,
     disabled: true
   }
-};
+});
 
-export const Required: Story = {
+export const Required = meta.story({
   name: 'Required',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     required: true
   }
-};
+});

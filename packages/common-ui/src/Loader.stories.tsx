@@ -11,20 +11,15 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { Loader } from './Loader';
 
-const meta: Meta<typeof Loader> = {
+const meta = preview.meta({
   component: Loader,
   title: 'common-ui/Loader'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Loader>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Loader',
   args: {
     show: true,
@@ -33,4 +28,4 @@ export const Primary: Story = {
     table: false,
     waiting: false
   }
-};
+});

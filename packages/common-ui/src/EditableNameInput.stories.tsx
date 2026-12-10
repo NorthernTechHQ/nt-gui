@@ -11,20 +11,15 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { EditableNameInput } from './EditableNameInput';
 
-const meta: Meta<typeof EditableNameInput> = {
+const meta = preview.meta({
   component: EditableNameInput,
   title: 'common-ui/EditableNameInput'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof EditableNameInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <EditableNameInput {...props} />,
   name: 'EditableNameInput',
   args: {
@@ -34,20 +29,20 @@ export const Primary: Story = {
     onSave: async (value: string) => console.log(`saving ${value}`),
     placeholder: 'Name this device'
   }
-};
+});
 
-export const NotHovered: Story = {
+export const NotHovered = meta.story({
   name: 'Without Hover',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isHovered: false
   }
-};
+});
 
-export const Empty: Story = {
+export const Empty = meta.story({
   name: 'Empty',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     name: ''
   }
-};
+});

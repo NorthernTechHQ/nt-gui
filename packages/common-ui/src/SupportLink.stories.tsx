@@ -11,11 +11,10 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { SupportLink } from './SupportLink';
 
-const meta: Meta<typeof SupportLink> = {
+const meta = preview.meta({
   component: SupportLink,
   title: 'common-ui/SupportLink',
   argTypes: {
@@ -31,32 +30,28 @@ const meta: Meta<typeof SupportLink> = {
       }
     }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof SupportLink>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'SupportLink',
   args: {
     variant: 'support',
     className: ''
   }
-};
+});
 
-export const Email: Story = {
+export const Email = meta.story({
   name: 'Email address',
   args: {
     variant: 'email',
     className: ''
   }
-};
+});
 
-export const Custom: Story = {
+export const Custom = meta.story({
   name: 'Custom text',
   args: {
     variant: 'reach out to us for help',
     className: ''
   }
-};
+});

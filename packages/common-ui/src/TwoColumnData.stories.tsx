@@ -13,8 +13,7 @@
 //    limitations under the License.
 import { Chip } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { ColumnWidthProvider, SynchronizedTwoColumnData, TwoColumnData } from './TwoColumnData';
 
 const data: Record<string, string | string[]> = {
@@ -25,53 +24,49 @@ const data: Record<string, string | string[]> = {
   tags: ['production', 'europe']
 };
 
-const meta: Meta<typeof TwoColumnData> = {
+const meta = preview.meta({
   component: TwoColumnData,
   title: 'common-ui/TwoColumnData'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof TwoColumnData>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <TwoColumnData {...props} />,
   name: 'TwoColumnData',
   args: {
     data,
     style: { maxWidth: 600 }
   }
-};
+});
 
-export const Copyable: Story = {
+export const Copyable = meta.story({
   name: 'With Copy Support',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     setSnackbar: (message: string) => console.log(message)
   }
-};
+});
 
-export const ChipLikeKeys: Story = {
+export const ChipLikeKeys = meta.story({
   name: 'Chip Like Keys',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     chipLikeKey: true
   }
-};
+});
 
-export const CustomValues: Story = {
+export const CustomValues = meta.story({
   name: 'Custom Value Components',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     data: {
       ...data,
       status: <Chip label="accepted" size="small" />,
       uiPasswordRequired: true
     }
   }
-};
+});
 
-export const Synchronized: Story = {
+export const Synchronized = meta.story({
   name: 'Synchronized Column Width',
   render: ({ style }) => (
     <ColumnWidthProvider>
@@ -82,4 +77,4 @@ export const Synchronized: Story = {
   args: {
     style: { maxWidth: 600 }
   }
-};
+});

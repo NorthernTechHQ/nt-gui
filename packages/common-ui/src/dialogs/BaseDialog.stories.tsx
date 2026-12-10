@@ -14,20 +14,15 @@
 import { InfoOutlined as InfoOutlinedIcon } from '@mui/icons-material';
 import { Button, DialogActions, DialogContent } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { BaseDialog } from './BaseDialog';
 
-const meta: Meta<typeof BaseDialog> = {
+const meta = preview.meta({
   component: BaseDialog,
   title: 'common-ui/dialogs/BaseDialog'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof BaseDialog>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'BaseDialog',
   args: {
     open: true,
@@ -47,12 +42,12 @@ export const Primary: Story = {
       </>
     )
   }
-};
+});
 
-export const CustomTitle: Story = {
+export const CustomTitle = meta.story({
   name: 'Custom title node',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     maxWidth: 'lg',
     fullWidth: true,
     title: (
@@ -62,4 +57,4 @@ export const CustomTitle: Story = {
       </div>
     )
   }
-};
+});

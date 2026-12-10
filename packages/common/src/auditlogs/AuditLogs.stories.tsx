@@ -19,12 +19,12 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 
 import { defaultState } from '@northern.tech/store/mockState';
 import { getConfiguredStore } from '@northern.tech/store/store';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { HttpResponse, http } from 'msw/http';
 
+import preview from '../../../../.storybook/preview';
 import AuditLogs from './AuditLogs';
 
-const meta: Meta<typeof AuditLogs> = {
+const meta = preview.meta({
   component: AuditLogs,
   render: () => {
     const store = getConfiguredStore({ preloadedState });
@@ -39,9 +39,7 @@ const meta: Meta<typeof AuditLogs> = {
     );
   },
   title: 'common/AuditLogs'
-};
-
-export default meta;
+});
 
 const preloadedState = {
   ...defaultState,
@@ -85,27 +83,25 @@ const mswHandlers = logsNumber => [
   })
 ];
 
-type Story = StoryObj<typeof AuditLogs>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   parameters: {
     msw: {
       handlers: mswHandlers(105)
     }
   },
   name: 'AuditLogs - main'
-};
+});
 
-export const NoLogs: Story = {
+export const NoLogs = meta.story({
   parameters: {
     msw: {
       handlers: mswHandlers(0)
     }
   },
   name: 'AuditLogs - no logs'
-};
+});
 
-export const NoAccess: Story = {
+export const NoAccess = meta.story({
   render: () => {
     const store = getConfiguredStore({});
     return (
@@ -120,4 +116,4 @@ export const NoAccess: Story = {
   },
 
   name: 'AuditLogs - no access'
-};
+});

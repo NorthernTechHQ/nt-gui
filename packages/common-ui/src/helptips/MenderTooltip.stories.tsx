@@ -13,20 +13,15 @@
 //    limitations under the License.
 import { Button } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { MenderTooltip, MenderTooltipClickable } from './MenderTooltip';
 
-const meta: Meta<typeof MenderTooltip> = {
+const meta = preview.meta({
   component: MenderTooltip,
   title: 'common-ui/helptips/MenderTooltip'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof MenderTooltip>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'MenderTooltip',
   render: args => (
     <div style={{ padding: 50 }}>
@@ -40,9 +35,9 @@ export const Primary: Story = {
     placement: 'top',
     arrow: true
   }
-};
+});
 
-export const AlwaysVisible: Story = {
+export const AlwaysVisible = meta.story({
   name: 'Always Visible',
   render: args => (
     <div style={{ padding: 50 }}>
@@ -52,16 +47,14 @@ export const AlwaysVisible: Story = {
     </div>
   ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     open: true,
     placement: 'right',
     title: 'A tooltip that is forced open to inspect its styling'
   }
-};
+});
 
-type ClickableStory = StoryObj<typeof MenderTooltipClickable>;
-
-export const Clickable: ClickableStory = {
+export const Clickable = meta.story({
   name: 'MenderTooltipClickable',
   render: args => (
     <div style={{ padding: 50 }}>
@@ -77,27 +70,27 @@ export const Clickable: ClickableStory = {
     startOpen: false,
     onOpenChange: (open: boolean) => console.log('Tooltip open:', open)
   }
-};
+});
 
-export const ClickableStartOpen: ClickableStory = {
+export const ClickableStartOpen = meta.story({
   name: 'MenderTooltipClickable - initially open',
-  render: Clickable.render,
+  render: Clickable.input.render,
   args: {
-    ...Clickable.args,
+    ...Clickable.input.args,
     startOpen: true,
     visibility: true,
     title: 'This tooltip starts out visible and can be dismissed by clicking away'
   }
-};
+});
 
-export const ClickableOnboarding: ClickableStory = {
+export const ClickableOnboarding = meta.story({
   name: 'MenderTooltipClickable - onboarding',
-  render: Clickable.render,
+  render: Clickable.input.render,
   args: {
-    ...Clickable.args,
+    ...Clickable.input.args,
     arrow: false,
     onboarding: true,
     startOpen: true,
     title: 'Onboarding tooltips are rendered without an arrow'
   }
-};
+});

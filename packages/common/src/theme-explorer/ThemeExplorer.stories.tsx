@@ -1,16 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { ThemeExplorer } from './ThemeExplorer';
 
-const meta: Meta<typeof ThemeExplorer> = {
+const meta = preview.meta({
   title: 'common/ThemeExplorer',
   component: ThemeExplorer
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ThemeExplorer>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'ThemeExplorer'
-};
+});

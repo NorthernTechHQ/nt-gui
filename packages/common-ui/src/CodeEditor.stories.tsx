@@ -11,8 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { CodeEditor } from './CodeEditor';
 
 const jsonSample = `{
@@ -29,16 +28,12 @@ stages:
   - publish
 `;
 
-const meta: Meta<typeof CodeEditor> = {
+const meta = preview.meta({
   component: CodeEditor,
   title: 'common-ui/CodeEditor'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CodeEditor>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'CodeEditor',
   args: {
     className: '',
@@ -47,22 +42,22 @@ export const Primary: Story = {
     readOnly: false,
     value: jsonSample
   }
-};
+});
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   name: 'Read only',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     readOnly: true
   }
-};
+});
 
-export const WithCustomOptions: Story = {
+export const WithCustomOptions = meta.story({
   name: 'With custom options',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     language: 'yaml',
     options: { lineNumbers: 'off', minimap: { enabled: true }, wordWrap: 'off' },
     value: yamlSample
   }
-};
+});

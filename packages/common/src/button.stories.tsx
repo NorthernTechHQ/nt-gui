@@ -1,8 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { Button } from './button';
 
-const meta: Meta<typeof Button> = {
+const meta = preview.meta({
   component: Button,
   argTypes: {
     type: {
@@ -11,18 +10,14 @@ const meta: Meta<typeof Button> = {
     }
   },
   title: 'common/Button'
-};
-
-export default meta;
-
-type Story = StoryObj<typeof Button>;
+});
 
 /*
  *👇 Render functions are a framework specific feature to allow you control on how the component renders.
  * See https://storybook.js.org/docs/react/api/csf
  * to learn how to use render functions.
  */
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => (
     <Button
       onClick={(): void => {
@@ -44,4 +39,4 @@ export const Primary: Story = {
       borderRadius: 10
     }
   }
-};
+});

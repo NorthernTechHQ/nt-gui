@@ -11,15 +11,14 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { Code, CopyCode, InlineCode } from './CopyCode';
 
 const multilineCode = `mender-cli login --server https://hosted.mender.io --username demo@northern.tech
 mender-cli artifacts upload --server https://hosted.mender.io release-1.2.3.mender
 mender-cli devices list --server https://hosted.mender.io`;
 
-const meta: Meta<typeof CopyCode> = {
+const meta = preview.meta({
   title: 'common-ui/CopyCode',
   component: CopyCode,
   argTypes: {
@@ -27,13 +26,9 @@ const meta: Meta<typeof CopyCode> = {
     variant: { control: 'select', options: ['code1', 'code2'] },
     withDescription: { type: 'boolean' }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CopyCode>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <CopyCode {...props} />,
   name: 'CopyCode',
   args: {
@@ -43,40 +38,38 @@ export const Primary: Story = {
     variant: 'code1',
     withDescription: true
   }
-};
+});
 
-export const IconOnly: Story = {
+export const IconOnly = meta.story({
   render: props => <CopyCode {...props} />,
   name: 'CopyCode - icon only',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     withDescription: false
   }
-};
+});
 
-export const Scrollable: Story = {
+export const Scrollable = meta.story({
   render: props => <CopyCode {...props} />,
   name: 'CopyCode - limited height',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     code: multilineCode,
     size: 'small'
   }
-};
+});
 
-export const WithoutBackground: Story = {
+export const WithoutBackground = meta.story({
   render: props => <CopyCode {...props} />,
   name: 'CopyCode - no background',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     noBackground: true,
     variant: 'code2'
   }
-};
+});
 
-type CodeStory = StoryObj<typeof Code>;
-
-export const Secondary: CodeStory = {
+export const Secondary = meta.story({
   render: props => <Code {...props} />,
   name: 'Code',
   args: {
@@ -86,11 +79,9 @@ export const Secondary: CodeStory = {
     size: 'full',
     style: {}
   }
-};
+});
 
-type InlineCodeStory = StoryObj<typeof InlineCode>;
-
-export const Tertiary: InlineCodeStory = {
+export const Tertiary = meta.story({
   render: props => (
     <div>
       run <InlineCode {...props} /> to get started
@@ -101,4 +92,4 @@ export const Tertiary: InlineCodeStory = {
     children: 'mender-cli login',
     variant: 'code1'
   }
-};
+});

@@ -11,21 +11,16 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import Search, { ControlledSearch } from './Search';
 import { Form } from './forms/Form';
 
-const meta: Meta<typeof Search> = {
+const meta = preview.meta({
   component: Search,
   title: 'common-ui/Search'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Search>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Search',
   args: {
     className: '',
@@ -37,44 +32,42 @@ export const Primary: Story = {
       return Promise.resolve();
     }
   }
-};
+});
 
-export const WithSearchTerm: Story = {
+export const WithSearchTerm = meta.story({
   name: 'With initial search term',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     searchTerm: 'qemux86-64'
   }
-};
+});
 
-export const ClearButtonOnHover: Story = {
+export const ClearButtonOnHover = meta.story({
   name: 'Clear button on hover',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     clearButtonOnHover: true,
     searchTerm: 'raspberrypi'
   }
-};
+});
 
-export const WithoutSearchIcon: Story = {
+export const WithoutSearchIcon = meta.story({
   name: 'Without search icon',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     showSearchIcon: false
   }
-};
+});
 
-export const TriggeredOnly: Story = {
+export const TriggeredOnly = meta.story({
   name: 'Only searching on submit',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     trigger: true
   }
-};
+});
 
-type ControlledSearchStory = StoryObj<typeof ControlledSearch>;
-
-export const Secondary: ControlledSearchStory = {
+export const Secondary = meta.story({
   name: 'ControlledSearch',
   render: props => (
     <Form defaultValues={{ search: '' }} onSubmit={data => console.log('Form submitted:', data)}>
@@ -87,4 +80,4 @@ export const Secondary: ControlledSearchStory = {
     name: 'search',
     placeholder: 'Filter devices'
   }
-};
+});

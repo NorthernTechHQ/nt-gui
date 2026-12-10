@@ -17,11 +17,11 @@ import { BrowserRouter } from 'react-router';
 import { BENEFITS } from '@northern.tech/store/constants';
 import { defaultState as preloadedState } from '@northern.tech/store/mockState';
 import { getConfiguredStore } from '@northern.tech/store/store';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import preview from '../../../.storybook/preview';
 import { DefaultUpgradeNotification, EnterpriseNotification } from './EnterpriseNotification';
 
-const meta: Meta<typeof EnterpriseNotification> = {
+const meta = preview.meta({
   title: 'common-ui/EnterpriseNotification',
   component: EnterpriseNotification,
   decorators: [
@@ -46,13 +46,9 @@ const meta: Meta<typeof EnterpriseNotification> = {
       options: ['small', 'medium']
     }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof EnterpriseNotification>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <EnterpriseNotification {...props} />,
   name: 'EnterpriseNotification',
   args: {
@@ -60,9 +56,9 @@ export const Primary: Story = {
     id: BENEFITS.default.id,
     size: 'medium'
   }
-};
+});
 
-export const Small: Story = {
+export const Small = meta.story({
   render: props => <EnterpriseNotification {...props} />,
   name: 'Small',
   args: {
@@ -70,9 +66,9 @@ export const Small: Story = {
     id: BENEFITS.phasedDeployments.id,
     size: 'small'
   }
-};
+});
 
-export const AddonRequirement: Story = {
+export const AddonRequirement = meta.story({
   render: props => <EnterpriseNotification {...props} />,
   name: 'Add-on requirement',
   args: {
@@ -80,14 +76,12 @@ export const AddonRequirement: Story = {
     id: BENEFITS.deviceConfiguration.id,
     size: 'medium'
   }
-};
+});
 
-type UpgradeNotificationStory = StoryObj<typeof DefaultUpgradeNotification>;
-
-export const UpgradeNotification: UpgradeNotificationStory = {
+export const UpgradeNotification = meta.story({
   render: props => <DefaultUpgradeNotification {...props} />,
   name: 'DefaultUpgradeNotification',
   args: {
     className: ''
   }
-};
+});

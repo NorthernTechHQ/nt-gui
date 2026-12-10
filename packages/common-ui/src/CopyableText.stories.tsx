@@ -11,11 +11,10 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { CopyableText } from './CopyableText';
 
-const meta: Meta<typeof CopyableText> = {
+const meta = preview.meta({
   component: CopyableText,
   title: 'common-ui/CopyableText',
   decorators: [
@@ -25,30 +24,26 @@ const meta: Meta<typeof CopyableText> = {
       </div>
     )
   ]
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CopyableText>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'CopyableText',
   args: {
     children: 'd4ae1ba9-7b52-4b91-a1bc-8c3a1f0c1f4e',
     onCopy: () => console.log('copied'),
     title: 'Device id'
   }
-};
+});
 
-export const WithoutCopy: Story = {
+export const WithoutCopy = meta.story({
   name: 'Without Copy',
   args: {
     children: 'd4ae1ba9-7b52-4b91-a1bc-8c3a1f0c1f4e',
     title: 'Device id'
   }
-};
+});
 
-export const WithComponentContent: Story = {
+export const WithComponentContent = meta.story({
   name: 'With Component Content',
   args: {
     children: (
@@ -58,4 +53,4 @@ export const WithComponentContent: Story = {
     ),
     onCopy: () => console.log('copied')
   }
-};
+});

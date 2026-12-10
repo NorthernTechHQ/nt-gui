@@ -73,11 +73,11 @@ export const globalThemeType = {
   name: 'Theme',
   title: 'Theme',
   toolbar: {
-    icon: 'paintbrush',
+    icon: 'paintbrush' as const,
     dynamicTitle: true,
     items: [
-      { value: 'light', left: '☀️', title: 'Light mode' },
-      { value: 'dark', left: '🌙', title: 'Dark mode' }
+      { value: 'light', right: '☀️', title: 'Light mode' },
+      { value: 'dark', right: '🌙', title: 'Dark mode' }
     ]
   }
 };
@@ -88,7 +88,7 @@ export const globalProductType = {
   name: 'Product',
   title: 'Product',
   toolbar: {
-    icon: 'repository',
+    icon: 'repository' as const,
     dynamicTitle: true,
     items: Object.values(THEMES).map(({ id }) => ({ value: id, title: id }))
   }

@@ -16,8 +16,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 import { MenuItem, Select, TextField } from '@mui/material';
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import type { FilterDefinition } from './Filters';
 import { Filters } from './Filters';
 
@@ -58,16 +57,12 @@ const filters: FilterDefinition[] = [
 
 const defaultValues: FieldValues = { device_type: '', name: '', status: '' };
 
-const meta: Meta<typeof Filters> = {
+const meta = preview.meta({
   component: Filters,
   title: 'common-ui/forms/Filters'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Filters>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'Filters',
   args: {
     defaultValues,
@@ -75,30 +70,30 @@ export const Primary: Story = {
     initialValues: defaultValues,
     onChange: (values: FieldValues) => console.log('filter values changed:', values)
   }
-};
+});
 
-export const WithInitialValues: Story = {
+export const WithInitialValues = meta.story({
   name: 'With Initial Values',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     initialValues: { device_type: 'qemux86-64', name: 'gateway', status: 'accepted' }
   }
-};
+});
 
-export const WithDirtyField: Story = {
+export const WithDirtyField = meta.story({
   name: 'With Dirty Field',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     clearDirty: (field: string) => console.log('dirty state cleared for:', field),
     dirtyField: 'status'
   }
-};
+});
 
-export const WithFieldResetTrigger: Story = {
+export const WithFieldResetTrigger = meta.story({
   name: 'With Field Reset Trigger',
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     fieldResetTrigger: 'name',
     initialValues: { device_type: '', name: 'gateway', status: 'accepted' }
   }
-};
+});

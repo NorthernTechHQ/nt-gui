@@ -11,21 +11,16 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { TwoColumnData, TwoColumnDataMultiple, TwoColumns } from './ConfigurationObject';
 
-const meta: Meta<typeof TwoColumnData> = {
+const meta = preview.meta({
   title: 'common-ui/ConfigurationObject',
   component: TwoColumnData,
   includeStories: ['Primary', 'Secondary', 'Tertiary', 'TheForth']
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof TwoColumnData>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <TwoColumnData {...props} />,
   name: 'ConfigurationObject',
   args: {
@@ -37,11 +32,9 @@ export const Primary: Story = {
     setSnackbar: () => alert('imagine this is a snack'),
     style: {}
   }
-};
+});
 
-type SecondaryStory = StoryObj<typeof TwoColumnData>;
-
-export const Secondary: SecondaryStory = {
+export const Secondary = meta.story({
   render: props => <TwoColumnData {...props} />,
   name: 'TwoColumnData',
   args: {
@@ -60,11 +53,9 @@ export const Secondary: SecondaryStory = {
     compact: false,
     style: {}
   }
-};
+});
 
-type TertiaryStory = StoryObj<typeof TwoColumnDataMultiple>;
-
-export const Tertiary: TertiaryStory = {
+export const Tertiary = meta.story({
   render: props => <TwoColumnDataMultiple {...props} />,
   name: 'TwoColumnDataMultiple',
   args: {
@@ -83,11 +74,9 @@ export const Tertiary: TertiaryStory = {
     compact: false,
     style: {}
   }
-};
+});
 
-type TheFortheStory = StoryObj<typeof TwoColumns>;
-
-export const TheForth: TheFortheStory = {
+export const TheForth = meta.story({
   render: props => <TwoColumns {...props} />,
   name: 'TwoColumns',
   args: {
@@ -107,4 +96,4 @@ export const TheForth: TheFortheStory = {
     setSnackbar: () => alert('imagine this is a snack'),
     style: {}
   }
-};
+});

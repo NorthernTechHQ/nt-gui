@@ -11,8 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../../.storybook/preview';
 import { ControlledSelect } from './ControlledSelect';
 import { Form } from './Form';
 
@@ -30,16 +29,12 @@ const expirationOptions: ExpirationOption[] = [
   { id: 'never', title: 'Never', unavailable: true }
 ];
 
-const meta: Meta<typeof ControlledSelect<ExpirationOption>> = {
+const meta = preview.meta({
   component: ControlledSelect,
   title: 'common-ui/forms/ControlledSelect'
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ControlledSelect<ExpirationOption>>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   name: 'ControlledSelect',
   render: args => (
     <Form defaultValues={{ expiresIn: '' }} onSubmit={() => {}}>
@@ -54,32 +49,32 @@ export const Primary: Story = {
     selectionAttribute: 'id',
     width: 300
   }
-};
+});
 
-export const WithSelection: Story = {
+export const WithSelection = meta.story({
   name: 'With Preselected Value',
   render: args => (
     <Form defaultValues={{ expiresIn: '30d' }} onSubmit={() => {}}>
       <ControlledSelect {...args} />
     </Form>
   ),
-  args: { ...Primary.args }
-};
+  args: { ...Primary.input.args }
+});
 
-export const WithDisabledOptions: Story = {
+export const WithDisabledOptions = meta.story({
   name: 'With Disabled Options',
-  render: Primary.render,
+  render: Primary.input.render,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     getOptionDisabled: (option: ExpirationOption) => !!option.unavailable
   }
-};
+});
 
-export const WithCustomOptions: Story = {
+export const WithCustomOptions = meta.story({
   name: 'With Custom Option Rendering',
-  render: Primary.render,
+  render: Primary.input.render,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     renderOption: (option: ExpirationOption) => (
       <div className="flexbox space-between" style={{ width: '100%' }}>
         <span>{option.title}</span>
@@ -87,4 +82,4 @@ export const WithCustomOptions: Story = {
       </div>
     )
   }
-};
+});

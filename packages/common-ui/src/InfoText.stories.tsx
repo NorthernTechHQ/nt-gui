@@ -11,11 +11,10 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { Meta, StoryObj } from '@storybook/react-vite';
-
+import preview from '../../../.storybook/preview';
 import { InfoText } from './InfoText';
 
-const meta: Meta<typeof InfoText> = {
+const meta = preview.meta({
   title: 'common-ui/InfoText',
   component: InfoText,
   argTypes: {
@@ -24,13 +23,9 @@ const meta: Meta<typeof InfoText> = {
       options: [undefined, 'dense']
     }
   }
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof InfoText>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: props => <InfoText {...props} />,
   name: 'InfoText',
   args: {
@@ -38,9 +33,9 @@ export const Primary: Story = {
     variant: 'dense',
     style: {}
   }
-};
+});
 
-export const Paragraph: Story = {
+export const Paragraph = meta.story({
   render: props => <InfoText {...props} />,
   name: 'Paragraph',
   args: {
@@ -48,4 +43,4 @@ export const Paragraph: Story = {
     variant: undefined,
     className: ''
   }
-};
+});
