@@ -390,7 +390,7 @@ exports[`Auditlogs Component > renders correctly 1`] = `
                     <input
                       aria-hidden="true"
                       aria-label="From"
-                      class="MuiPickersInputBase-input MuiPickersOutlinedInput-input css-31lcvl-MuiPickersInputBase-input"
+                      class="MuiPickersInputBase-input MuiPickersOutlinedInput-input css-7bxtqs-MuiPickersInputBase-input"
                       id="_r_a_"
                       tabindex="-1"
                       value="2019-01-13"
@@ -553,7 +553,7 @@ exports[`Auditlogs Component > renders correctly 1`] = `
                     <input
                       aria-hidden="true"
                       aria-label="To"
-                      class="MuiPickersInputBase-input MuiPickersOutlinedInput-input css-31lcvl-MuiPickersInputBase-input"
+                      class="MuiPickersInputBase-input MuiPickersOutlinedInput-input css-7bxtqs-MuiPickersInputBase-input"
                       id="_r_e_"
                       tabindex="-1"
                       value="2019-01-13"
