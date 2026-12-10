@@ -1,5 +1,23 @@
 ---
-## 0.51.5 - 2026-12-03
+## 0.52.0 - 2026-12-10
+
+
+
+### New features
+
+#### store
+
+- Added selector to distinguish saved & pending device filter changes ([MEN-10302](https://northerntech.atlassian.net/browse/MEN-10302)) ([68f0157](https://github.com/NorthernTechHQ/nt-gui/commit/68f0157c8e4964f0d0429fbb6763f4a5294d2d0e)) by @mzedel
+- Align old- and new search thunks for easier consumption ([7b7c81f](https://github.com/NorthernTechHQ/nt-gui/commit/7b7c81f46db2de283636c2d8301497c5f065c9da)) by @mzedel
+
+---
+### All tickets resolved in this release
+
+| Ticket |
+|---|
+| [MEN-10302](https://northerntech.atlassian.net/browse/MEN-10302) |
+
+## @northern.tech/store-0.51.5 - 2026-12-03
 
 
 
