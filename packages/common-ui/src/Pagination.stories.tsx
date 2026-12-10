@@ -12,7 +12,7 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import preview from '../../../.storybook/preview';
-import Pagination, { TablePaginationActions } from './Pagination';
+import Pagination from './Pagination';
 
 const meta = preview.meta({
   component: Pagination,
@@ -55,17 +55,5 @@ export const Disabled = meta.story({
   args: {
     ...Primary.input.args,
     disabled: true
-  }
-});
-
-export const Secondary = meta.story({
-  render: props => <TablePaginationActions {...props} />,
-  name: 'TablePaginationActions',
-  args: {
-    count: 100,
-    page: 0,
-    rowsPerPage: 20,
-    showCountInfo: true,
-    onPageChange: (page: number) => console.log('Page changed to:', page)
   }
 });

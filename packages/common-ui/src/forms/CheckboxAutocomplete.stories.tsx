@@ -35,7 +35,7 @@ const sharedProps = {
 };
 
 const meta = preview.meta({
-  component: CheckboxAutocomplete,
+  component: CheckboxAutocomplete<GroupOption>,
   title: 'common-ui/forms/CheckboxAutocomplete'
 });
 

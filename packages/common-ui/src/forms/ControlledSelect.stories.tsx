@@ -30,7 +30,7 @@ const expirationOptions: ExpirationOption[] = [
 ];
 
 const meta = preview.meta({
-  component: ControlledSelect,
+  component: ControlledSelect<ExpirationOption>,
   title: 'common-ui/forms/ControlledSelect'
 });
 

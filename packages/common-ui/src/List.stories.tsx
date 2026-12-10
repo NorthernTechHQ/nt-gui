@@ -84,7 +84,7 @@ const listState = {
 };
 
 const meta = preview.meta({
-  component: CommonList,
+  component: CommonList<SampleItem>,
   title: 'common-ui/List'
 });
 

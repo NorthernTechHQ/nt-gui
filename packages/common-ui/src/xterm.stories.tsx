@@ -35,13 +35,12 @@ const XtermWrapper = (props: Omit<XtermProps, 'xtermRef'>) => {
 };
 
 const meta = preview.meta({
-  component: Xterm,
+  component: XtermWrapper,
   title: 'common-ui/Xterm'
 });
 
 export const Primary = meta.story({
   name: 'Xterm',
-  render: args => <XtermWrapper {...args} />,
   args: {
     className: 'terminal-container',
     options: { cursorBlink: true, fontSize: 14 },
@@ -51,7 +50,6 @@ export const Primary = meta.story({
 
 export const WithResizeHandling = meta.story({
   name: 'With resize handling',
-  render: args => <XtermWrapper {...args} />,
   args: {
     ...Primary.input.args,
     onResize: ({ cols, rows }) => console.log('terminal resized to:', { cols, rows }),

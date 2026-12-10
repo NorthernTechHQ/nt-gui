@@ -14,10 +14,12 @@
 import { Button } from '@mui/material';
 
 import preview from '../../../../.storybook/preview';
+import type { MenderTooltipClickableProps } from './MenderTooltip';
 import { MenderTooltip, MenderTooltipClickable } from './MenderTooltip';
 
 const meta = preview.meta({
   component: MenderTooltip,
+  args: { children: <Button variant="contained">Hover over me</Button> },
   title: 'common-ui/helptips/MenderTooltip'
 });
 
@@ -25,9 +27,7 @@ export const Primary = meta.story({
   name: 'MenderTooltip',
   render: args => (
     <div style={{ padding: 50 }}>
-      <MenderTooltip {...args}>
-        <Button variant="contained">Hover over me</Button>
-      </MenderTooltip>
+      <MenderTooltip {...args} />
     </div>
   ),
   args: {
@@ -54,16 +54,17 @@ export const AlwaysVisible = meta.story({
   }
 });
 
-export const Clickable = meta.story({
+const clickableMeta = meta.type<{ args: MenderTooltipClickableProps }>();
+
+export const Clickable = clickableMeta.story({
   name: 'MenderTooltipClickable',
   render: args => (
     <div style={{ padding: 50 }}>
-      <MenderTooltipClickable {...args}>
-        <Button variant="contained">Click to toggle tooltip</Button>
-      </MenderTooltipClickable>
+      <MenderTooltipClickable {...args} />
     </div>
   ),
   args: {
+    children: <Button variant="contained">Click to toggle tooltip</Button>,
     title: 'This tooltip can be toggled by clicking. Click away to dismiss.',
     placement: 'top',
     arrow: true,
@@ -72,7 +73,7 @@ export const Clickable = meta.story({
   }
 });
 
-export const ClickableStartOpen = meta.story({
+export const ClickableStartOpen = clickableMeta.story({
   name: 'MenderTooltipClickable - initially open',
   render: Clickable.input.render,
   args: {
@@ -83,7 +84,7 @@ export const ClickableStartOpen = meta.story({
   }
 });
 
-export const ClickableOnboarding = meta.story({
+export const ClickableOnboarding = clickableMeta.story({
   name: 'MenderTooltipClickable - onboarding',
   render: Clickable.input.render,
   args: {
