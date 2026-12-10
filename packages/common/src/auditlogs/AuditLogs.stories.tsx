@@ -84,19 +84,15 @@ const mswHandlers = logsNumber => [
 ];
 
 export const Primary = meta.story({
-  parameters: {
-    msw: {
-      handlers: mswHandlers(105)
-    }
+  beforeEach: ({ msw }) => {
+    msw.use(...mswHandlers(105));
   },
   name: 'AuditLogs - main'
 });
 
 export const NoLogs = meta.story({
-  parameters: {
-    msw: {
-      handlers: mswHandlers(0)
-    }
+  beforeEach: ({ msw }) => {
+    msw.use(...mswHandlers(0));
   },
   name: 'AuditLogs - no logs'
 });
