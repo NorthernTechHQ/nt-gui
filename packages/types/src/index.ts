@@ -856,7 +856,6 @@ export {
   type DeviceGroups,
   type DeviceId,
   type DeviceInventoryEvent,
-  type DeviceInventoryRequest,
   type DeviceInventoryResponse,
   type DeviceLimit,
   type DeviceLimitPut,

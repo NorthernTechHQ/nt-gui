@@ -3148,11 +3148,11 @@ export type DeviceAttributeRequest = {
    * A human readable, unique attribute ID, e.g. 'device_type', 'ip_addr', 'cpu_load', etc.
    *
    */
-  name: string;
+  name: Name;
   /**
    * Attribute description.
    */
-  description?: string;
+  description?: Text;
   value: FilterValue;
 };
 
@@ -3189,7 +3189,7 @@ export type Groups = {
   /**
    * List of device's groups.
    */
-  groups: Array<string>;
+  groups: Array<Identifier>;
 };
 
 /**
@@ -3203,7 +3203,7 @@ export type DevicesInGroupsReq = {
   /**
    * List of group names.
    */
-  groups: Array<string>;
+  groups: Array<Identifier>;
 };
 
 export type AttributeRequest = DeviceAttributeRequest & {
@@ -3254,9 +3254,10 @@ export type DeviceStatusStatistics = {
 export type FilterPredicate = {
   scope: Scope;
   /**
-   * Attribute name.
+   * Name of the attribute to be queried for filtering.
+   *
    */
-  attribute: string;
+  attribute: Name;
   /**
    * Type or operator of the filter predicate.
    *
@@ -3286,7 +3287,7 @@ export type SortCriteria = {
   /**
    * Attribute name.
    */
-  attribute: string;
+  attribute: Name;
   scope: Scope;
   /**
    * Sort order.
@@ -3301,7 +3302,7 @@ export type SelectAttribute = {
   /**
    * Attribute name.
    */
-  attribute: string;
+  attribute: Name;
   scope: Scope;
 };
 
@@ -3321,7 +3322,7 @@ export type SearchParams = {
   /**
    * Free-text search query
    */
-  text?: string;
+  text?: Text;
   /**
    * List of filter predicates, chained with boolean AND operators to build the search condition definition.
    */
@@ -3355,11 +3356,11 @@ export type AttributeResponse = {
    * A human readable, unique attribute ID, e.g. 'device_type', 'ip_addr', 'cpu_load', etc.
    *
    */
-  name: string;
+  name: Name;
   /**
    * Attribute description.
    */
-  description?: string;
+  description?: Text;
   value: AttributeValueResponse;
   scope: Scope;
   /**
@@ -3403,7 +3404,7 @@ export type Filter = {
    * Name of the saved filter.
    *
    */
-  name: string;
+  name: Name;
   terms?: Array<FilterPredicate>;
 };
 
@@ -3417,11 +3418,11 @@ export type Tag = {
    * A human readable, unique tag ID, e.g. 'location', 'environment', etc.
    *
    */
-  name: string;
+  name: Name;
   /**
    * Tag description.
    */
-  description?: string;
+  description?: Text;
   /**
    * The current value of the tag.
    */
@@ -3437,7 +3438,7 @@ export type Group = {
   /**
    * Device group.
    */
-  group: string;
+  group: Identifier;
 };
 
 /**
@@ -3447,7 +3448,7 @@ export type FilterAttribute = {
   /**
    * Name of the attribute.
    */
-  name: string;
+  name: Name;
   scope: Scope;
   /**
    * Number of occurrences of the attribute in the database.
@@ -3462,7 +3463,7 @@ export type FilterDefinition = {
   /**
    * Name of the filter, must be unique.
    */
-  name?: string;
+  name?: Name;
   /**
    * List of filter predicates, chained with boolean AND operators to build the search condition definition.
    */
@@ -3478,7 +3479,7 @@ export type SearchIdentityParams = {
   /**
    * The prefix used to match against device identity attribute values (all or specific)
    */
-  value_prefix: string;
+  value_prefix: Text;
   attribute?: SearchIdentitySpecificAttribute;
   /**
    * List of attributes to select and return
@@ -3505,22 +3506,7 @@ export type SearchIdentitySpecificAttribute = {
   /**
    * The name of the attribute to match against
    */
-  name: string;
-};
-
-export type DeviceInventoryRequest = {
-  /**
-   * Mender-assigned unique ID.
-   */
-  id?: string;
-  /**
-   * Timestamp of the most recent attribute update.
-   */
-  updated_ts?: string;
-  /**
-   * A list of attribute descriptors.
-   */
-  attributes?: Array<AttributeRequest>;
+  name: Name;
 };
 
 export type NewDeviceInternalProvisionTypeInternal = {
@@ -12469,7 +12455,7 @@ export type InitializeDeviceData = {
     /**
      * ID of given tenant.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
   };
   query?: never;
   url: '/api/internal/v1/inventory/tenants/{tenant_id}/devices';
@@ -12501,7 +12487,7 @@ export type DeleteTenantSpecificDataData = {
     /**
      * ID of given tenant.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
   };
   query?: never;
   url: '/api/internal/v1/inventory/tenants/{tenant_id}';
@@ -12531,7 +12517,7 @@ export type DeleteDeviceData = {
     /**
      * ID of given tenant.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
     /**
      * ID of given device.
      */
@@ -12572,7 +12558,7 @@ export type UpdateStatusOfDevicesData = {
     /**
      * ID of given tenant.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
     /**
      * New status to set for the specified devices.
      */
@@ -12621,7 +12607,7 @@ export type UpdateInventoryForADeviceData = {
     /**
      * ID of given tenant.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
     /**
      * ID of given device.
      */
@@ -12674,7 +12660,7 @@ export type UpdateInventoryForADeviceScopeWiseData = {
     /**
      * ID of given tenant.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
     /**
      * ID of given device.
      */
@@ -12714,7 +12700,7 @@ export type GetDeviceGroupsData = {
     /**
      * ID of given tenant.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
     /**
      * Device identifier.
      */
@@ -12757,7 +12743,7 @@ export type CheckIfDevicesBelongsToGivenGroupsData = {
     /**
      * ID of given tenant.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
   };
   query?: never;
   url: '/api/internal/v1/inventory/tenants/{tenant_id}/test/devices/groups';
@@ -12793,7 +12779,7 @@ export type StartReIndexingData = {
     /**
      * ID of tenant owning the device.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
   };
   query?: {
     /**
@@ -12830,7 +12816,7 @@ export type GetStatisticsInternalData = {
     /**
      * Tenant ID.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
   };
   query?: never;
   url: '/api/internal/v2/inventory/tenants/{tenant_id}/statistics';
@@ -12865,7 +12851,7 @@ export type InventoryInternalV2SearchDeviceInventoriesData = {
     /**
      * Tenant ID.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
   };
   query?: never;
   url: '/api/internal/v2/inventory/tenants/{tenant_id}/filters/search';
@@ -12903,7 +12889,7 @@ export type InternalV2ShowFilterData = {
     /**
      * Tenant ID.
      */
-    tenant_id: string;
+    tenant_id: TenantId;
     /**
      * Filter identifier.
      */
@@ -12972,7 +12958,7 @@ export type ListDeviceInventoriesData = {
     /**
      * Limits result to devices in the given group.
      */
-    group?: string;
+    group?: Identifier;
   };
   url: '/api/management/v1/inventory/devices';
 };
@@ -13257,7 +13243,7 @@ export type ClearGroupData = {
     /**
      * Group name.
      */
-    name: string;
+    name: Identifier;
   };
   query?: never;
   url: '/api/management/v1/inventory/devices/{id}/group/{name}';
@@ -13321,7 +13307,7 @@ export type RemoveAGroupData = {
     /**
      * Group name.
      */
-    name: string;
+    name: Identifier;
   };
   query?: never;
   url: '/api/management/v1/inventory/groups/{name}';
@@ -13369,7 +13355,7 @@ export type RemoveDevicesFromGroupData = {
     /**
      * Group name.
      */
-    name: string;
+    name: Identifier;
   };
   query?: never;
   url: '/api/management/v1/inventory/groups/{name}/devices';
@@ -13414,7 +13400,7 @@ export type GetDevicesInGroupData = {
     /**
      * Group name.
      */
-    name: string;
+    name: Identifier;
   };
   query?: {
     /**
@@ -13466,7 +13452,7 @@ export type AddDevicesToGroupData = {
     /**
      * Group name.
      */
-    name: string;
+    name: Identifier;
   };
   query?: never;
   url: '/api/management/v1/inventory/groups/{name}/devices';
