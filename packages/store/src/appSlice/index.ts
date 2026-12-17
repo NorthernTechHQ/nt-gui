@@ -13,6 +13,7 @@
 //    limitations under the License.
 import type { AlertColor, SnackbarProps } from '@mui/material';
 
+import { TIMEOUTS } from '@northern.tech/utils/constants';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 
@@ -23,6 +24,8 @@ const getYesterday = () => {
   today.setDate(today.getDate() - 1);
   return today.toISOString();
 };
+
+export const defaultSnackbarAutoHideDuration = 6 * TIMEOUTS.oneSecond;
 
 export interface SnackbarContent extends Pick<SnackbarProps, 'action' | 'autoHideDuration' | 'message' | 'open'> {
   // offers a copy button & makes the snackbar persistent: it stays until dismissed through its close button
@@ -139,12 +142,13 @@ export const appSlice = createSlice({
       if (typeof payload === 'string' || payload instanceof String) {
         state.snackbar = {
           ...initialState.snackbar,
+          autoHideDuration: defaultSnackbarAutoHideDuration,
           message: payload,
           open: !!payload
         };
         return;
       }
-      const { message, autoHideDuration, action, preventClickToCopy = false, severity } = payload;
+      const { message, autoHideDuration = defaultSnackbarAutoHideDuration, action, preventClickToCopy = false, severity } = payload;
       const { copyable = severity === 'error' } = payload;
       state.snackbar = {
         message,

@@ -20,7 +20,7 @@ describe('app reducer', () => {
   it('should handle SET_SNACKBAR', async () => {
     expect(reducer(initialState, { type: actions.setSnackbar.type, payload: { open: true, message: snackbarMessage } }).snackbar).toEqual({
       action: undefined,
-      autoHideDuration: undefined,
+      autoHideDuration: 6000,
       copyable: false,
       message: snackbarMessage,
       open: true,
@@ -33,5 +33,12 @@ describe('app reducer', () => {
     expect(setSnackbar({ message: snackbarMessage, severity: 'error', copyable: false })).toMatchObject({ copyable: false, severity: 'error' });
     expect(setSnackbar({ message: snackbarMessage, copyable: true })).toMatchObject({ copyable: true, severity: undefined });
     expect(setSnackbar(snackbarMessage)).toMatchObject({ copyable: false, message: snackbarMessage, open: true });
+  });
+  it('should hide snackbars automatically unless specified otherwise', async () => {
+    const setSnackbar = payload => reducer(initialState, { type: actions.setSnackbar.type, payload }).snackbar;
+    expect(setSnackbar(snackbarMessage).autoHideDuration).toBe(6000);
+    expect(setSnackbar({ message: snackbarMessage }).autoHideDuration).toBe(6000);
+    expect(setSnackbar({ message: snackbarMessage, autoHideDuration: 1000 }).autoHideDuration).toBe(1000);
+    expect(setSnackbar({ message: snackbarMessage, autoHideDuration: null }).autoHideDuration).toBeNull();
   });
 });
