@@ -13,13 +13,15 @@
 //    limitations under the License.
 import { defaultState } from '@/testUtils';
 import { defaultDeviceId } from '@northern.tech/testing/mockData';
+import { HttpResponse, http } from 'msw';
 import configureMockStore from 'redux-mock-store';
 import { thunk } from 'redux-thunk';
 import { describe, expect, it } from 'vitest';
 
 import { actions } from '.';
+import { server } from '../../setupTests';
 import { actions as appActions } from '../appSlice';
-import { limitDefault } from '../constants';
+import { deploymentsApiUrlV2, limitDefault } from '../constants';
 import { actions as deviceActions } from '../devicesSlice';
 import { getGlobalSettings, saveGlobalSettings, setOfflineThreshold } from '../thunks';
 import { actions as userActions } from '../usersSlice';
@@ -275,6 +277,17 @@ describe('deployment actions', () => {
         expect(storeActions.length).toEqual(expectedActions.length);
         expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
       });
+  });
+  it('should notify about failed deployments retrieval', async () => {
+    server.use(http.get(`${deploymentsApiUrlV2}/deployments`, () => new HttpResponse(null, { status: 500 })));
+    const store = mockStore({ ...defaultState });
+    await store.dispatch(getDeploymentsByStatus({ status: 'inprogress' }));
+    const storeActions = store.getActions();
+    expect(storeActions).toContainEqual(
+      expect.objectContaining({ type: appActions.setSnackbar.type, payload: expect.objectContaining({ severity: 'error' }) })
+    );
+    expect(storeActions.find(({ type }) => type === appActions.setSnackbar.type).payload.message).toMatch(/^Couldn't load deployments\./);
+    expect(storeActions[storeActions.length - 1].type).toEqual(getDeploymentsByStatus.rejected.type);
   });
   it('should allow deployment device log retrieval', async () => {
     const store = mockStore({ ...defaultState });
