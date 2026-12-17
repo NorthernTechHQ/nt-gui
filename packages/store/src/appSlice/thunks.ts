@@ -42,7 +42,7 @@ export const setOfflineThreshold = createAppAsyncThunk(`${sliceName}/setOfflineT
   try {
     value = today.toISOString();
   } catch {
-    dispatch(actions.setSnackbar('There was an error saving the offline threshold, please check your settings.'));
+    dispatch(actions.setSnackbar({ message: 'There was an error saving the offline threshold, please check your settings.', severity: 'error' }));
     return;
   }
   return dispatch(actions.setOfflineThreshold(value));

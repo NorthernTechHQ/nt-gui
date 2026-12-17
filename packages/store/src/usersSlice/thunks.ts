@@ -140,7 +140,7 @@ const finalizeJwtLogin = ({ dispatch, stayLoggedIn, token }: { dispatch: AppDisp
     .unwrap()
     .catch(e => {
       cleanUp();
-      return Promise.reject(dispatch(setSnackbar(extractErrorMessage(e))));
+      return Promise.reject(dispatch(setSnackbar({ message: extractErrorMessage(e), severity: 'error' })));
     })
     .then(() => {
       window.sessionStorage.removeItem('pendings-redirect');
@@ -229,7 +229,9 @@ export const passwordResetComplete = createAppAsyncThunk(
     GeneralApi.post(`${useradmApiUrl}/auth/password-reset/complete`, { secret_hash: secretHash, password: newPassword }).catch((err = {}) => {
       const linkError = 'the link you are using expired or the request is not valid, please try again.';
       const errorMsg = extractErrorMessage({ response: err.response }, err.response?.status == 400 ? linkError : err.message);
-      dispatch(setSnackbar({ message: preformatWithRequestID(err.response, `The password reset request cannot be processed: ${errorMsg}`) }));
+      dispatch(
+        setSnackbar({ message: preformatWithRequestID(err.response, `The password reset request cannot be processed: ${errorMsg}`), severity: 'error' })
+      );
       return Promise.reject(err);
     })
 );

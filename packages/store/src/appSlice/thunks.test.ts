@@ -31,7 +31,7 @@ describe('app actions', () => {
     const expectedActions = [
       {
         type: actions.setSnackbar.type,
-        payload: { message: `testContext ${err.response.data.error.message}`, action: 'Copy to clipboard' }
+        payload: { message: `testContext ${err.response.data.error.message}`, severity: 'error' }
       }
     ];
     const storeActions = store.getActions();

@@ -11,7 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { SnackbarProps } from '@mui/material';
+import type { AlertColor, SnackbarProps } from '@mui/material';
 
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
@@ -25,7 +25,12 @@ const getYesterday = () => {
 };
 
 export interface SnackbarContent extends Pick<SnackbarProps, 'action' | 'autoHideDuration' | 'message' | 'open'> {
+  // offers a copy button & makes the snackbar persistent: it stays until dismissed through its close button
+  // defaults to true for errors
+  copyable?: boolean;
   preventClickToCopy?: boolean;
+  // errors are rendered with dedicated styling
+  severity?: AlertColor;
 }
 
 export interface Upload {
@@ -80,9 +85,11 @@ export const initialState: AppSliceType = {
   snackbar: {
     action: undefined,
     autoHideDuration: undefined,
+    copyable: false,
     message: '',
     open: false,
-    preventClickToCopy: false
+    preventClickToCopy: false,
+    severity: undefined
   },
   // return boolean rather than organization details
   features: {
@@ -137,12 +144,15 @@ export const appSlice = createSlice({
         };
         return;
       }
-      const { message, autoHideDuration, action, preventClickToCopy = false } = payload;
+      const { message, autoHideDuration, action, preventClickToCopy = false, severity } = payload;
+      const { copyable = severity === 'error' } = payload;
       state.snackbar = {
         message,
         autoHideDuration,
         action,
+        copyable,
         preventClickToCopy,
+        severity,
         open: !!message
       };
     },

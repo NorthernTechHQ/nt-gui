@@ -21,9 +21,17 @@ describe('app reducer', () => {
     expect(reducer(initialState, { type: actions.setSnackbar.type, payload: { open: true, message: snackbarMessage } }).snackbar).toEqual({
       action: undefined,
       autoHideDuration: undefined,
+      copyable: false,
       message: snackbarMessage,
       open: true,
       preventClickToCopy: false
     });
+  });
+  it('should make error snackbars copyable unless specified otherwise', async () => {
+    const setSnackbar = payload => reducer(initialState, { type: actions.setSnackbar.type, payload }).snackbar;
+    expect(setSnackbar({ message: snackbarMessage, severity: 'error' })).toMatchObject({ copyable: true, open: true, severity: 'error' });
+    expect(setSnackbar({ message: snackbarMessage, severity: 'error', copyable: false })).toMatchObject({ copyable: false, severity: 'error' });
+    expect(setSnackbar({ message: snackbarMessage, copyable: true })).toMatchObject({ copyable: true, severity: undefined });
+    expect(setSnackbar(snackbarMessage)).toMatchObject({ copyable: false, message: snackbarMessage, open: true });
   });
 });
