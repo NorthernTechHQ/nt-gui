@@ -20,7 +20,6 @@ import type {
   RolePermissionObject
 } from '@northern.tech/types/MenderTypes';
 import { duplicateFilter, extractErrorMessage, isEmpty, preformatWithRequestID } from '@northern.tech/utils/helpers';
-import { clearAllRetryTimers } from '@northern.tech/utils/retrytimer';
 import dayjs from 'dayjs';
 import hashString from 'md5';
 import Cookies from 'universal-cookie';
@@ -197,7 +196,6 @@ export const logoutUser = createAppAsyncThunk(`${sliceName}/logoutUser`, (_, { d
   }
   return GeneralApi.post(`${useradmApiUrl}/auth/logout`).finally(() => {
     cleanUp();
-    clearAllRetryTimers(setSnackbar);
     return Promise.resolve(dispatch({ type: USER_LOGOUT }));
   });
 });
