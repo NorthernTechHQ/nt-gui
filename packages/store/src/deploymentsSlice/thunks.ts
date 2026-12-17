@@ -42,7 +42,7 @@ import GeneralApi from '../api/general-api';
 import { DEVICE_LIST_DEFAULTS, SORTING_OPTIONS, apiRoot, deploymentsApiUrl, deploymentsApiUrlV2, headerNames } from '../constants';
 import type { SortOptions } from '../constants';
 import { getDevicesById, getGlobalSettings, getIdAttribute, getOrganization, getUserCapabilities } from '../selectors';
-import { commonErrorHandler, createAppAsyncThunk } from '../store';
+import { commonErrorFallback, commonErrorHandler, createAppAsyncThunk } from '../store';
 import { getDeviceAuth, getDeviceById, saveGlobalSettings } from '../thunks';
 import { mapTermsToFilters, stripUndefined } from '../utils';
 import { DEPLOYMENT_ROUTES, DEPLOYMENT_STATES, DEPLOYMENT_TYPES, deploymentPrototype } from './constants';
@@ -109,32 +109,34 @@ export const getDeploymentsByStatus = createAppAsyncThunk(
     const typeFilter = type ? `&type=${type}` : '';
     return GeneralApi.get<BackendDeploymentV1[]>(
       `${deploymentsApiUrlV2}/deployments?status=${status}&per_page=${perPage}&page=${page}${created_after}${created_before}${search}${typeFilter}&sort=${sort}`
-    ).then(res => {
-      const { deployments, deploymentIds } = transformDeployments(res.data, getState().deployments.byId);
-      const total = Number(res.headers[headerNames.total]);
-      const tasks: Promise<unknown>[] = [
-        Promise.resolve(dispatch(actions.receivedDeployments(deployments))),
-        Promise.resolve(
-          dispatch(
-            actions.receivedDeploymentsForStatus({
-              deploymentIds,
-              status,
-              total: !(startDate || endDate || group || type) ? total : getState().deployments.byStatus[status].total
-            })
+    )
+      .catch(err => commonErrorHandler(err, `Couldn't load deployments.`, dispatch, commonErrorFallback))
+      .then(res => {
+        const { deployments, deploymentIds } = transformDeployments(res.data, getState().deployments.byId);
+        const total = Number(res.headers[headerNames.total]);
+        const tasks: Promise<unknown>[] = [
+          Promise.resolve(dispatch(actions.receivedDeployments(deployments))),
+          Promise.resolve(
+            dispatch(
+              actions.receivedDeploymentsForStatus({
+                deploymentIds,
+                status,
+                total: !(startDate || endDate || group || type) ? total : getState().deployments.byStatus[status].total
+              })
+            )
           )
-        )
-      ];
-      deploymentIds.forEach(deploymentId => {
-        if (deployments[deploymentId].type === DEPLOYMENT_TYPES.configuration) {
-          tasks.push(dispatch(getSingleDeployment(deploymentId)).unwrap());
+        ];
+        deploymentIds.forEach(deploymentId => {
+          if (deployments[deploymentId].type === DEPLOYMENT_TYPES.configuration) {
+            tasks.push(dispatch(getSingleDeployment(deploymentId)).unwrap());
+          }
+        });
+        if (shouldSelect) {
+          tasks.push(Promise.resolve(dispatch(actions.selectDeploymentsForStatus({ deploymentIds, status, total }))));
         }
+        tasks.push(Promise.resolve({ deploymentIds, total }));
+        return Promise.all(tasks);
       });
-      if (shouldSelect) {
-        tasks.push(Promise.resolve(dispatch(actions.selectDeploymentsForStatus({ deploymentIds, status, total }))));
-      }
-      tasks.push(Promise.resolve({ deploymentIds, total }));
-      return Promise.all(tasks);
-    });
   }
 );
 
