@@ -297,7 +297,7 @@ describe('user actions', () => {
       { type: loginUser.pending.type },
       { type: getUser.pending.type },
       { type: getUser.rejected.type },
-      { type: appActions.setSnackbar.type, payload: 'forbidden by role-based access control' },
+      { type: appActions.setSnackbar.type, payload: { message: 'forbidden by role-based access control', severity: 'error' } },
       // {
       //   type: appActions.setSnackbar.type,
       //   payload: 'There was a problem logging in. Please check your email and password. If you still have problems, contact an administrator.'

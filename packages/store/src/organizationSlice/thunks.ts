@@ -189,10 +189,10 @@ export const createOrganizationTrial = createAppAsyncThunk(`${sliceName}/createO
   const target = `${targetLocation}${tenantadmApiUrlv2}/tenants/trial`;
   const response = await Api.postUnauthorized(target, trialPayload).catch(err => {
     if (err.response?.status >= 400 && err.response?.status < 500) {
-      dispatch(setSnackbar({ message: err.response.data.error, autoHideDuration: TIMEOUTS.fiveSeconds }));
+      dispatch(setSnackbar({ message: err.response.data.error, severity: 'error' }));
     } else {
       // This handles "timeouts", "general connectivity" and "500 - Internal Server Error" errors
-      dispatch(setSnackbar({ message: 'There was an error creating your account', autoHideDuration: TIMEOUTS.fiveSeconds }));
+      dispatch(setSnackbar({ message: 'There was an error creating your account', severity: 'error' }));
     }
     return Promise.reject(err);
   });

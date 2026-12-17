@@ -64,7 +64,7 @@ export const commonErrorHandler = (
 ): Promise<never> => {
   const errMsg = extractErrorMessage(err, fallback);
   if (mightBeAuthRelated || getToken()) {
-    dispatch(setSnackbar({ message: preformatWithRequestID(err.response, `${errorContext} ${errMsg}`), action: 'Copy to clipboard' }));
+    dispatch(setSnackbar({ message: preformatWithRequestID(err.response, `${errorContext} ${errMsg}`), severity: 'error' }));
   }
   return Promise.reject(err);
 };
