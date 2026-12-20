@@ -28,7 +28,7 @@ describe('SharedSnackbar Component', () => {
     expect(view).toEqual(expect.not.stringMatching(undefineds));
   });
 
-  it('works as intended', async () => {
+  it('does not copy the message on click', async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const actionCheck = vi.fn();
     const copyCheck = vi.fn(yes);
@@ -37,18 +37,20 @@ describe('SharedSnackbar Component', () => {
     render(<SharedSnackbar snackbar={{ open: true, message: 'test' }} setSnackbar={actionCheck} />);
     expect(screen.queryByText(/test/i)).toBeInTheDocument();
     await user.click(screen.getByText(/test/i));
-    expect(actionCheck).toHaveBeenCalled();
-    expect(copyCheck).toHaveBeenCalled();
+    expect(actionCheck).not.toHaveBeenCalled();
+    expect(copyCheck).not.toHaveBeenCalled();
   });
 
-  it('works as intended with a click listener', async () => {
+  it('leaves the snackbar untouched when a custom action is clicked', async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const actionCheck = vi.fn();
     const copyCheck = vi.fn(yes);
+    const onViewClick = vi.fn();
     document.execCommand = copyCheck;
 
-    render(<SharedSnackbar snackbar={{ open: true, message: 'test', preventClickToCopy: true }} setSnackbar={actionCheck} />);
-    await user.click(screen.getByText(/test/i));
+    render(<SharedSnackbar snackbar={{ open: true, message: 'test', action: <button onClick={onViewClick}>View</button> }} setSnackbar={actionCheck} />);
+    await user.click(screen.getByRole('button', { name: 'View' }));
+    expect(onViewClick).toHaveBeenCalled();
     expect(actionCheck).not.toHaveBeenCalled();
     expect(copyCheck).not.toHaveBeenCalled();
   });
