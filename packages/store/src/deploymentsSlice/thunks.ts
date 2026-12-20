@@ -210,7 +210,7 @@ export const createDeployment = createAppAsyncThunk(
         const tasks: Promise<unknown>[] = [
           Promise.resolve(dispatch(actions.createdDeployment(deployment))),
           dispatch(getSingleDeployment(deploymentId)),
-          Promise.resolve(dispatch(setSnackbar({ message: 'Deployment created successfully', autoHideDuration: TIMEOUTS.fiveSeconds })))
+          Promise.resolve(dispatch(setSnackbar('Deployment created successfully')))
         ];
         // track in GA
         trackDeploymentCreation(totalDeploymentCount, hasDeployments, trial_expiration);

@@ -83,7 +83,7 @@ describe('organization actions', () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [
       { type: cancelRequest.pending.type },
-      { type: appActions.setSnackbar.type, payload: { message: 'Deactivation request was sent successfully', autoHideDuration: TIMEOUTS.fiveSeconds } },
+      { type: appActions.setSnackbar.type, payload: 'Deactivation request was sent successfully' },
       { type: cancelRequest.fulfilled.type }
     ];
     await store.dispatch(cancelRequest('testReason')).then(() => {
@@ -205,7 +205,7 @@ describe('organization actions', () => {
     expect(store.getActions()).toHaveLength(0);
     const expectedActions = [
       { type: sendSupportMessage.pending.type },
-      { type: appActions.setSnackbar.type, payload: { message: 'Your request was sent successfully', autoHideDuration: TIMEOUTS.fiveSeconds } },
+      { type: appActions.setSnackbar.type, payload: 'Your request was sent successfully' },
       { type: sendSupportMessage.fulfilled.type }
     ];
     await store.dispatch(sendSupportMessage({ body: 'test', subject: 'testsubject' })).then(() => {
@@ -220,7 +220,7 @@ describe('organization actions', () => {
     expect(store.getActions()).toHaveLength(0);
     const expectedActions = [
       { type: requestPlanChange.pending.type },
-      { type: appActions.setSnackbar.type, payload: { message: 'Your request was sent successfully', autoHideDuration: TIMEOUTS.fiveSeconds } },
+      { type: appActions.setSnackbar.type, payload: 'Your request was sent successfully' },
       { type: requestPlanChange.fulfilled.type }
     ];
     await store

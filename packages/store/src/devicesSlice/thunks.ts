@@ -158,12 +158,7 @@ export const removeDevicesFromGroup = createAppAsyncThunk(
     GeneralApi.delete(`${inventoryApiUrl}/groups/${group}/devices`, deviceIds).then(() =>
       Promise.all([
         dispatch(actions.removeFromGroup({ group, deviceIds })),
-        dispatch(
-          setSnackbar({
-            message: `The ${pluralize('devices', deviceIds.length)} ${pluralize('were', deviceIds.length)} removed from the group`,
-            autoHideDuration: TIMEOUTS.fiveSeconds
-          })
-        )
+        dispatch(setSnackbar(`The ${pluralize('devices', deviceIds.length)} ${pluralize('were', deviceIds.length)} removed from the group`))
       ])
     )
 );
@@ -201,7 +196,7 @@ export const removeStaticGroup = createAppAsyncThunk(`${sliceName}/removeStaticG
       dispatch(actions.removeGroup(groupName)),
       dispatch(removeReportsByGroupName(groupName)),
       dispatch(getGroups()),
-      dispatch(setSnackbar({ message: 'Group was removed successfully', autoHideDuration: TIMEOUTS.fiveSeconds }))
+      dispatch(setSnackbar('Group was removed successfully'))
     ])
   )
 );
@@ -269,7 +264,7 @@ export const updateDynamicGroup = createAppAsyncThunk(
     const filterId = getState().devices.groups.byId[groupName].id;
     return GeneralApi.delete(`${inventoryApiUrlV2}/filters/${filterId}`)
       .then(() => dispatch(addDynamicGroup({ groupName, filterPredicates })).unwrap())
-      .then(() => dispatch(setSnackbar({ message: 'Group was updated successfully', autoHideDuration: TIMEOUTS.fiveSeconds })));
+      .then(() => dispatch(setSnackbar('Group was updated successfully')));
   }
 );
 
@@ -279,7 +274,7 @@ export const removeDynamicGroup = createAppAsyncThunk(`${sliceName}/removeDynami
     Promise.all([
       dispatch(actions.removeGroup(groupName)),
       dispatch(removeReportsByGroupName(groupName)),
-      dispatch(setSnackbar({ message: 'Group was removed successfully', autoHideDuration: TIMEOUTS.fiveSeconds }))
+      dispatch(setSnackbar('Group was removed successfully'))
     ])
   );
 });
@@ -868,10 +863,10 @@ export const deviceFileUpload = createAppAsyncThunk(
         cancelSource.signal
       )
     ])
-      .then(() => Promise.resolve(dispatch(setSnackbar({ message: 'Upload successful', autoHideDuration: TIMEOUTS.fiveSeconds }))))
+      .then(() => Promise.resolve(dispatch(setSnackbar('Upload successful'))))
       .catch(err => {
         if (isCancel(err)) {
-          return dispatch(setSnackbar({ message: 'The upload has been cancelled', autoHideDuration: TIMEOUTS.fiveSeconds }));
+          return dispatch(setSnackbar('The upload has been cancelled'));
         }
         return commonErrorHandler(err, `Error uploading file to device.`, dispatch);
       })
@@ -980,9 +975,7 @@ export const deleteAuthset = createAppAsyncThunk(
 
 export const preauthDevice = createAppAsyncThunk(`${sliceName}/preauthDevice`, (authset: PreAuthSet, { dispatch, rejectWithValue }) =>
   GeneralApi.post(`${deviceAuthV2}/devices`, authset)
-    .then(() =>
-      Promise.resolve(dispatch(setSnackbar({ message: 'Device was successfully added to the preauthorization list', autoHideDuration: TIMEOUTS.fiveSeconds })))
-    )
+    .then(() => Promise.resolve(dispatch(setSnackbar('Device was successfully added to the preauthorization list'))))
     .catch(err => {
       if (err.response.status === 409) {
         return rejectWithValue('A device with a matching identity data set already exists');
