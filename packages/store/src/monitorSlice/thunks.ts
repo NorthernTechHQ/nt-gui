@@ -13,7 +13,6 @@
 //    limitations under the License.
 import type { DeviceFilter } from '@/src/devicesSlice';
 import type { Alert, DeviceInventoryResponse, MonitorConfiguration } from '@northern.tech/types/MenderTypes';
-import { TIMEOUTS } from '@northern.tech/utils/constants';
 
 import { actions, sliceName } from '.';
 import storeActions from '../actions';
@@ -117,9 +116,7 @@ export const changeNotificationSetting = createAppAsyncThunk(
       .then(() =>
         Promise.all([
           dispatch(actions.changeAlertChannel({ channel, enabled })),
-          dispatch(
-            storeActions.setSnackbar({ message: `Successfully ${enabled ? 'en' : 'dis'}abled ${channel} alerts`, autoHideDuration: TIMEOUTS.fiveSeconds })
-          )
+          dispatch(storeActions.setSnackbar(`Successfully ${enabled ? 'en' : 'dis'}abled ${channel} alerts`))
         ])
       )
 );

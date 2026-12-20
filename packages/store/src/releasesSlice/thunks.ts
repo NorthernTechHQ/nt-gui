@@ -228,16 +228,10 @@ export const createArtifact = createAppAsyncThunk(`${sliceName}/createArtifact`,
       const location = generateLocation.replace('/generate', '');
       return pollLocation(location);
     })
-    .then(() =>
-      Promise.all([
-        dispatch(getReleases()),
-        dispatch(selectRelease(meta.name!)),
-        dispatch(setSnackbar({ message: 'Upload successful', autoHideDuration: TIMEOUTS.fiveSeconds }))
-      ])
-    )
+    .then(() => Promise.all([dispatch(getReleases()), dispatch(selectRelease(meta.name!)), dispatch(setSnackbar('Upload successful'))]))
     .catch(err => {
       if (isCancel(err)) {
-        return dispatch(setSnackbar({ message: 'The artifact generation has been cancelled', autoHideDuration: TIMEOUTS.fiveSeconds }));
+        return dispatch(setSnackbar('The artifact generation has been cancelled'));
       }
       return commonErrorHandler(err, `Artifact couldn't be generated.`, dispatch);
     })
@@ -257,10 +251,7 @@ export const uploadArtifact = createAppAsyncThunk(`${sliceName}/uploadArtifact`,
     GeneralApi.upload(`${deploymentsApiUrl}/artifacts`, formData, e => dispatch(uploadProgress({ id: uploadId, progress: progress(e) })), cancelSource.signal)
   ])
     .then(() => {
-      const tasks: Promise<ReturnType<AppDispatch> | unknown>[] = [
-        Promise.resolve(dispatch(setSnackbar({ message: 'Upload successful', autoHideDuration: TIMEOUTS.fiveSeconds }))),
-        dispatch(getReleases())
-      ];
+      const tasks: Promise<ReturnType<AppDispatch> | unknown>[] = [Promise.resolve(dispatch(setSnackbar('Upload successful'))), dispatch(getReleases())];
       if (meta.name) {
         tasks.push(dispatch(selectRelease(meta.name)));
       }
@@ -268,7 +259,7 @@ export const uploadArtifact = createAppAsyncThunk(`${sliceName}/uploadArtifact`,
     })
     .catch(err => {
       if (isCancel(err)) {
-        return dispatch(setSnackbar({ message: 'The upload has been cancelled', autoHideDuration: TIMEOUTS.fiveSeconds }));
+        return dispatch(setSnackbar('The upload has been cancelled'));
       }
       return commonErrorHandler(err, `Artifact couldn't be uploaded.`, dispatch);
     })
@@ -296,7 +287,7 @@ export const editArtifact = createAppAsyncThunk(
     };
     await Promise.all([
       dispatch(actions.receiveRelease(updatedRelease)),
-      dispatch(setSnackbar({ message: 'Artifact details were updated successfully.', autoHideDuration: TIMEOUTS.fiveSeconds, action: '' })),
+      dispatch(setSnackbar('Artifact details were updated successfully.')),
       dispatch(getRelease(release.name)),
       dispatch(selectRelease(release.name))
     ]);
@@ -328,10 +319,7 @@ export const removeArtifact = createAppAsyncThunk(`${sliceName}/removeArtifact`,
     ]);
     return;
   }
-  await Promise.all([
-    dispatch(setSnackbar({ message: 'Artifact was removed', autoHideDuration: TIMEOUTS.fiveSeconds, action: '' })),
-    dispatch(actions.receiveRelease(release))
-  ]);
+  await Promise.all([dispatch(setSnackbar('Artifact was removed')), dispatch(actions.receiveRelease(release))]);
 });
 
 export const removeRelease = createAppAsyncThunk(`${sliceName}/removeRelease`, (releaseId: string, { dispatch, getState }) =>
@@ -451,7 +439,7 @@ export const updateReleaseInfo = createAppAsyncThunk(
       .then(() =>
         Promise.all([
           dispatch(actions.receiveRelease({ ...getReleasesById(getState())[name], ...info, name })),
-          dispatch(setSnackbar({ message: 'Release details were updated successfully.', autoHideDuration: TIMEOUTS.fiveSeconds, action: '' }))
+          dispatch(setSnackbar('Release details were updated successfully.'))
         ])
       )
 );
@@ -469,7 +457,7 @@ export const setReleaseTags = createAppAsyncThunk(`${sliceName}/setReleaseTags`,
     .unwrap()
     .catch(err => commonErrorHandler(err, `Release tags couldn't be set.`, dispatch))
     .then(() => {
-      dispatch(setSnackbar({ message: 'Release tags were set successfully.', autoHideDuration: TIMEOUTS.fiveSeconds, action: '' }));
+      dispatch(setSnackbar('Release tags were set successfully.'));
       dispatchDelayed({ action: getExistingReleaseTags(), dispatch });
     })
 );
@@ -483,7 +471,7 @@ export const setReleasesTags = createAppAsyncThunk(
     return Promise.all(addRequests)
       .catch(err => commonErrorHandler(err, `Releases couldn't be tagged.`, dispatch))
       .then(() => {
-        dispatch(setSnackbar({ message: 'Releases were tagged successfully.', autoHideDuration: TIMEOUTS.fiveSeconds, action: '' }));
+        dispatch(setSnackbar('Releases were tagged successfully.'));
         dispatchDelayed({ action: getExistingReleaseTags(), dispatch });
       });
   }
@@ -610,10 +598,10 @@ export const uploadManifest = createAppAsyncThunk(
       const location = headers[headerNames.location] as string;
       await pollLocation(location);
       await dispatch(getManifests()).unwrap();
-      dispatch(setSnackbar({ message: 'Upload successful', autoHideDuration: TIMEOUTS.fiveSeconds }));
+      dispatch(setSnackbar('Upload successful'));
     } catch (err) {
       if (isCancel(err)) {
-        return dispatch(setSnackbar({ message: 'The upload has been cancelled', autoHideDuration: TIMEOUTS.fiveSeconds }));
+        return dispatch(setSnackbar('The upload has been cancelled'));
       }
       return commonErrorHandler(err as ErrorWithResponse, `Manifest couldn't be uploaded.`, dispatch).catch(e => rejectWithValue(extractErrorMessage(e)));
     } finally {
@@ -639,10 +627,10 @@ export const generateManifest = createAppAsyncThunk(`${sliceName}/generateManife
     const location = headers[headerNames.location] as string;
     await pollLocation(location);
     await dispatch(getManifests()).unwrap();
-    dispatch(setSnackbar({ message: 'Upload successful', autoHideDuration: TIMEOUTS.fiveSeconds }));
+    dispatch(setSnackbar('Upload successful'));
   } catch (err) {
     if (isCancel(err)) {
-      return dispatch(setSnackbar({ message: 'The manifest generation has been cancelled', autoHideDuration: TIMEOUTS.fiveSeconds }));
+      return dispatch(setSnackbar('The manifest generation has been cancelled'));
     }
     return commonErrorHandler(err as ErrorWithResponse, `Manifest couldn't be generated.`, dispatch);
   } finally {
@@ -712,7 +700,7 @@ export const removeManifests = createAppAsyncThunk(`${sliceName}/removeManifests
       total: manifestsList.total - names.length
     })
   );
-  dispatch(setSnackbar({ message: `${pluralize('Manifest', names.length)} deleted successfully.`, autoHideDuration: TIMEOUTS.fiveSeconds, action: '' }));
+  dispatch(setSnackbar(`${pluralize('Manifest', names.length)} deleted successfully.`));
   dispatch(selectManifest(null));
   await dispatch(getManifests()).unwrap();
 });

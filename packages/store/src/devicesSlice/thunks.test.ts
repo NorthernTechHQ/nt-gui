@@ -496,7 +496,7 @@ describe('device auth handling', () => {
 
     const expectedActions = [
       { type: preauthDevice.pending.type },
-      { type: appActions.setSnackbar.type, payload: { message: 'Device was successfully added to the preauthorization list', autoHideDuration: 5000 } },
+      { type: appActions.setSnackbar.type, payload: 'Device was successfully added to the preauthorization list' },
       { type: preauthDevice.fulfilled.type }
     ];
     const { id: _id, ts: _ts, status: _status, ...deviceAuthSet } = defaultState.devices.byId[defaultDeviceId].auth_sets![0];
@@ -639,7 +639,7 @@ describe('static grouping related actions', () => {
     const expectedActions = [
       { type: removeDevicesFromGroup.pending.type },
       { type: actions.removeFromGroup.type, payload: { group: groupName, deviceIds: [defaultState.devices.byId[secondDeviceId].id] } },
-      { type: appActions.setSnackbar.type, payload: { autoHideDuration: 5000, message: 'The device was removed from the group' } },
+      { type: appActions.setSnackbar.type, payload: 'The device was removed from the group' },
       { type: removeDevicesFromGroup.fulfilled.type }
     ];
     await store.dispatch(removeDevicesFromGroup({ group: groupName, deviceIds: [defaultState.devices.byId[secondDeviceId].id] }));
@@ -657,7 +657,7 @@ describe('static grouping related actions', () => {
       { type: saveUserSettings.pending.type },
       { type: getUserSettings.pending.type },
       { type: getGroups.pending.type },
-      { type: appActions.setSnackbar.type, payload: { autoHideDuration: 5000, message: 'Group was removed successfully' } },
+      { type: appActions.setSnackbar.type, payload: 'Group was removed successfully' },
       { type: actions.receivedGroups.type, payload: { testGroup: defaultState.devices.groups.byId.testGroup } },
       { type: getDevicesByStatus.pending.type },
       { type: userActions.setUserSettings.type },
@@ -801,7 +801,7 @@ describe('dynamic grouping related actions', () => {
       defaultResults.receivedDynamicGroups,
       { type: getDynamicGroups.fulfilled.type },
       { type: addDynamicGroup.fulfilled.type },
-      { type: appActions.setSnackbar.type, payload: { autoHideDuration: 5000, message: 'Group was updated successfully' } },
+      { type: appActions.setSnackbar.type, payload: 'Group was updated successfully' },
       { type: updateDynamicGroup.fulfilled.type }
     ];
     await store.dispatch(updateDynamicGroup({ groupName, filterPredicates: [] }));
@@ -818,7 +818,7 @@ describe('dynamic grouping related actions', () => {
       { type: removeReportsByGroupName.pending.type },
       { type: saveUserSettings.pending.type },
       { type: getUserSettings.pending.type },
-      { type: appActions.setSnackbar.type, payload: { autoHideDuration: 5000, message: 'Group was removed successfully' } },
+      { type: appActions.setSnackbar.type, payload: 'Group was removed successfully' },
       { type: userActions.setUserSettings.type },
       { type: getUserSettings.fulfilled.type },
       { type: userActions.setUserSettings.type },
@@ -1174,13 +1174,13 @@ describe('troubleshooting related actions', () => {
       { type: getDeviceFileDownloadLink.pending.type },
       { type: getDeviceFileDownloadLink.fulfilled.type },
       { type: deviceFileUpload.pending.type },
-      { type: appActions.setSnackbar.type, payload: 'Uploading file' },
+      { type: appActions.setSnackbar.type, payload: { message: 'Uploading file', autoHideDuration: null } },
       {
         type: appActions.initUpload.type,
         payload: { id: 'mock-uuid', upload: { cancelSource: expect.any(AbortController), progress: 0 } }
       },
       { type: appActions.uploadProgress.type, payload: { id: 'mock-uuid', progress: 100 } },
-      { type: appActions.setSnackbar.type, payload: { autoHideDuration: 5000, message: 'Upload successful' } },
+      { type: appActions.setSnackbar.type, payload: 'Upload successful' },
       { type: appActions.cleanUpUpload.type, payload: 'mock-uuid' },
       { type: deviceFileUpload.fulfilled.type }
     ];

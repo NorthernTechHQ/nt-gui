@@ -248,7 +248,7 @@ describe('release actions', () => {
       },
       { type: appActions.uploadProgress.type, payload: { id: 'mock-uuid', progress: 100 } },
       { type: actions.selectedRelease.type, payload: 'filethings' },
-      { type: appActions.setSnackbar.type, payload: { message: 'Upload successful', autoHideDuration: 5000 } },
+      { type: appActions.setSnackbar.type, payload: 'Upload successful' },
       { type: actions.receiveRelease.type, payload: defaultState.releases.byId.r1 },
       { type: actions.setReleaseListState.type, payload: { ...defaultState.releases.releasesList, releaseIds: retrievedReleaseIds, total: 5000 } },
       { type: appActions.cleanUpUpload.type, payload: 'mock-uuid' }
@@ -276,7 +276,7 @@ describe('release actions', () => {
       },
       {
         type: appActions.setSnackbar.type,
-        payload: { action: '', autoHideDuration: 5000, message: 'Artifact details were updated successfully.' }
+        payload: 'Artifact details were updated successfully.'
       },
       { type: getReleases.pending.type },
       { type: selectRelease.pending.type },
@@ -304,7 +304,7 @@ describe('release actions', () => {
         payload: { id: 'mock-uuid', upload: { cancelSource: expect.any(AbortController), name: defaultState.releases.byId.r1.name, size: 1234, progress: 0 } }
       },
       { type: appActions.uploadProgress.type, payload: { id: 'mock-uuid', progress: 100 } },
-      { type: appActions.setSnackbar.type, payload: { autoHideDuration: 5000, message: 'Upload successful' } },
+      { type: appActions.setSnackbar.type, payload: 'Upload successful' },
       { type: getReleases.pending.type },
       { type: actions.receiveReleases.type, payload: defaultState.releases.byId },
       { type: actions.setReleaseListState.type, payload: { ...defaultState.releases.releasesList, releaseIds: retrievedReleaseIds, total: 5000 } },
@@ -402,7 +402,7 @@ describe('release actions', () => {
         payload: { ...defaultState.releases.byId.r1, tags: ['foo', 'bar'] }
       },
       { type: setSingleReleaseTags.fulfilled.type },
-      { type: appActions.setSnackbar.type, payload: { action: '', autoHideDuration: 5000, message: 'Release tags were set successfully.' } },
+      { type: appActions.setSnackbar.type, payload: 'Release tags were set successfully.' },
       { type: setReleaseTags.fulfilled.type },
       { type: getExistingReleaseTags.pending.type },
       { type: getExistingSoftwareTags.pending.type },
@@ -426,7 +426,7 @@ describe('release actions', () => {
       },
       {
         type: appActions.setSnackbar.type,
-        payload: { action: '', autoHideDuration: 5000, message: 'Release details were updated successfully.' }
+        payload: 'Release details were updated successfully.'
       },
       { type: updateReleaseInfo.fulfilled.type }
     ];
@@ -617,7 +617,7 @@ describe('manifest actions', () => {
         payload: { id: 'mock-uuid', upload: { cancelSource: expect.any(AbortController), name: 'test-manifest.mender', size: 1234, progress: 0 } }
       },
       { type: appActions.uploadProgress.type, payload: { id: 'mock-uuid', progress: 100 } },
-      { type: appActions.setSnackbar.type, payload: { autoHideDuration: 5000, message: 'Upload successful' } },
+      { type: appActions.setSnackbar.type, payload: 'Upload successful' },
       { type: getManifests.pending.type },
       { type: appActions.cleanUpUpload.type, payload: 'mock-uuid' }
     ];
@@ -634,7 +634,7 @@ describe('manifest actions', () => {
         payload: { id: 'mock-uuid', upload: { cancelSource: expect.any(AbortController), name: 'manifest.yaml', size: 567, progress: 0 } }
       },
       { type: appActions.uploadProgress.type, payload: { id: 'mock-uuid', progress: 100 } },
-      { type: appActions.setSnackbar.type, payload: { message: 'Upload successful', autoHideDuration: 5000 } },
+      { type: appActions.setSnackbar.type, payload: 'Upload successful' },
       { type: getManifests.pending.type },
       { type: appActions.cleanUpUpload.type, payload: 'mock-uuid' }
     ];
@@ -665,7 +665,7 @@ describe('manifest actions', () => {
     const expectedActions = [
       { type: removeManifests.pending.type },
       { type: actions.removeManifests.type, payload: ['m1', 'm2'] },
-      { type: appActions.setSnackbar.type, payload: { action: '', autoHideDuration: 5000, message: 'Manifests deleted successfully.' } },
+      { type: appActions.setSnackbar.type, payload: 'Manifests deleted successfully.' },
       { type: selectManifest.pending.type },
       { type: actions.selectedManifest.type, payload: null },
       { type: selectManifest.fulfilled.type },

@@ -76,7 +76,7 @@ const { page: defaultPage, perPage: defaultPerPage } = DEVICE_LIST_DEFAULTS;
 export const cancelRequest = createAppAsyncThunk(`${sliceName}/cancelRequest`, (reason: string, { dispatch, getState }) => {
   const { id: tenantId } = getOrganization(getState());
   return Api.post(`${tenantadmApiUrlv2}/tenants/${tenantId}/cancel`, { reason }).then(() =>
-    Promise.resolve(dispatch(setSnackbar({ message: 'Deactivation request was sent successfully', autoHideDuration: TIMEOUTS.fiveSeconds })))
+    Promise.resolve(dispatch(setSnackbar('Deactivation request was sent successfully')))
   );
 });
 
@@ -487,7 +487,7 @@ export const requestPlanUpgrade = createAppAsyncThunk(`${sliceName}/requestPlanU
 export const sendSupportMessage = createAppAsyncThunk(`${sliceName}/sendSupportMessage`, (content: SupportRequest, { dispatch }) =>
   Api.post(`${tenantadmApiUrlv2}/contact/support`, content)
     .catch(err => commonErrorHandler(err, 'There was an error sending your request', dispatch, commonErrorFallback))
-    .then(() => Promise.resolve(dispatch(setSnackbar({ message: 'Your request was sent successfully', autoHideDuration: TIMEOUTS.fiveSeconds }))))
+    .then(() => Promise.resolve(dispatch(setSnackbar('Your request was sent successfully'))))
 );
 interface requestPlanChangePayload {
   content: {
@@ -507,7 +507,7 @@ export const requestPlanChange = createAppAsyncThunk(
         await commonErrorHandler(err, 'There was an error sending your request', dispatch, commonErrorFallback);
         rejectWithValue(err);
       })
-      .then(() => Promise.resolve(dispatch(setSnackbar({ message: 'Your request was sent successfully', autoHideDuration: TIMEOUTS.fiveSeconds }))))
+      .then(() => Promise.resolve(dispatch(setSnackbar('Your request was sent successfully'))))
 );
 
 export const downloadLicenseReport = createAppAsyncThunk(`${sliceName}/downloadLicenseReport`, (_, { dispatch }) =>
