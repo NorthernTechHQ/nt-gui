@@ -854,7 +854,7 @@ export const deviceFileUpload = createAppAsyncThunk(
     const uploadId = uuid();
     const cancelSource = new AbortController();
     return Promise.all([
-      dispatch(setSnackbar('Uploading file')),
+      dispatch(setSnackbar({ message: 'Uploading file', autoHideDuration: null })),
       dispatch(initUpload({ id: uploadId, upload: { name: file.name, size: file.size, progress: 0, cancelSource } })),
       GeneralApi.uploadPut(
         `${deviceConnect}/devices/${deviceId}/upload`,
