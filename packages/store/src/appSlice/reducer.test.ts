@@ -23,8 +23,7 @@ describe('app reducer', () => {
       autoHideDuration: 6000,
       copyable: false,
       message: snackbarMessage,
-      open: true,
-      preventClickToCopy: false
+      open: true
     });
   });
   it('should make error snackbars copyable unless specified otherwise', async () => {
