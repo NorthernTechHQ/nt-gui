@@ -31,7 +31,6 @@ export interface SnackbarContent extends Pick<SnackbarProps, 'action' | 'autoHid
   // offers a copy button & makes the snackbar persistent: it stays until dismissed through its close button
   // defaults to true for errors
   copyable?: boolean;
-  preventClickToCopy?: boolean;
   // errors are rendered with dedicated styling
   severity?: AlertColor;
 }
@@ -91,7 +90,6 @@ export const initialState: AppSliceType = {
     copyable: false,
     message: '',
     open: false,
-    preventClickToCopy: false,
     severity: undefined
   },
   // return boolean rather than organization details
@@ -148,14 +146,13 @@ export const appSlice = createSlice({
         };
         return;
       }
-      const { message, autoHideDuration = defaultSnackbarAutoHideDuration, action, preventClickToCopy = false, severity } = payload;
+      const { message, autoHideDuration = defaultSnackbarAutoHideDuration, action, severity } = payload;
       const { copyable = severity === 'error' } = payload;
       state.snackbar = {
         message,
         autoHideDuration,
         action,
         copyable,
-        preventClickToCopy,
         severity,
         open: !!message
       };
