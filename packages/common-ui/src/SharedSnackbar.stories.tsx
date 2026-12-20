@@ -24,21 +24,8 @@ export const Primary = meta.story({
   args: {
     snackbar: {
       open: true,
-      message: 'This is a snackbar message. Click to copy to clipboard.',
+      message: 'This is a snackbar message.',
       autoHideDuration: 5000
-    },
-    setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
-  }
-});
-
-export const PreventCopy = meta.story({
-  name: 'Prevent Click to Copy',
-  args: {
-    snackbar: {
-      open: true,
-      message: 'This snackbar cannot be copied by clicking.',
-      autoHideDuration: 5000,
-      preventClickToCopy: true
     },
     setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
   }

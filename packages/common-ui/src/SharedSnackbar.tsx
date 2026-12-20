@@ -17,13 +17,10 @@ import { memo } from 'react';
 import type { SnackbarCloseReason, SnackbarProps } from '@mui/material';
 import { Snackbar } from '@mui/material';
 
-import copy from 'copy-to-clipboard';
-
 export interface SharedSnackbarContent extends Omit<SnackbarProps, 'message' | 'onClose'> {
   message?: string;
   // this mirrors the app level snackbar state, where onClose only signals that clickaway dismissals should be ignored
   onClose?: boolean;
-  preventClickToCopy?: boolean;
 }
 
 export interface SharedSnackbarProps {
@@ -32,11 +29,6 @@ export interface SharedSnackbarProps {
 }
 
 export const SharedSnackbar = ({ setSnackbar, snackbar }: SharedSnackbarProps) => {
-  const handleActionClick = () => {
-    copy(snackbar.message ?? '');
-    setSnackbar('Copied to clipboard');
-  };
-
   const onCloseSnackbar = (_: Event | SyntheticEvent<unknown>, reason: SnackbarCloseReason) => {
     const { onClose = false } = snackbar;
     if (onClose && reason === 'clickaway') {
@@ -45,13 +37,11 @@ export const SharedSnackbar = ({ setSnackbar, snackbar }: SharedSnackbarProps) =
     setSnackbar('');
   };
 
-  const { preventClickToCopy, ...snackProps } = snackbar;
   return (
     <Snackbar
-      {...snackProps}
+      {...snackbar}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       style={{ maxWidth: 900, height: 'auto', lineHeight: '28px', padding: 24, whiteSpace: 'pre-line' }}
-      onClick={preventClickToCopy ? undefined : handleActionClick}
       onClose={onCloseSnackbar}
     />
   );
