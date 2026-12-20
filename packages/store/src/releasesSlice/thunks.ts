@@ -213,7 +213,7 @@ export const createArtifact = createAppAsyncThunk(`${sliceName}/createArtifact`,
   const uploadId = uuid();
   const cancelSource = new AbortController();
   return Promise.all([
-    dispatch(setSnackbar('Generating artifact')),
+    dispatch(setSnackbar({ message: 'Generating artifact', autoHideDuration: null })),
     dispatch(initUpload({ id: uploadId, upload: { name: file.name, size: file.size, progress: 0, cancelSource } })),
     GeneralApi.upload(
       `${deploymentsApiUrl}/artifacts/generate`,
@@ -246,7 +246,7 @@ export const uploadArtifact = createAppAsyncThunk(`${sliceName}/uploadArtifact`,
   const uploadId = uuid();
   const cancelSource = new AbortController();
   return Promise.all([
-    dispatch(setSnackbar('Uploading artifact')),
+    dispatch(setSnackbar({ message: 'Uploading artifact', autoHideDuration: null })),
     dispatch(initUpload({ id: uploadId, upload: { name: file.name, size: file.size, progress: 0, cancelSource } })),
     GeneralApi.upload(`${deploymentsApiUrl}/artifacts`, formData, e => dispatch(uploadProgress({ id: uploadId, progress: progress(e) })), cancelSource.signal)
   ])

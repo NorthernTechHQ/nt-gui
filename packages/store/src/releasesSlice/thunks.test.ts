@@ -238,7 +238,7 @@ describe('release actions', () => {
   it('should allow creating an artifact', { timeout: 2 * TIMEOUTS.fiveSeconds }, async () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [
-      { type: appActions.setSnackbar.type, payload: 'Generating artifact' },
+      { type: appActions.setSnackbar.type, payload: { message: 'Generating artifact', autoHideDuration: null } },
       {
         type: appActions.initUpload.type,
         payload: {
@@ -298,7 +298,7 @@ describe('release actions', () => {
     const store = mockStore({ ...defaultState });
     const expectedActions = [
       { type: uploadArtifact.pending.type },
-      { type: appActions.setSnackbar.type, payload: 'Uploading artifact' },
+      { type: appActions.setSnackbar.type, payload: { message: 'Uploading artifact', autoHideDuration: null } },
       {
         type: appActions.initUpload.type,
         payload: { id: 'mock-uuid', upload: { cancelSource: expect.any(AbortController), name: defaultState.releases.byId.r1.name, size: 1234, progress: 0 } }
