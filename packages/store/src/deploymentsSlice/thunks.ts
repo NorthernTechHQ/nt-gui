@@ -502,15 +502,24 @@ export const saveDeltaDeploymentsConfig = createAppAsyncThunk(
   }
 );
 
-export const generateDeploymentLogAnalysis = createAppAsyncThunk(
-  `${sliceName}/generateDeploymentLogAnalysis`,
-  ({ deploymentId, deviceId }: { deploymentId: string; deviceId: string }, { dispatch, rejectWithValue }) =>
-    GeneralApi.get<string>(`${apiRoot}/v1alpha1/deployments/deployments/${deploymentId}/devices/${deviceId}/log/explain`, { timeout: 60 * TIMEOUTS.oneSecond })
-      .then(({ data: result }) => Promise.resolve(result))
-      .catch(err => {
-        if (err.response.status === 429) {
-          return rejectWithValue(err.response);
-        }
-        commonErrorHandler(err, 'There was an error analysing the deployment log:', dispatch);
-      })
+export type DeploymentLogAnalysisError = {
+  retryAfter?: number;
+  status?: number;
+};
+
+export const generateDeploymentLogAnalysis = createAppAsyncThunk<
+  string,
+  { deploymentId: string; deviceId: string },
+  { rejectValue: DeploymentLogAnalysisError }
+>(`${sliceName}/generateDeploymentLogAnalysis`, ({ deploymentId, deviceId }, { dispatch, rejectWithValue }) =>
+  GeneralApi.get<string>(`${apiRoot}/v1alpha1/deployments/deployments/${deploymentId}/devices/${deviceId}/log/explain`, { timeout: 60 * TIMEOUTS.oneSecond })
+    .then(({ data }) => data)
+    .catch(err => {
+      const status: number | undefined = err.response?.status;
+      if (status === 429) {
+        const retryAfter = Number(err.response.headers?.['retry-after']);
+        return rejectWithValue({ status, retryAfter: Number.isFinite(retryAfter) ? retryAfter : undefined });
+      }
+      return commonErrorHandler(err, 'There was an error analysing the deployment log:', dispatch).catch(() => rejectWithValue({ status }));
+    })
 );
