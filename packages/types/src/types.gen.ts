@@ -1048,25 +1048,16 @@ export type DeploymentInstructionsV2 = {
    */
   id: string;
   artifact: DeploymentInstructionsArtifactV2;
-  /**
-   * A valid JSON object defining the update control map.
-   * The ID attribute is automatically set to the deployment's ID.
-   * *NOTE*: Available only in the Enterprise plan.
-   *
-   */
-  update_control_map?: {
-    [key: string]: unknown;
-  };
+  update_control_map?: UpdateControlMap;
 };
 
 /**
- * A valid JSON object defining the update control map.
- * The ID attribute is automatically set to the deployment's ID.
+ * The update control map assigned to the deployment.
  * *NOTE*: Available only in the Enterprise plan.
  *
  */
-export type UpdateControlMap = {
-  [key: string]: unknown;
+export type UpdateControlMapResponse = {
+  update_control_map?: UpdateControlMap;
 };
 
 export type CheckUpdateRequest = {
@@ -1085,6 +1076,51 @@ export type CheckUpdateRequest = {
    *
    */
   update_control_map?: boolean;
+};
+
+/**
+ * Control applied when the device enters the given state.
+ */
+export type UpdateControlMapState = {
+  /**
+   * Action to take when entering the state, e.g. continue, pause or fail.
+   */
+  action?: string;
+  /**
+   * Action to take after the action has been executed.
+   */
+  on_action_executed?: string;
+  /**
+   * Action to take if the map expires before the state is reached.
+   */
+  on_map_expire?: string;
+};
+
+/**
+ * A valid JSON object defining the update control map.
+ * The server stores the map as provided and passes it on to the devices,
+ * which interpret it. The ID attribute is automatically set to the deployment's ID.
+ * *NOTE*: Available only in the Enterprise plan.
+ *
+ */
+export type UpdateControlMap = {
+  /**
+   * Identifier of the map; set to the deployment ID by the server.
+   */
+  id?: string;
+  /**
+   * Priority of the map relative to other update control maps applied on the device.
+   */
+  priority?: number;
+  /**
+   * Controls keyed by the state they apply to, e.g. ArtifactInstall_Enter,
+   * ArtifactReboot_Enter or ArtifactCommit_Enter.
+   *
+   */
+  states?: {
+    [key: string]: UpdateControlMapState;
+  };
+  [key: string]: unknown;
 };
 
 /**
@@ -1176,14 +1212,7 @@ export type ConfigurationDeploymentRequest = {
    *
    */
   retries?: number;
-  /**
-   * A valid JSON object defining the update control map.
-   * *NOTE*: Available only in the Enterprise plan.
-   *
-   */
-  update_control_map?: {
-    [key: string]: unknown;
-  };
+  update_control_map?: UpdateControlMap;
 };
 
 /**
@@ -1552,14 +1581,7 @@ export type DeploymentV1 = {
    * The number of times a device can retry the deployment in case of failure, defaults to 0
    */
   retries?: number;
-  /**
-   * A valid JSON object defining the update control map.
-   * *NOTE*: Available only in the Enterprise plan.
-   *
-   */
-  update_control_map?: {
-    [key: string]: unknown;
-  };
+  update_control_map?: UpdateControlMap;
   /**
    * max_devices denotes a limit on a number of completed deployments (failed or successful) above which the dynamic deployment will be finished.
    *
@@ -1896,9 +1918,7 @@ export type DeploymentStatusStatisticsList200ResponseInner = {
  * Update control map.
  */
 export type PatchDeploymentControlMapRequest = {
-  update_control_map?: {
-    [key: string]: unknown;
-  };
+  update_control_map?: UpdateControlMap;
 };
 
 export type AbortDeploymentRequest = {
@@ -2254,14 +2274,7 @@ export type NewDeploymentSpec = {
    * The number of times a device can retry the deployment in case of failure, defaults to 0
    */
   retries?: number;
-  /**
-   * A valid JSON object defining the update control map.
-   * *NOTE*: Available only in the Enterprise plan.
-   *
-   */
-  update_control_map?: {
-    [key: string]: unknown;
-  };
+  update_control_map?: UpdateControlMap;
   /**
    * The flag indicating if the autogeneration of delta artifacts is enabled for a given deployment.
    *
@@ -2489,14 +2502,7 @@ export type DeploymentV2 = {
    * The number of times a device can retry the deployment in case of failure, defaults to 0
    */
   retries?: number;
-  /**
-   * A valid JSON object defining the update control map.
-   * *NOTE*: Available only in the Enterprise plan.
-   *
-   */
-  update_control_map?: {
-    [key: string]: unknown;
-  };
+  update_control_map?: UpdateControlMap;
   /**
    * max_devices denotes a limit on a number of completed deployments (failed or successful) above which the dynamic deployment will be finished.
    *
@@ -6317,7 +6323,7 @@ export type GetUpdateControlMapResponses = {
   /**
    * Successful response.
    */
-  200: UpdateControlMap;
+  200: UpdateControlMapResponse;
 };
 
 export type GetUpdateControlMapResponse = GetUpdateControlMapResponses[keyof GetUpdateControlMapResponses];
