@@ -13,9 +13,11 @@
 //    limitations under the License.
 import { defaultDeviceId, secondDeviceId } from '@northern.tech/testing/mockData';
 
+import { defaultStats } from './constants';
+import type { DeploymentsSliceType } from './index';
 import { initialState } from './index';
 
-export const mockState = {
+export const mockState: DeploymentsSliceType = {
   ...initialState,
   byId: {
     d1: {
@@ -27,28 +29,20 @@ export const mockState = {
       device_count: 1,
       devices: {
         [defaultDeviceId]: {
-          attributes: {},
           id: defaultDeviceId,
           image: { size: 123 },
+          log: false,
           status: 'installing'
         }
       },
       filter: undefined,
       group: undefined,
       statistics: {
-        status: {
-          downloading: 0,
-          decommissioned: 0,
-          failure: 0,
-          installing: 1,
-          noartifact: 0,
-          pending: 0,
-          rebooting: 0,
-          success: 0,
-          'already-installed': 0
-        },
+        status: { ...defaultStats, installing: 1 },
         total_size: 1234
-      }
+      },
+      // pending is also what the UI assumes for deployments without a status, so d1 & d2 keep rendering the way they did before being typed
+      status: 'pending'
     },
     d2: {
       id: 'd2',
@@ -59,30 +53,22 @@ export const mockState = {
       device_count: 1,
       devices: {
         [secondDeviceId]: {
-          attributes: {},
           id: secondDeviceId,
+          log: false,
           status: 'pending'
         }
       },
       filter: undefined,
       group: undefined,
       statistics: {
-        status: {
-          downloading: 0,
-          decommissioned: 0,
-          failure: 0,
-          installing: 0,
-          noartifact: 0,
-          pending: 1,
-          rebooting: 0,
-          success: 0,
-          'already-installed': 0
-        }
-      }
+        status: { ...defaultStats, pending: 1 }
+      },
+      status: 'pending'
     },
     d3: {
       id: 'd3',
       name: 'Test',
+      artifact_name: 'r1',
       phases: [
         { id: '0', batch_size: 2, device_count: 2 },
         { id: '1', start_ts: '2019-02-04T11:45:10.002Z', batch_size: 3, device_count: 3 },
@@ -95,24 +81,8 @@ export const mockState = {
       devices: {},
       filter: undefined,
       group: undefined,
-      stats: {
-        pending: 3,
-        decommissioned: 0,
-        failure: 23,
-        pause_before_committing: 0,
-        pause_before_rebooting: 0,
-        installing: 0,
-        rebooting: 0,
-        'already-installed': 0,
-        pause_before_installing: 0,
-        downloading: 0,
-        success: 6,
-        aborted: 0,
-        noartifact: 0
-      },
-      statistics: { total_size: '1234' },
+      statistics: { total_size: 1234 },
       status: 'inprogress',
-      active: true,
       device_count: 100,
       retries: 0,
       type: 'software'

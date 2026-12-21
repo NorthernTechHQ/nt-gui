@@ -1053,7 +1053,10 @@ describe('device config ', () => {
       { type: actions.receivedDevice.type, payload: { ...defaultState.devices.byId[defaultDeviceId], config: { deployment_id: 'config1' } } },
       { type: applyDeviceConfig.fulfilled.type },
       { type: getSingleDeployment.pending.type },
-      { type: deploymentActions.receivedDeployment.type, payload: { ...defaultState.deployments.byId.d1, id: 'config1', created: '2019-01-01T09:25:01.000Z' } },
+      {
+        type: deploymentActions.receivedDeployment.type,
+        payload: { ...defaultState.deployments.byId.d1, id: 'config1', created: '2019-01-01T09:25:01.000Z', status: 'finished' }
+      },
       { type: getSingleDeployment.fulfilled.type }
     ];
     await store.dispatch(
