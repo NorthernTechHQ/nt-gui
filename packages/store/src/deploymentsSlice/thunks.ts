@@ -31,6 +31,7 @@ import type {
   DeploymentByStatus,
   DeploymentByStatusKey,
   DeploymentConfig,
+  DeploymentDevice,
   DeploymentStatus,
   DeviceDeployment,
   SelectionListState,
@@ -242,12 +243,9 @@ export const getDeploymentDevices = createAppAsyncThunk(
     const { id, page = defaultPage, perPage = defaultPerPage } = options;
     return GeneralApi.get<DeviceWithImage[]>(`${deploymentsApiUrl}/deployments/${id}/devices/list?&page=${page}&per_page=${perPage}`).then(response => {
       const { devices: deploymentDevices = {} } = getState().deployments.byId[id] || {};
-      const devices = response.data.reduce<Record<string, DeviceWithImage>>((accu, item) => {
-        accu[item.id] = item;
-        const log: boolean = (deploymentDevices[item.id] || {}).log;
-        if (log) {
-          accu[item.id].log = log;
-        }
+      const devices = response.data.reduce<Record<string, DeploymentDevice>>((accu, item) => {
+        const { logContent } = deploymentDevices[item.id] || {};
+        accu[item.id] = logContent ? { ...item, logContent } : item;
         return accu;
       }, {});
       const selectedDeviceIds = Object.keys(devices);
@@ -343,13 +341,13 @@ export const getSingleDeployment = createAppAsyncThunk(`${sliceName}/getSingleDe
 export const getDeviceLog = createAppAsyncThunk(
   `${sliceName}/getDeviceLog`,
   ({ deploymentId, deviceId }: { deploymentId: string; deviceId: string }, { dispatch }) =>
-    GeneralApi.get(`${deploymentsApiUrl}/deployments/${deploymentId}/devices/${deviceId}/log`)
+    GeneralApi.get<string>(`${deploymentsApiUrl}/deployments/${deploymentId}/devices/${deviceId}/log`)
       .catch(e => {
         console.log('no log here', e);
         return Promise.reject();
       })
-      .then(({ data: log }) =>
-        Promise.all([Promise.resolve(dispatch(actions.receivedDeploymentDeviceLog({ id: deploymentId, deviceId, log }))), Promise.resolve(log)])
+      .then(({ data: logContent }) =>
+        Promise.all([Promise.resolve(dispatch(actions.receivedDeploymentDeviceLog({ id: deploymentId, deviceId, logContent }))), Promise.resolve(logContent)])
       )
 );
 

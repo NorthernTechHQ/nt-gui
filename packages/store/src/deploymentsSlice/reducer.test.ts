@@ -23,14 +23,14 @@ describe('deployment reducer', () => {
     expect(
       reducer(undefined, {
         type: actions.receivedDeploymentDeviceLog.type,
-        payload: { id: defaultState.deployments.byId.d1.id, deviceId: defaultState.deployments.byId.d1.devices[defaultDeviceId].id, log: 'foo' }
-      }).byId.d1.devices[defaultDeviceId].log
+        payload: { id: defaultState.deployments.byId.d1.id, deviceId: defaultState.deployments.byId.d1.devices[defaultDeviceId].id, logContent: 'foo' }
+      }).byId.d1.devices[defaultDeviceId].logContent
     ).toEqual('foo');
     expect(
       reducer(initialState, {
         type: actions.receivedDeploymentDeviceLog.type,
-        payload: { id: defaultState.deployments.byId.d1.id, deviceId: defaultState.deployments.byId.d1.devices[defaultDeviceId].id, log: 'bar' }
-      }).byId.d1.devices[defaultDeviceId].log
+        payload: { id: defaultState.deployments.byId.d1.id, deviceId: defaultState.deployments.byId.d1.devices[defaultDeviceId].id, logContent: 'bar' }
+      }).byId.d1.devices[defaultDeviceId].logContent
     ).toEqual('bar');
   });
   it('should handle RECEIVE_DEPLOYMENT_DEVICES', async () => {

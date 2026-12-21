@@ -40,9 +40,13 @@ export type DeviceDeployment = DeviceWithImage & {
   route: string;
 };
 
+export type DeploymentDevice = DeviceWithImage & {
+  logContent?: string;
+};
+
 export type Deployment = BackendDeploymentV1 &
   BackendDeploymentV2 & {
-    devices: Record<string, DeviceWithImage>;
+    devices: Record<string, DeploymentDevice>;
     filter?: BackendFilter & { filters: Filter[]; name?: string; scope?: Scope };
     group?: string;
     totalDeviceCount: number;
@@ -112,7 +116,7 @@ export type DeploymentsSliceType = {
 
 export const initialState: DeploymentsSliceType = {
   byId: {
-    // [id]: { statistics: { status: {}, total_size }, devices: { [deploymentId]: { id, log } }, totalDeviceCount }
+    // [id]: { statistics: { status: {}, total_size }, devices: { [deploymentId]: { id, log, logContent } }, totalDeviceCount }
   },
   byStatus: {
     finished: { deploymentIds: [], total: 0 },
@@ -181,8 +185,8 @@ export const deploymentsSlice = createSlice({
         ...action.payload
       };
     },
-    receivedDeploymentDeviceLog: (state, action: PayloadAction<{ deviceId: string; id: string; log: boolean }>) => {
-      const { id, deviceId, log } = action.payload;
+    receivedDeploymentDeviceLog: (state, action: PayloadAction<{ deviceId: string; id: string; logContent: string }>) => {
+      const { id, deviceId, logContent } = action.payload;
       const deployment = {
         ...deploymentPrototype,
         ...state.byId[id]
@@ -193,14 +197,14 @@ export const deploymentsSlice = createSlice({
           ...deployment.devices,
           [deviceId]: {
             ...deployment.devices[deviceId],
-            log
+            logContent
           }
         }
       };
     },
     receivedDeploymentDevices: (
       state,
-      action: PayloadAction<{ devices: Record<string, DeviceWithImage>; id: string; selectedDeviceIds: string[]; totalDeviceCount: number }>
+      action: PayloadAction<{ devices: Record<string, DeploymentDevice>; id: string; selectedDeviceIds: string[]; totalDeviceCount: number }>
     ) => {
       const { id, devices, selectedDeviceIds, totalDeviceCount } = action.payload;
       state.byId[id] = {

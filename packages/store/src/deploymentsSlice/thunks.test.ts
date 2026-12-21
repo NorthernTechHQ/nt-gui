@@ -96,7 +96,7 @@ const defaultResponseActions = {
     payload: {
       id: defaultState.deployments.byId.d1.id,
       deviceId: defaultState.deployments.byId.d1.devices[defaultDeviceId].id,
-      log: 'test'
+      logContent: 'test'
     }
   },
   snackbar: { type: appActions.setSnackbar.type, payload: 'Deployment created successfully' },
