@@ -92,10 +92,12 @@ export const transformDeployments = (deployments: ReceivedDeployment[], deployme
   );
 
 /*Deployments */
-export type GetDeploymentsByStatusPayload = Partial<SelectionListState> & {
+export type GetDeploymentsByStatusPayload = Omit<Partial<SelectionListState>, 'endDate' | 'startDate'> & {
+  endDate?: number | null;
   group?: string;
   shouldSelect?: boolean;
   sort?: SortOptions;
+  startDate?: number | null;
   status: DeploymentByStatusKey;
 };
 export const getDeploymentsByStatus = createAppAsyncThunk(
@@ -135,8 +137,7 @@ export const getDeploymentsByStatus = createAppAsyncThunk(
         if (shouldSelect) {
           tasks.push(Promise.resolve(dispatch(actions.selectDeploymentsForStatus({ deploymentIds, status, total }))));
         }
-        tasks.push(Promise.resolve({ deploymentIds, total }));
-        return Promise.all(tasks);
+        return Promise.all(tasks).then(() => ({ deploymentIds, deployments, total }));
       });
   }
 );
