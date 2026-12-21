@@ -1861,6 +1861,8 @@ export {
   type UpdateChildTenantResponse,
   type UpdateChildTenantResponses,
   type UpdateControlMap,
+  type UpdateControlMapResponse,
+  type UpdateControlMapState,
   type UpdateDeltaJobStatusData,
   type UpdateDeltaJobStatusError,
   type UpdateDeltaJobStatusErrors,
