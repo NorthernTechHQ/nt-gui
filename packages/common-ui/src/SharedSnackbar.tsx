@@ -41,6 +41,8 @@ export interface SharedSnackbarProps {
   snackbar: SharedSnackbarContent;
 }
 
+const anchorOrigin = { vertical: 'bottom', horizontal: 'center' } as const;
+
 export const SharedSnackbar = ({ setSnackbar, snackbar }: SharedSnackbarProps) => {
   const [copiedMessage, setCopiedMessage] = useState<string | undefined>();
   const [shownSnackbar, setShownSnackbar] = useState(snackbar);
@@ -82,7 +84,7 @@ export const SharedSnackbar = ({ setSnackbar, snackbar }: SharedSnackbarProps) =
 
   const commonProps = {
     ...snackProps,
-    anchorOrigin: { vertical: 'bottom', horizontal: 'center' },
+    anchorOrigin,
     className: classes.snackbar,
     autoHideDuration: copyable ? undefined : autoHideDuration,
     onClose: onCloseSnackbar
