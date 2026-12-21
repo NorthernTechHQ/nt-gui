@@ -57,7 +57,7 @@ export interface LogDialogProps {
   children?: ReactNode;
   className?: string;
   context?: LogContext;
-  logData: string;
+  logData?: string;
   onClose: () => void;
   type?: keyof typeof dialogTypes;
 }
