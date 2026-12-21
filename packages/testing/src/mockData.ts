@@ -201,24 +201,31 @@ export const mockApiResponses = {
           [defaultDeviceId]: {
             id: defaultDeviceId,
             status: 'installing',
-            attributes: {},
-            image: { size: 123 }
+            image: { size: 123 },
+            log: false
           }
         },
         statistics: {
           status: {
+            aborted: 0,
             'already-installed': 0,
+            artifact_too_big: 0,
             decommissioned: 0,
             downloading: 0,
             failure: 0,
+            incompatible_tier: 0,
             installing: 1,
             noartifact: 0,
+            pause_before_committing: 0,
+            pause_before_installing: 0,
+            pause_before_rebooting: 0,
             pending: 0,
             rebooting: 0,
             success: 0
           },
           total_size: 1234
-        }
+        },
+        status: 'pending'
       },
       d2: {
         id: 'd2',
@@ -229,8 +236,8 @@ export const mockApiResponses = {
         device_count: 1,
         devices: {
           [secondDeviceId]: {
-            attributes: {},
             id: secondDeviceId,
+            log: false,
             status: 'pending'
           }
         },
@@ -238,21 +245,29 @@ export const mockApiResponses = {
         group: undefined,
         statistics: {
           status: {
-            downloading: 0,
+            aborted: 0,
+            'already-installed': 0,
+            artifact_too_big: 0,
             decommissioned: 0,
+            downloading: 0,
             failure: 0,
+            incompatible_tier: 0,
             installing: 0,
             noartifact: 0,
+            pause_before_committing: 0,
+            pause_before_installing: 0,
+            pause_before_rebooting: 0,
             pending: 1,
             rebooting: 0,
-            success: 0,
-            'already-installed': 0
+            success: 0
           }
-        }
+        },
+        status: 'pending'
       },
       d3: {
         id: 'd3',
         name: 'Test',
+        artifact_name: 'r1',
         phases: [
           { id: '0', batch_size: 2, device_count: 2 },
           { id: '1', start_ts: '2019-02-04T11:45:10.002Z', batch_size: 3, device_count: 3 },
@@ -265,24 +280,8 @@ export const mockApiResponses = {
         devices: {},
         filter: undefined,
         group: undefined,
-        stats: {
-          pending: 3,
-          decommissioned: 0,
-          failure: 23,
-          pause_before_committing: 0,
-          pause_before_rebooting: 0,
-          installing: 0,
-          rebooting: 0,
-          'already-installed': 0,
-          pause_before_installing: 0,
-          downloading: 0,
-          success: 6,
-          aborted: 0,
-          noartifact: 0
-        },
-        statistics: { total_size: '1234' },
+        statistics: { total_size: 1234 },
         status: 'inprogress',
-        active: true,
         device_count: 100,
         retries: 0,
         type: 'software'
