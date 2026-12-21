@@ -29,7 +29,7 @@ import { getDeviceById, getDevicesById, getFilteringAttributes, getGroupsById, g
 import { getIssueCountsByType } from './monitorSlice/selectors';
 import { onboardingSteps } from './onboardingSlice/constants';
 import { getOnboarding } from './onboardingSlice/selectors';
-import { getAuditLogEntry, getIsServiceProvider, getOrganization } from './organizationSlice/selectors';
+import { getAuditLog, getAuditLogEntry, getIsServiceProvider, getOrganization } from './organizationSlice/selectors';
 import {
   getCurrentUser,
   getGlobalSettings,
@@ -214,6 +214,12 @@ export const getSelectedDeploymentData = createSelector(
       selectedDevices: selectedDeviceIds.map(deviceId => ({ ...devicesById[deviceId], ...(devices[deviceId] ?? {}) }))
     };
   }
+);
+
+// the auditlog api can't filter by action, so the creator is only found if the deployment creation event was part of the last auditlog retrieval
+export const getSelectedDeploymentCreator = createSelector(
+  [getAuditLog, getDeploymentsSelectionState],
+  (events, { selectedId }) => events.find(({ action, object }) => object.id === selectedId && action === 'create')?.actor.email
 );
 
 export const getAvailableIssueOptionsByType = createSelector([getTenantCapabilities, getIssueCountsByType], ({ hasFullFiltering, hasMonitor }, issueCounts) =>
