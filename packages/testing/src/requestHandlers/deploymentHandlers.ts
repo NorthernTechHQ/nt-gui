@@ -27,9 +27,9 @@ const createdDeployment = {
   device_count: 1,
   devices: {
     [defaultDeviceId]: {
-      attributes: {},
       id: defaultDeviceId,
       image: { size: 123 },
+      log: false,
       status: 'installing'
     }
   },
@@ -37,18 +37,25 @@ const createdDeployment = {
   group: undefined,
   statistics: {
     status: {
-      downloading: 0,
+      aborted: 0,
+      'already-installed': 0,
+      artifact_too_big: 0,
       decommissioned: 0,
+      downloading: 0,
       failure: 0,
+      incompatible_tier: 0,
       installing: 1,
       noartifact: 0,
+      pause_before_committing: 0,
+      pause_before_installing: 0,
+      pause_before_rebooting: 0,
       pending: 0,
       rebooting: 0,
-      success: 0,
-      'already-installed': 0
+      success: 0
     },
     total_size: 1234
-  }
+  },
+  status: 'pending'
 };
 
 const defaultDeploymentConfig = {
