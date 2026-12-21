@@ -1791,7 +1791,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UpdateControlMap'
+                $ref: '#/components/schemas/UpdateControlMapResponse'
           description: Successful response.
         '400':
           $ref: '#/components/responses/InvalidRequestError'
@@ -16153,30 +16153,14 @@ components:
         artifact:
           $ref: '#/components/schemas/DeploymentInstructionsArtifactV2'
         update_control_map:
-          additionalProperties: true
-          description: |
-            A valid JSON object defining the update control map.
-            The ID attribute is automatically set to the deployment's ID.
-            *NOTE*: Available only in the Enterprise plan.
-          example:
-            update_control_map:
-              id: e1ba5bee-c45d-11eb-887d-3fd47bdc3990
-              priority: 1
-              states:
-                ArtifactInstall_Enter:
-                  action: pause
-          type: object
-          x-mender-plan:
-            - enterprise
+          $ref: '#/components/schemas/UpdateControlMap'
       required:
         - artifact
         - id
       type: object
-    UpdateControlMap:
-      additionalProperties: true
+    UpdateControlMapResponse:
       description: |
-        A valid JSON object defining the update control map.
-        The ID attribute is automatically set to the deployment's ID.
+        The update control map assigned to the deployment.
         *NOTE*: Available only in the Enterprise plan.
       example:
         update_control_map:
@@ -16185,6 +16169,9 @@ components:
           states:
             ArtifactInstall_Enter:
               action: pause
+      properties:
+        update_control_map:
+          $ref: '#/components/schemas/UpdateControlMap'
       type: object
       x-mender-plan:
         - enterprise
@@ -16216,6 +16203,49 @@ components:
       required:
         - device_provides
       type: object
+    UpdateControlMapState:
+      description: Control applied when the device enters the given state.
+      properties:
+        action:
+          description: Action to take when entering the state, e.g. continue, pause or fail.
+          type: string
+        on_action_executed:
+          description: Action to take after the action has been executed.
+          type: string
+        on_map_expire:
+          description: Action to take if the map expires before the state is reached.
+          type: string
+      type: object
+    UpdateControlMap:
+      additionalProperties: true
+      description: |
+        A valid JSON object defining the update control map.
+        The server stores the map as provided and passes it on to the devices,
+        which interpret it. The ID attribute is automatically set to the deployment's ID.
+        *NOTE*: Available only in the Enterprise plan.
+      example:
+        id: e1ba5bee-c45d-11eb-887d-3fd47bdc3990
+        priority: 1
+        states:
+          ArtifactInstall_Enter:
+            action: pause
+      properties:
+        id:
+          description: Identifier of the map; set to the deployment ID by the server.
+          type: string
+        priority:
+          description: Priority of the map relative to other update control maps applied on the device.
+          type: integer
+        states:
+          additionalProperties:
+            $ref: '#/components/schemas/UpdateControlMapState'
+          description: |
+            Controls keyed by the state they apply to, e.g. ArtifactInstall_Enter,
+            ArtifactReboot_Enter or ArtifactCommit_Enter.
+          type: object
+      type: object
+      x-mender-plan:
+        - enterprise
     StorageSettings:
       description: Per tenant storage settings.
       example:
@@ -16349,12 +16379,7 @@ components:
             in case of failure, defaults to 0.
           type: integer
         update_control_map:
-          description: |
-            A valid JSON object defining the update control map.
-            *NOTE*: Available only in the Enterprise plan.
-          type: object
-          x-mender-plan:
-            - enterprise
+          $ref: '#/components/schemas/UpdateControlMap'
       required:
         - configuration
         - name
@@ -16992,11 +17017,7 @@ components:
           description: The number of times a device can retry the deployment in case of failure, defaults to 0
           type: integer
         update_control_map:
-          additionalProperties: true
-          description: |
-            A valid JSON object defining the update control map.
-            *NOTE*: Available only in the Enterprise plan.
-          type: object
+          $ref: '#/components/schemas/UpdateControlMap'
         max_devices:
           description: |
             max_devices denotes a limit on a number of completed deployments (failed or successful) above which the dynamic deployment will be finished.
@@ -17656,8 +17677,7 @@ components:
       description: Update control map.
       properties:
         update_control_map:
-          properties: {}
-          type: object
+          $ref: '#/components/schemas/UpdateControlMap'
       type: object
     AbortDeploymentRequest:
       properties:
@@ -18055,13 +18075,7 @@ components:
           description: The number of times a device can retry the deployment in case of failure, defaults to 0
           type: integer
         update_control_map:
-          additionalProperties: true
-          description: |
-            A valid JSON object defining the update control map.
-            *NOTE*: Available only in the Enterprise plan.
-          type: object
-          x-mender-plan:
-            - enterprise
+          $ref: '#/components/schemas/UpdateControlMap'
         autogenerate_delta:
           default: false
           description: |
@@ -18436,13 +18450,7 @@ components:
           description: The number of times a device can retry the deployment in case of failure, defaults to 0
           type: integer
         update_control_map:
-          additionalProperties: true
-          description: |
-            A valid JSON object defining the update control map.
-            *NOTE*: Available only in the Enterprise plan.
-          type: object
-          x-mender-plan:
-            - enterprise
+          $ref: '#/components/schemas/UpdateControlMap'
         max_devices:
           description: |
             max_devices denotes a limit on a number of completed deployments (failed or successful) above which the dynamic deployment will be finished.
