@@ -33,7 +33,7 @@ export const deploymentSubstates = {
   pending: 'pending',
   rebooting: 'rebooting',
   success: 'success'
-};
+} as const;
 
 export type DeploymentSubstateMapping = {
   failures: string[];
@@ -71,6 +71,14 @@ export const deploymentStatesToSubstatesWithSkipped: DeploymentSubstateMapping =
   ],
   successes: [deploymentSubstates.success]
 };
+
+export const shortCircuitIndicators = [
+  deploymentSubstates.alreadyInstalled,
+  deploymentSubstates.noartifact,
+  deploymentSubstates.incompatible_tier,
+  deploymentSubstates.artifact_too_big
+];
+
 export const installationSubstatesMap = {
   download: {
     title: 'download',
@@ -146,13 +154,15 @@ export const DEPLOYMENT_ROUTES = {
 export const DEPLOYMENT_TYPES = {
   software: 'software',
   configuration: 'configuration'
-};
-export const defaultStats = {
+} as const;
+export const defaultStats: Required<DeploymentStatistics>['status'] = {
   [deploymentSubstates.aborted]: 0,
   [deploymentSubstates.alreadyInstalled]: 0,
+  [deploymentSubstates.artifact_too_big]: 0,
   [deploymentSubstates.decommissioned]: 0,
   [deploymentSubstates.downloading]: 0,
   [deploymentSubstates.failure]: 0,
+  [deploymentSubstates.incompatible_tier]: 0,
   [deploymentSubstates.installing]: 0,
   [deploymentSubstates.noartifact]: 0,
   [deploymentSubstates.pause_before_committing]: 0,

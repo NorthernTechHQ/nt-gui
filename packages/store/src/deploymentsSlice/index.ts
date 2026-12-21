@@ -49,7 +49,7 @@ export type Deployment = BackendDeploymentV1 &
     devices: Record<string, DeploymentDevice>;
     filter?: BackendFilter & { filters: Filter[]; name?: string; scope?: Scope };
     group?: string;
-    totalDeviceCount: number;
+    totalDeviceCount?: number;
   };
 
 export type DeploymentStatus = { deploymentIds: string[]; total: number };
