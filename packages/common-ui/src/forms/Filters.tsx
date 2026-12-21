@@ -44,11 +44,10 @@ const useStyles = makeStyles()(theme => ({
   }
 }));
 
-type FilterComponentProps = { name: string } & Record<string, unknown>;
-
-export interface FilterDefinition {
-  Component: ComponentType<FilterComponentProps>;
-  componentProps?: Record<string, unknown>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface FilterDefinition<P extends { name: string } = any> {
+  Component: ComponentType<P>;
+  componentProps?: Omit<P, 'name'>;
   key: string;
   title: ReactNode;
 }
