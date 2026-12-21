@@ -11,9 +11,11 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
+import { shallowEqual } from 'react-redux';
+
 import { createSelector } from '@reduxjs/toolkit';
 
-import type { Deployment, DeploymentsSliceType } from '.';
+import type { Deployment, DeploymentByStatusKey, DeploymentsSliceType } from '.';
 import { DEPLOYMENT_STATES } from './constants';
 
 export type DeploymentsState = { deployments: DeploymentsSliceType };
@@ -24,40 +26,37 @@ export const getSelectedDeploymentDeviceIds = (state: DeploymentsState) => state
 export const getDeploymentsSelectionState = (state: DeploymentsState) => state.deployments.selectionState;
 
 export const getDeploymentById = createSelector(
-  [getDeploymentsById, (_, deploymentId) => deploymentId],
-  (deploymentsById, deploymentId = '') => deploymentsById[deploymentId]
+  [getDeploymentsById, (_: DeploymentsState, deploymentId?: string) => deploymentId],
+  (deploymentsById, deploymentId): Deployment | undefined => (deploymentId ? deploymentsById[deploymentId] : undefined)
 );
 
+// stable fallback so the input selector doesn't return a new array on every call and break memoization
+const EMPTY_SELECTION: string[] = [];
+
+const getDeploymentSelectionIds = (state: DeploymentsState, deploymentsState: DeploymentByStatusKey) =>
+  getDeploymentsSelectionState(state)[deploymentsState]?.selection ?? EMPTY_SELECTION;
+
 export const getMappedDeploymentSelection = createSelector(
-  [getDeploymentsSelectionState, (_, deploymentsState) => deploymentsState, getDeploymentsById],
-  (selectionState, deploymentsState, deploymentsById) => {
-    const { selection = [] } = selectionState[deploymentsState] ?? {};
-    return selection.reduce((accu, id) => {
-      if (deploymentsById[id]) {
-        accu.push(deploymentsById[id]);
-      }
-      return accu;
-    }, []);
-  }
+  [getDeploymentSelectionIds, getDeploymentsById],
+  (selection, deploymentsById): Deployment[] => selection.flatMap(id => deploymentsById[id] ?? []),
+  // byId changes on any deployment update - keep the previous array if the selected deployments are unchanged
+  { memoizeOptions: { resultEqualityCheck: shallowEqual } }
 );
 
 const relevantDeploymentStates = [DEPLOYMENT_STATES.pending, DEPLOYMENT_STATES.inprogress, DEPLOYMENT_STATES.finished] as const;
 export const DEPLOYMENT_CUTOFF = 3;
+
+export type RecentDeployments = Partial<Record<(typeof relevantDeploymentStates)[number], Deployment[]>> & { total: number };
+
 export const getRecentDeployments = createSelector([getDeploymentsById, getDeploymentsByStatus], (deploymentsById, deploymentsByStatus) =>
-  Object.entries(deploymentsByStatus).reduce(
-    (accu, [state, byStatus]) => {
-      if (!relevantDeploymentStates.includes(state as (typeof relevantDeploymentStates)[number]) || !byStatus.deploymentIds.length) {
+  relevantDeploymentStates.reduce<RecentDeployments>(
+    (accu, state) => {
+      const { deploymentIds, total } = deploymentsByStatus[state];
+      if (!deploymentIds.length) {
         return accu;
       }
-      accu[state] = byStatus.deploymentIds
-        .reduce<Deployment[]>((accu, id) => {
-          if (deploymentsById[id]) {
-            accu.push(deploymentsById[id]);
-          }
-          return accu;
-        }, [])
-        .slice(0, DEPLOYMENT_CUTOFF);
-      accu.total += byStatus.total;
+      accu[state] = deploymentIds.flatMap(id => deploymentsById[id] ?? []).slice(0, DEPLOYMENT_CUTOFF);
+      accu.total += total;
       return accu;
     },
     { total: 0 }
