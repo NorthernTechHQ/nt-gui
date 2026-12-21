@@ -1,4 +1,14 @@
 ---
+## [0.53.0](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/store-0.52.0...@northern.tech/store-0.53.0) (2026-12-21)
+
+
+### Features
+
+* **store:** align deployment retrieval notifications w/ devices ([434e4b8](https://github.com/NorthernTechHQ/nt-gui/commit/434e4b8e1472b0e5c159cdb5401a1c923d20b328))
+* **store:** make snack notifications disappear by default ([544ac30](https://github.com/NorthernTechHQ/nt-gui/commit/544ac305062e16dc313b91fa32d2d84cc826bcb6))
+* **store:** marked error notifications accordingly ([607b695](https://github.com/NorthernTechHQ/nt-gui/commit/607b695930164eafa8a06d40b51cc5c25c842af8))
+* **utils:** removed now unused retry timer helpers ([9acfc1f](https://github.com/NorthernTechHQ/nt-gui/commit/9acfc1f53d3fb4fc46553ea93b59e03634e5b652))
+
 ## 0.52.0 - 2026-12-10
 
 
