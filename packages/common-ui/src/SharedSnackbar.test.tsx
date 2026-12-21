@@ -14,7 +14,7 @@
 import { render } from '@/testUtils';
 import { undefineds } from '@northern.tech/testing/mockData';
 import { yes } from '@northern.tech/utils/helpers';
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -53,5 +53,50 @@ describe('SharedSnackbar Component', () => {
     expect(onViewClick).toHaveBeenCalled();
     expect(actionCheck).not.toHaveBeenCalled();
     expect(copyCheck).not.toHaveBeenCalled();
+  });
+
+  it('keeps copyable snackbars open until they are closed explicitly', async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actionCheck = vi.fn();
+    const copyCheck = vi.fn(yes);
+    document.execCommand = copyCheck;
+
+    const { baseElement } = render(
+      <>
+        <button>outside</button>
+        <SharedSnackbar snackbar={{ open: true, message: 'test', copyable: true, autoHideDuration: 1000 }} setSnackbar={actionCheck} />
+      </>
+    );
+    expect(baseElement.firstChild!.lastChild).toMatchSnapshot();
+    await act(async () => vi.advanceTimersByTime(5000));
+    await user.click(screen.getByRole('button', { name: 'outside' }));
+    // clicking the message itself does not copy or replace the snackbar
+    await user.click(screen.getByText('test'));
+    expect(actionCheck).not.toHaveBeenCalled();
+    expect(copyCheck).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'Copy' }));
+    expect(copyCheck).toHaveBeenCalled();
+    expect(actionCheck).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Copied!' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /close/i }));
+    expect(actionCheck).toHaveBeenCalledWith('');
+  });
+
+  it('renders custom actions next to the copy button', async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actionCheck = vi.fn();
+    const onViewClick = vi.fn();
+
+    render(
+      <SharedSnackbar
+        snackbar={{ open: true, message: 'test', copyable: true, action: <button onClick={onViewClick}>View</button> }}
+        setSnackbar={actionCheck}
+      />
+    );
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'View' }));
+    expect(onViewClick).toHaveBeenCalled();
+    expect(actionCheck).not.toHaveBeenCalled();
   });
 });
