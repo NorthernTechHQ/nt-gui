@@ -31,6 +31,19 @@ export const Primary = meta.story({
   }
 });
 
+export const ErrorMessage = meta.story({
+  name: 'Error',
+  args: {
+    snackbar: {
+      open: true,
+      message: 'There was an error retrieving the device list. Request failed with status code 400 [Request ID: 1a2b3c4d]',
+      severity: 'error',
+      copyable: true
+    },
+    setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
+  }
+});
+
 export const Copyable = meta.story({
   name: 'Copyable',
   args: {

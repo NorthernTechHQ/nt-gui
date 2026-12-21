@@ -99,4 +99,44 @@ describe('SharedSnackbar Component', () => {
     expect(onViewClick).toHaveBeenCalled();
     expect(actionCheck).not.toHaveBeenCalled();
   });
+
+  it('renders copyable errors as alerts with a copy button and a close button', async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actionCheck = vi.fn();
+    const copyCheck = vi.fn(yes);
+    document.execCommand = copyCheck;
+
+    const { baseElement } = render(
+      <SharedSnackbar snackbar={{ open: true, message: 'Error code 400', severity: 'error', copyable: true }} setSnackbar={actionCheck} />
+    );
+    expect(baseElement.firstChild!.firstChild).toMatchSnapshot();
+    expect(screen.getByRole('alert')).toHaveTextContent('Error code 400');
+    await user.click(screen.getByText('Error code 400'));
+    expect(copyCheck).not.toHaveBeenCalled();
+    expect(actionCheck).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'Copy' }));
+    expect(copyCheck).toHaveBeenCalled();
+    expect(actionCheck).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Copied!' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /close/i }));
+    expect(actionCheck).toHaveBeenCalledWith('');
+  });
+
+  it('passes custom actions on to alerts', async () => {
+    render(<SharedSnackbar snackbar={{ open: true, message: 'test', severity: 'success', action: <button>View</button> }} setSnackbar={vi.fn()} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('test');
+    expect(screen.getByRole('button', { name: 'View' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Copy' })).not.toBeInTheDocument();
+  });
+
+  it('keeps its look while closing', async () => {
+    const { rerender } = render(
+      <SharedSnackbar snackbar={{ open: true, message: 'Error code 400', severity: 'error', copyable: true }} setSnackbar={vi.fn()} />
+    );
+    // closing resets the app level snackbar state to its defaults
+    rerender(<SharedSnackbar snackbar={{ open: false, message: '' }} setSnackbar={vi.fn()} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('Error code 400');
+  });
 });
