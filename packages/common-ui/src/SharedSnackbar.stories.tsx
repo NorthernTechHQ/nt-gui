@@ -31,6 +31,18 @@ export const Primary = meta.story({
   }
 });
 
+export const Copyable = meta.story({
+  name: 'Copyable',
+  args: {
+    snackbar: {
+      open: true,
+      message: 'This snackbar offers a copy button and stays until it is dismissed.',
+      copyable: true
+    },
+    setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
+  }
+});
+
 export const IgnoringClickaway = meta.story({
   name: 'Ignoring clickaway dismissals',
   args: {

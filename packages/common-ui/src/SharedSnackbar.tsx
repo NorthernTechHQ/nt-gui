@@ -12,12 +12,23 @@
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
 import type { SyntheticEvent } from 'react';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 
+import { Close as CloseIcon } from '@mui/icons-material';
 import type { SnackbarCloseReason, SnackbarProps } from '@mui/material';
-import { Snackbar } from '@mui/material';
+import { Button, IconButton, Snackbar } from '@mui/material';
+import { makeStyles } from 'tss-react/mui';
+
+import copy from 'copy-to-clipboard';
+
+const useStyles = makeStyles()(theme => ({
+  copyButton: { color: theme.palette.info.light },
+  copied: { color: theme.palette.success.light },
+  snackbar: { maxWidth: 900, height: 'auto', lineHeight: '28px', padding: 24, whiteSpace: 'pre-line' }
+}));
 
 export interface SharedSnackbarContent extends Omit<SnackbarProps, 'message' | 'onClose'> {
+  copyable?: boolean;
   message?: string;
   // this mirrors the app level snackbar state, where onClose only signals that clickaway dismissals should be ignored
   onClose?: boolean;
@@ -29,19 +40,47 @@ export interface SharedSnackbarProps {
 }
 
 export const SharedSnackbar = ({ setSnackbar, snackbar }: SharedSnackbarProps) => {
+  const [copiedMessage, setCopiedMessage] = useState<string | undefined>();
+  const { classes } = useStyles();
+  const { action, autoHideDuration, copyable = false, message = '', onClose = false, ...snackProps } = snackbar;
+
+  const onCopyClick = () => {
+    copy(message);
+    setCopiedMessage(message);
+  };
+
+  const onDismiss = () => setSnackbar('');
+
   const onCloseSnackbar = (_: Event | SyntheticEvent<unknown>, reason: SnackbarCloseReason) => {
-    const { onClose = false } = snackbar;
-    if (onClose && reason === 'clickaway') {
+    if ((copyable || onClose) && reason === 'clickaway') {
       return;
     }
-    setSnackbar('');
+    onDismiss();
   };
+
+  const isCopied = copiedMessage === message;
+  const actions = copyable ? (
+    <>
+      {action}
+      <Button className={isCopied ? classes.copied : classes.copyButton} color="inherit" size="small" onClick={onCopyClick}>
+        {isCopied ? 'Copied!' : 'Copy'}
+      </Button>
+      <IconButton aria-label="close" color="inherit" size="small" onClick={onDismiss}>
+        <CloseIcon fontSize="small" />
+      </IconButton>
+    </>
+  ) : (
+    action
+  );
 
   return (
     <Snackbar
-      {...snackbar}
+      {...snackProps}
+      action={actions}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      style={{ maxWidth: 900, height: 'auto', lineHeight: '28px', padding: 24, whiteSpace: 'pre-line' }}
+      className={classes.snackbar}
+      autoHideDuration={copyable ? undefined : autoHideDuration}
+      message={message}
       onClose={onCloseSnackbar}
     />
   );
