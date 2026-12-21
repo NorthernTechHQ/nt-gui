@@ -15,13 +15,14 @@ import type { SyntheticEvent } from 'react';
 import { memo, useState } from 'react';
 
 import { Close as CloseIcon } from '@mui/icons-material';
-import type { SnackbarCloseReason, SnackbarProps } from '@mui/material';
-import { Button, IconButton, Snackbar } from '@mui/material';
+import type { AlertColor, SnackbarCloseReason, SnackbarProps } from '@mui/material';
+import { Alert, Button, IconButton, Snackbar } from '@mui/material';
 import { makeStyles } from 'tss-react/mui';
 
 import copy from 'copy-to-clipboard';
 
 const useStyles = makeStyles()(theme => ({
+  alert: { alignItems: 'center', boxShadow: theme.shadows[6], width: '100%' },
   copyButton: { color: theme.palette.info.light },
   copied: { color: theme.palette.success.light },
   snackbar: { maxWidth: 900, height: 'auto', lineHeight: '28px', padding: 24, whiteSpace: 'pre-line' }
@@ -32,6 +33,7 @@ export interface SharedSnackbarContent extends Omit<SnackbarProps, 'message' | '
   message?: string;
   // this mirrors the app level snackbar state, where onClose only signals that clickaway dismissals should be ignored
   onClose?: boolean;
+  severity?: AlertColor;
 }
 
 export interface SharedSnackbarProps {
@@ -41,8 +43,13 @@ export interface SharedSnackbarProps {
 
 export const SharedSnackbar = ({ setSnackbar, snackbar }: SharedSnackbarProps) => {
   const [copiedMessage, setCopiedMessage] = useState<string | undefined>();
+  const [shownSnackbar, setShownSnackbar] = useState(snackbar);
+  if (snackbar.open && snackbar !== shownSnackbar) {
+    setShownSnackbar(snackbar);
+  }
+  const content = snackbar.open ? snackbar : { ...shownSnackbar, open: false };
+  const { action, autoHideDuration, copyable = false, message = '', onClose = false, severity, ...snackProps } = content;
   const { classes } = useStyles();
-  const { action, autoHideDuration, copyable = false, message = '', onClose = false, ...snackProps } = snackbar;
 
   const onCopyClick = () => {
     copy(message);
@@ -62,7 +69,7 @@ export const SharedSnackbar = ({ setSnackbar, snackbar }: SharedSnackbarProps) =
   const actions = copyable ? (
     <>
       {action}
-      <Button className={isCopied ? classes.copied : classes.copyButton} color="inherit" size="small" onClick={onCopyClick}>
+      <Button className={severity ? undefined : isCopied ? classes.copied : classes.copyButton} color="inherit" size="small" onClick={onCopyClick}>
         {isCopied ? 'Copied!' : 'Copy'}
       </Button>
       <IconButton aria-label="close" color="inherit" size="small" onClick={onDismiss}>
@@ -73,17 +80,25 @@ export const SharedSnackbar = ({ setSnackbar, snackbar }: SharedSnackbarProps) =
     action
   );
 
-  return (
-    <Snackbar
-      {...snackProps}
-      action={actions}
-      anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      className={classes.snackbar}
-      autoHideDuration={copyable ? undefined : autoHideDuration}
-      message={message}
-      onClose={onCloseSnackbar}
-    />
-  );
+  const commonProps = {
+    ...snackProps,
+    anchorOrigin: { vertical: 'bottom', horizontal: 'center' },
+    className: classes.snackbar,
+    autoHideDuration: copyable ? undefined : autoHideDuration,
+    onClose: onCloseSnackbar
+  };
+
+  if (severity && !snackProps.children) {
+    return (
+      <Snackbar {...commonProps}>
+        <Alert className={classes.alert} severity={severity} action={actions}>
+          {message}
+        </Alert>
+      </Snackbar>
+    );
+  }
+
+  return <Snackbar {...commonProps} action={actions} message={message} />;
 };
 
 const areEqual = (prevProps: SharedSnackbarProps, nextProps: SharedSnackbarProps) => {
