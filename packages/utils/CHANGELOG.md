@@ -1,4 +1,11 @@
 ---
+## [0.17.0](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/utils-0.16.0...@northern.tech/utils-0.17.0) (2026-12-21)
+
+
+### Features
+
+* **utils:** removed now unused retry timer helpers ([9acfc1f](https://github.com/NorthernTechHQ/nt-gui/commit/9acfc1f53d3fb4fc46553ea93b59e03634e5b652))
+
 ## [0.16.0](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/utils-0.15.3...@northern.tech/utils-0.16.0) (2026-12-03)
 
 
