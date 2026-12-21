@@ -1,5 +1,36 @@
 ---
-## 0.11.2 - 2026-12-02
+## 0.12.0 - 2026-12-21
+
+
+
+### New features
+
+#### common-ui
+
+- Removed click to copy from snackbars ([fa67339](https://github.com/NorthernTechHQ/nt-gui/commit/fa67339afeb7811f6e691cd2fddcad56874fe40c)) by @mzedel
+- Added a way to show copyable, persistent snackbars ([562d6b2](https://github.com/NorthernTechHQ/nt-gui/commit/562d6b2c29676f897ee22efe88c3b2abda8e4ff0)) by @mzedel
+- Let snackbar notifications handle errors ([MEN-10254](https://northerntech.atlassian.net/browse/MEN-10254)) ([6d65aab](https://github.com/NorthernTechHQ/nt-gui/commit/6d65aabdb4ae0087afae74642a98d1e05f635b89)) by @mzedel
+
+### Bug fixes
+
+#### common-ui
+
+- Use ObjectId in devices tests ([f6b96ab](https://github.com/NorthernTechHQ/nt-gui/commit/f6b96ab193a4072a6763129e6be00e11418c6ce9)) by @mineralsfree
+
+### Dependency updates
+
+#### deps
+
+- Update development-dependencies ([b7c7a41](https://github.com/NorthernTechHQ/nt-gui/commit/b7c7a41a580e0fb7ecc3571a45064eed72debb7a)) by @renovate-ring[bot]
+
+---
+### All tickets resolved in this release
+
+| Ticket |
+|---|
+| [MEN-10254](https://northerntech.atlassian.net/browse/MEN-10254) |
+
+## @northern.tech/common-ui-0.11.2 - 2026-12-02
 
 
 
