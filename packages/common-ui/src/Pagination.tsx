@@ -15,6 +15,7 @@ import type { ReactNode } from 'react';
 import { memo, useEffect, useState } from 'react';
 
 import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material';
+import type { TablePaginationProps } from '@mui/material';
 import { IconButton, TablePagination } from '@mui/material';
 
 import { DEVICE_LIST_MAXIMUM_LENGTH } from '@northern.tech/store/constants';
@@ -80,6 +81,7 @@ export const TablePaginationActions = ({ count, page = 0, onPageChange, rowsPerP
 };
 
 export interface PaginationProps {
+  classes?: TablePaginationProps['classes'];
   className?: string;
   count: number;
   disabled?: boolean;
@@ -92,14 +94,23 @@ export interface PaginationProps {
 }
 
 const Pagination = (props: PaginationProps) => {
-  const { className, onChangeRowsPerPage, onChangePage, page = 0, rowsPerPageOptions = defaultRowsPerPageOptions, showCountInfo, ...remainingProps } = props;
+  const {
+    className,
+    classes,
+    onChangeRowsPerPage,
+    onChangePage,
+    page = 0,
+    rowsPerPageOptions = defaultRowsPerPageOptions,
+    showCountInfo,
+    ...remainingProps
+  } = props;
   // this is required due to the MUI tablepagination being 0-indexed, whereas we work with 1-indexed apis
   // running it without adjustment will lead to warnings from MUI
   const propsPage = Math.max(page - paginationIndex, 0);
   return (
     <TablePagination
       className={`flexbox margin-top ${className || ''}`}
-      classes={{ spacer: 'flexbox no-basis' }}
+      classes={{ spacer: 'flexbox no-basis', ...classes }}
       component="div"
       labelDisplayedRows={() => ''}
       slotProps={{ select: { name: 'pagination', size: 'medium' } }}

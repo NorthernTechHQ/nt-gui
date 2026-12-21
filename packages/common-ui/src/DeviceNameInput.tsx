@@ -18,7 +18,7 @@ import { setDeviceTags } from '@northern.tech/store/thunks';
 import { EditableNameInput } from './EditableNameInput';
 
 export interface DeviceNameInputProps {
-  device: Device;
+  device: Pick<Device, 'id' | 'tags'>;
   isHovered?: boolean;
 }
 

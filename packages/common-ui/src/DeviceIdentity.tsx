@@ -70,7 +70,8 @@ export const getDeviceIdentityText = ({ device = {}, idAttribute }: { device?: P
 };
 
 export interface DeviceIdentityDisplayProps {
-  device: Device;
+  // status is left out as deployment devices carry their deployment status in it, not the device's auth status
+  device: Pick<Device, 'id'> & Partial<Omit<Device, 'status'>>;
   isEditable?: boolean;
   isHovered?: boolean;
   style?: CSSProperties;
