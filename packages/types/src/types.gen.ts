@@ -11420,7 +11420,7 @@ export type DeleteTenantDataData = {
     /**
      * ID of tenant.
      */
-    tenantId: string;
+    tenantId: TenantId;
   };
   query?: never;
   url: '/api/internal/v1/deviceconnect/tenants/{tenantId}';
@@ -11450,7 +11450,7 @@ export type DeviceConnectInternalProvisionDeviceData = {
     /**
      * ID of tenant the device belongs to.
      */
-    tenantId: string;
+    tenantId: TenantId;
   };
   query?: never;
   url: '/api/internal/v1/deviceconnect/tenants/{tenantId}/devices';
@@ -11482,11 +11482,11 @@ export type DeviceConnectInternalDecomissionDeviceData = {
     /**
      * ID of tenant the device belongs to.
      */
-    tenantId: string;
+    tenantId: TenantId;
     /**
      * ID of the target device.
      */
-    deviceId: string;
+    deviceId: DeviceId;
   };
   query?: never;
   url: '/api/internal/v1/deviceconnect/tenants/{tenantId}/devices/{deviceId}';
@@ -11514,11 +11514,11 @@ export type DeviceConnectInternalCheckUpdateData = {
     /**
      * ID of tenant the device belongs to.
      */
-    tenantId: string;
+    tenantId: TenantId;
     /**
      * ID for the target device.
      */
-    deviceId: string;
+    deviceId: DeviceId;
   };
   query?: never;
   url: '/api/internal/v1/deviceconnect/tenants/{tenantId}/devices/{deviceId}/check-update';
@@ -11558,11 +11558,11 @@ export type DeviceConnectInternalSendInventoryData = {
     /**
      * ID of tenant the device belongs to.
      */
-    tenantId: string;
+    tenantId: TenantId;
     /**
      * ID for the target device.
      */
-    deviceId: string;
+    deviceId: DeviceId;
   };
   query?: never;
   url: '/api/internal/v1/deviceconnect/tenants/{tenantId}/devices/{deviceId}/send-inventory';
@@ -11602,7 +11602,7 @@ export type DeviceConnectManagementGetDeviceData = {
     /**
      * ID of the device.
      */
-    id: string;
+    id: DeviceId;
   };
   query?: never;
   url: '/api/management/v1/deviceconnect/devices/{id}';
@@ -11640,7 +11640,7 @@ export type DeviceConnectManagementCheckUpdateData = {
     /**
      * ID of the device.
      */
-    id: string;
+    id: DeviceId;
   };
   query?: never;
   url: '/api/management/v1/deviceconnect/devices/{id}/check-update';
@@ -11698,7 +11698,7 @@ export type DeviceConnectManagementConnectData = {
     /**
      * ID of the device.
      */
-    id: string;
+    id: DeviceId;
   };
   query?: never;
   url: '/api/management/v1/deviceconnect/devices/{id}/connect';
@@ -11727,7 +11727,7 @@ export type DeviceConnectManagementDownloadData = {
     /**
      * ID of the device.
      */
-    id: string;
+    id: DeviceId;
   };
   query: {
     /**
@@ -11774,7 +11774,7 @@ export type DeviceConnectManagementSendInventoryData = {
     /**
      * ID of the device.
      */
-    id: string;
+    id: DeviceId;
   };
   query?: never;
   url: '/api/management/v1/deviceconnect/devices/{id}/send-inventory';
@@ -11866,7 +11866,7 @@ export type DeviceConnectManagementUploadData = {
     /**
      * ID of the device.
      */
-    id: string;
+    id: DeviceId;
   };
   query?: never;
   url: '/api/management/v1/deviceconnect/devices/{id}/upload';
