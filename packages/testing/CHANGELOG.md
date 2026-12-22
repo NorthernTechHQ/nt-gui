@@ -1,5 +1,20 @@
 ---
-## 0.20.0 - 2026-12-10
+## 0.20.1 - 2026-12-22
+
+
+
+### Bug fixes
+
+#### testing
+
+- Openapi spec update ([8e9b991](https://github.com/NorthernTechHQ/nt-gui/commit/8e9b991bd7ebf998d771badea5332caab4e366a1)) by @mender-test-bot
+
+### Dependency updates
+
+#### deps
+
+- Update development-dependencies ([a39ba26](https://github.com/NorthernTechHQ/nt-gui/commit/a39ba264dd276d06d14dc3507b20b6bc510c6c78)) by @renovate-ring[bot]
+## @northern.tech/testing-0.20.0 - 2026-12-10
 
 
 
