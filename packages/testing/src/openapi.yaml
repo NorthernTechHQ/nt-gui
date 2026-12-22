@@ -6896,7 +6896,7 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant.
       responses:
@@ -6914,7 +6914,7 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant the device belongs to.
       requestBody:
@@ -6939,13 +6939,13 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant the device belongs to.
         - in: path
           name: deviceId
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           required: true
           description: ID of the target device.
       responses:
@@ -6963,14 +6963,14 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant the device belongs to.
         - in: path
           name: deviceId
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           description: ID for the target device.
       responses:
         '202':
@@ -6993,14 +6993,14 @@ paths:
         - in: path
           name: tenantId
           schema:
-            type: string
+            $ref: '#/components/schemas/TenantID'
           required: true
           description: ID of tenant the device belongs to.
         - in: path
           name: deviceId
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/DeviceID'
           description: ID for the target device.
       responses:
         '202':
@@ -7024,8 +7024,7 @@ paths:
           name: id
           required: true
           schema:
-            type: string
-            format: uuid
+            $ref: '#/components/schemas/DeviceID'
           description: ID of the device.
       responses:
         '200':
@@ -7055,8 +7054,7 @@ paths:
           name: id
           required: true
           schema:
-            type: string
-            format: uuid
+            $ref: '#/components/schemas/DeviceID'
           description: ID of the device.
       responses:
         '202':
@@ -7084,8 +7082,7 @@ paths:
           name: id
           required: true
           schema:
-            type: string
-            format: uuid
+            $ref: '#/components/schemas/DeviceID'
           description: ID of the device.
         - in: header
           name: Connection
@@ -7140,8 +7137,7 @@ paths:
           name: id
           required: true
           schema:
-            type: string
-            format: uuid
+            $ref: '#/components/schemas/DeviceID'
           description: ID of the device.
         - in: query
           name: path
@@ -7201,8 +7197,7 @@ paths:
           name: id
           required: true
           schema:
-            type: string
-            format: uuid
+            $ref: '#/components/schemas/DeviceID'
           description: ID of the device.
       responses:
         '202':
@@ -7231,6 +7226,7 @@ paths:
           required: true
           schema:
             type: string
+            format: uuid
           description: ID for the session to play back.
         - in: query
           name: sleep_ms
@@ -7293,8 +7289,7 @@ paths:
           name: id
           required: true
           schema:
-            type: string
-            format: uuid
+            $ref: '#/components/schemas/DeviceID'
           description: ID of the device.
       requestBody:
         content:
