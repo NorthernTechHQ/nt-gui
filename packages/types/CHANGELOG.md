@@ -1,5 +1,20 @@
 ---
-## 0.7.15 - 2026-11-24
+## 0.7.16 - 2026-12-22
+
+
+
+### Bug fixes
+
+#### types
+
+- Types update ([c399003](https://github.com/NorthernTechHQ/nt-gui/commit/c39900302b2ec1ee8823e20e0f2c7ec388ec039a)) by @mender-test-bot
+
+### Dependency updates
+
+#### deps
+
+- Update development-dependencies ([a39ba26](https://github.com/NorthernTechHQ/nt-gui/commit/a39ba264dd276d06d14dc3507b20b6bc510c6c78)) by @renovate-ring[bot]
+## @northern.tech/types-0.7.15 - 2026-11-24
 
 
 
