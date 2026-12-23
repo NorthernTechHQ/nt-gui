@@ -1,5 +1,14 @@
 ---
-## 0.12.0 - 2026-12-21
+## 0.12.1 - 2026-12-23
+
+
+
+### Bug fixes
+
+#### common-ui
+
+- Add package directory to repository metadata ([73262ca](https://github.com/NorthernTechHQ/nt-gui/commit/73262cae5567840e26fbe10d13eb868efddd0479)) by @mineralsfree
+## @northern.tech/common-ui-0.12.0 - 2026-12-21
 
 
 
