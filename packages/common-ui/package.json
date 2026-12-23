@@ -8,7 +8,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NorthernTechHQ/nt-gui.git"
+    "url": "git+https://github.com/NorthernTechHQ/nt-gui.git",
+    "directory": "packages/common-ui"
   },
   "scripts": {
     "build": "tsdown",
