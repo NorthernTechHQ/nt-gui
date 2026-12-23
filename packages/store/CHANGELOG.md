@@ -1,4 +1,11 @@
 ---
+## [0.53.1](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/store-0.53.0...@northern.tech/store-0.53.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **store:** add package directory to repository metadata ([0428b5b](https://github.com/NorthernTechHQ/nt-gui/commit/0428b5b4d7de79028b32065a8034043725419e0a))
+
 ## [0.53.0](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/store-0.52.0...@northern.tech/store-0.53.0) (2026-12-21)
 
 
