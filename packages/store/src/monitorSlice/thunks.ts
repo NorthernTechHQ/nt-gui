@@ -101,7 +101,7 @@ export const getIssueCountsByType = createAppAsyncThunk(
 export const getDeviceMonitorConfig = createAppAsyncThunk(`${sliceName}/getDeviceMonitorConfig`, (id: string, { dispatch }) =>
   Api.get<MonitorConfiguration[]>(`${monitorApiUrlv1}/devices/${id}/config`)
     .catch(err => commonErrorHandler(err, `Retrieving device monitor config for device ${id} failed:`, dispatch))
-    .then(({ data }) => Promise.all([dispatch(storeActions.receivedDevice({ id, monitors: data }), Promise.resolve(data))]))
+    .then(({ data }) => Promise.all([dispatch(storeActions.receivedDevice({ id, monitors: data })), Promise.resolve(data)]))
 );
 
 interface ChangeNotificationSettingPayload {

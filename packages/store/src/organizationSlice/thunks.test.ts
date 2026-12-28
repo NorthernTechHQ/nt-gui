@@ -15,14 +15,16 @@ import { defaultState } from '@/testUtils';
 import { mockApiResponses, ssoEndpoint, tenants, webhookEvents } from '@northern.tech/testing/mockData';
 import type { Credentials, ProductInfo } from '@northern.tech/types/MenderTypes';
 import { TIMEOUTS } from '@northern.tech/utils/constants';
+import { HttpResponse, http } from 'msw';
 import configureMockStore from 'redux-mock-store';
 import { thunk } from 'redux-thunk';
 import { describe, expect, it, vi } from 'vitest';
 
 import { actions } from '.';
+import { server } from '../../setupTests';
 import { actions as appActions } from '../appSlice';
 import { getSessionInfo } from '../auth';
-import { EXTERNAL_PROVIDER, SORTING_OPTIONS, locations } from '../constants';
+import { EXTERNAL_PROVIDER, SORTING_OPTIONS, locations, ssoIdpApiUrlv1 } from '../constants';
 import { actions as deviceActions } from '../devicesSlice';
 import { setFirstLoginAfterSignup } from '../thunks';
 import { SSO_TYPES } from './constants';
@@ -743,6 +745,14 @@ describe('organization actions', () => {
     const storeActions = store.getActions();
     expect(storeActions).toHaveLength(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
+  });
+  it('should show a readable message when an external identity provider can not be retrieved', async () => {
+    server.use(http.get(`${ssoIdpApiUrlv1}/:id`, () => HttpResponse.json({ error: 'some backend issue' }, { status: 500 })));
+    const store = mockStore({ ...defaultState, users: { ...defaultState.users, currentSession: getSessionInfo() } });
+    await store.dispatch(getSsoConfigs());
+    const messages = store.getActions().filter(({ type }) => type === appActions.setSnackbar.type);
+    expect(messages.length).toBeGreaterThan(0);
+    messages.forEach(({ payload }) => expect(payload.message).toMatch(/^There was an error retrieving the SSO configuration\./));
   });
   it('transforms backend products into consumable frontend object', async () => {
     const apiResponse = mockApiResponses.organization.products as ProductInfo[];
