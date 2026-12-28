@@ -384,3 +384,5 @@ export const convertToBackendSPLimits = (
 
 export const dispatchDelayed = ({ action, delay = TIMEOUTS.threeSeconds, dispatch }: { action: any; delay?: number; dispatch: AppDispatch }) =>
   setTimeout(() => dispatch(action), delay);
+
+export const getIdFromLocation = (location: string = '') => location.substring(location.lastIndexOf('/') + 1);

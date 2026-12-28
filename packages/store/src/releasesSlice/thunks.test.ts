@@ -13,12 +13,15 @@
 //    limitations under the License.
 import { defaultState } from '@/testUtils';
 import { TIMEOUTS } from '@northern.tech/utils/constants';
+import { HttpResponse, http } from 'msw';
 import configureMockStore from 'redux-mock-store';
 import { thunk } from 'redux-thunk';
 import { describe, expect, it, vi } from 'vitest';
 
 import { actions } from '.';
+import { server } from '../../setupTests';
 import { actions as appActions } from '../appSlice';
+import { deploymentsApiUrl, headerNames } from '../constants';
 import {
   checkReleasesExistence,
   createArtifact,
@@ -248,7 +251,10 @@ describe('release actions', () => {
       },
       { type: appActions.uploadProgress.type, payload: { id: 'mock-uuid', progress: 100 } },
       { type: actions.selectedRelease.type, payload: 'filethings' },
-      { type: appActions.setSnackbar.type, payload: 'Upload successful' },
+      {
+        type: appActions.setSnackbar.type,
+        payload: { message: 'Upload successful', actions: [{ type: 'link', label: 'View release', state: { internal: true }, to: '/software/filethings' }] }
+      },
       { type: actions.receiveRelease.type, payload: defaultState.releases.byId.r1 },
       { type: actions.setReleaseListState.type, payload: { ...defaultState.releases.releasesList, releaseIds: retrievedReleaseIds, total: 5000 } },
       { type: appActions.cleanUpUpload.type, payload: 'mock-uuid' }
@@ -304,11 +310,11 @@ describe('release actions', () => {
         payload: { id: 'mock-uuid', upload: { cancelSource: expect.any(AbortController), name: defaultState.releases.byId.r1.name, size: 1234, progress: 0 } }
       },
       { type: appActions.uploadProgress.type, payload: { id: 'mock-uuid', progress: 100 } },
-      { type: appActions.setSnackbar.type, payload: 'Upload successful' },
       { type: getReleases.pending.type },
       { type: actions.receiveReleases.type, payload: defaultState.releases.byId },
       { type: actions.setReleaseListState.type, payload: { ...defaultState.releases.releasesList, releaseIds: retrievedReleaseIds, total: 5000 } },
       { type: getReleases.fulfilled.type },
+      { type: appActions.setSnackbar.type, payload: { message: 'Upload successful', actions: [{ type: 'link', label: 'View releases', to: '/software' }] } },
       { type: appActions.cleanUpUpload.type, payload: 'mock-uuid' },
       { type: uploadArtifact.fulfilled.type }
     ];
@@ -316,6 +322,21 @@ describe('release actions', () => {
     const storeActions = store.getActions();
     expect(storeActions.length).toEqual(expectedActions.length);
     expectedActions.forEach((action, index) => expect(storeActions[index]).toMatchObject(action));
+  });
+  it('should link to the release of an uploaded artifact', async () => {
+    const { name, artifacts } = defaultState.releases.byId.r1;
+    server.use(
+      http.post(
+        `${deploymentsApiUrl}/artifacts`,
+        () => new HttpResponse('', { status: 201, headers: { [headerNames.location]: `${deploymentsApiUrl}/artifacts/${artifacts[0].id}` } })
+      )
+    );
+    const store = mockStore({ ...defaultState });
+    await store.dispatch(uploadArtifact({ file: mockFile, meta: { description: 'new artifact to upload' } }));
+    expect(store.getActions()).toContainEqual({
+      type: appActions.setSnackbar.type,
+      payload: { message: 'Upload successful', actions: [{ type: 'link', label: 'View release', state: { internal: true }, to: `/software/${name}` }] }
+    });
   });
   it('should remove an artifact by name', async () => {
     const store = mockStore({ ...defaultState });
@@ -617,7 +638,13 @@ describe('manifest actions', () => {
         payload: { id: 'mock-uuid', upload: { cancelSource: expect.any(AbortController), name: 'test-manifest.mender', size: 1234, progress: 0 } }
       },
       { type: appActions.uploadProgress.type, payload: { id: 'mock-uuid', progress: 100 } },
-      { type: appActions.setSnackbar.type, payload: 'Upload successful' },
+      {
+        type: appActions.setSnackbar.type,
+        payload: {
+          message: 'Upload successful',
+          actions: [{ type: 'link', label: 'View manifest', state: { internal: true }, to: '/software?tab=manifests&id=m1000' }]
+        }
+      },
       { type: getManifests.pending.type },
       { type: appActions.cleanUpUpload.type, payload: 'mock-uuid' }
     ];
@@ -634,7 +661,13 @@ describe('manifest actions', () => {
         payload: { id: 'mock-uuid', upload: { cancelSource: expect.any(AbortController), name: 'manifest.yaml', size: 567, progress: 0 } }
       },
       { type: appActions.uploadProgress.type, payload: { id: 'mock-uuid', progress: 100 } },
-      { type: appActions.setSnackbar.type, payload: 'Upload successful' },
+      {
+        type: appActions.setSnackbar.type,
+        payload: {
+          message: 'Upload successful',
+          actions: [{ type: 'link', label: 'View manifest', state: { internal: true }, to: '/software?tab=manifests&id=m1000' }]
+        }
+      },
       { type: getManifests.pending.type },
       { type: appActions.cleanUpUpload.type, payload: 'mock-uuid' }
     ];
