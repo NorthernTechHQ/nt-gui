@@ -85,6 +85,7 @@ import {
   dispatchDelayed,
   extractErrorMessage,
   filtersFilter,
+  getIdFromLocation,
   mapDeviceAttributes,
   mapFiltersToTerms,
   mapTermsToFilters,
@@ -244,7 +245,7 @@ export const addDynamicGroup = createAppAsyncThunk(
             actions.addGroup({
               groupName,
               group: {
-                id: res.headers[headerNames.location].substring(res.headers[headerNames.location].lastIndexOf('/') + 1),
+                id: getIdFromLocation(res.headers[headerNames.location]),
                 filters: filterPredicates
               }
             })
