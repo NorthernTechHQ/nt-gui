@@ -576,8 +576,7 @@ const ssoConfigActions = {
   create: { success: 'stored', error: 'storing' },
   edit: { success: 'updated', error: 'updating' },
   read: { success: '', error: 'retrieving' },
-  remove: { success: 'removed', error: 'removing' },
-  readMultiple: { success: '', error: 'retrieving' }
+  remove: { success: 'removed', error: 'removing' }
 } as const;
 type SsoConfigActionKeys = keyof typeof ssoConfigActions;
 
@@ -631,11 +630,11 @@ export const getSsoConfigById = createAppAsyncThunk(`${sliceName}/getSsoConfigBy
 
 export const getSsoConfigs = createAppAsyncThunk(`${sliceName}/getSsoConfigs`, (_, { dispatch }) =>
   (Api.get<SSOConfig[]>(ssoIdpApiUrlv1) as Promise<AxiosResponse<SSOConfig[]>>)
-    .catch(err => dispatch(ssoConfigActionErrorHandler(err, 'readMultiple')))
+    .catch(err => dispatch(ssoConfigActionErrorHandler(err, 'read')))
     .then(({ data }) =>
       Promise.all(data.map((config: SSOConfig) => dispatch(getSsoConfigById(config)).unwrap()))
         .then((configs: SSOConfig[]) => dispatch(actions.receiveSsoConfigs(configs)))
-        .catch(err => commonErrorHandler(err, err, dispatch, ''))
+        .catch(err => dispatch(ssoConfigActionErrorHandler(err, 'read')))
     )
 );
 

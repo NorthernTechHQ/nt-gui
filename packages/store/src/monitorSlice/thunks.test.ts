@@ -86,6 +86,8 @@ describe('monitor actions', () => {
     ];
     const request = store.dispatch(getDeviceMonitorConfig(defaultState.devices.byId[defaultDeviceId].id));
     await expect(request).resolves.toBeTruthy();
+    const [, monitors] = await request.unwrap();
+    expect(monitors).toEqual([{ something: 'here' }]);
     await request.then(() => {
       const storeActions = store.getActions();
       expect(storeActions).toHaveLength(expectedActions.length);

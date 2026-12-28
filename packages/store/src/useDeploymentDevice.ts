@@ -28,14 +28,10 @@ export const useDeploymentDevice = (deploymentName: string) => {
   const hasDeviceInfo = !!devicesById[deploymentName];
 
   useEffect(() => {
-    if (isLoading.current) {
+    if (isLoading.current || hasDeviceInfo || !isUUID(deploymentName)) {
       return;
     }
     isLoading.current = true;
-    if (isUUID(deploymentName) && !hasDeviceInfo) {
-      dispatch(getDeviceById(deploymentName))
-        .unwrap()
-        .then(() => (isLoading.current = false));
-    }
+    dispatch(getDeviceById(deploymentName)).finally(() => (isLoading.current = false));
   }, [deploymentName, dispatch, hasDeviceInfo]);
 };
