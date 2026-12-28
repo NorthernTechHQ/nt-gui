@@ -27,11 +27,23 @@ const getYesterday = () => {
 
 export const defaultSnackbarAutoHideDuration = 6 * TIMEOUTS.oneSecond;
 
-export interface SnackbarContent extends Pick<SnackbarProps, 'action' | 'autoHideDuration' | 'message' | 'open'> {
-  // offers a copy button & makes the snackbar persistent: it stays until dismissed through its close button
-  // defaults to true for errors
-  copyable?: boolean;
-  // errors are rendered with dedicated styling
+export interface SnackbarCopyAction {
+  label?: string;
+  text?: string;
+  type: 'copy';
+}
+
+export interface SnackbarLinkAction {
+  label: string;
+  state?: Record<string, unknown>;
+  to: string;
+  type: 'link';
+}
+
+export type SnackbarAction = SnackbarCopyAction | SnackbarLinkAction;
+
+export interface SnackbarContent extends Pick<SnackbarProps, 'autoHideDuration' | 'message' | 'open'> {
+  actions?: SnackbarAction[];
   severity?: AlertColor;
 }
 
@@ -85,9 +97,8 @@ export const initialState: AppSliceType = {
   demoArtifactLink: 'https://dgsbl4vditpls.cloudfront.net/mender-demo-artifact.mender',
   hostAddress: null,
   snackbar: {
-    action: undefined,
+    actions: [],
     autoHideDuration: undefined,
-    copyable: false,
     message: '',
     open: false,
     severity: undefined
@@ -146,13 +157,13 @@ export const appSlice = createSlice({
         };
         return;
       }
-      const { message, autoHideDuration = defaultSnackbarAutoHideDuration, action, severity } = payload;
-      const { copyable = severity === 'error' } = payload;
+      const { message, severity } = payload;
+      const { actions = severity === 'error' ? [{ type: 'copy' }] : [] } = payload;
+      const { autoHideDuration = actions.length ? null : defaultSnackbarAutoHideDuration } = payload;
       state.snackbar = {
         message,
         autoHideDuration,
-        action,
-        copyable,
+        actions,
         severity,
         open: !!message
       };

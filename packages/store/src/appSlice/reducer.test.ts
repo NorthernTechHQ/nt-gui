@@ -19,19 +19,19 @@ const snackbarMessage = 'Run the tests';
 describe('app reducer', () => {
   it('should handle SET_SNACKBAR', async () => {
     expect(reducer(initialState, { type: actions.setSnackbar.type, payload: { open: true, message: snackbarMessage } }).snackbar).toEqual({
-      action: undefined,
+      actions: [],
       autoHideDuration: 6000,
-      copyable: false,
       message: snackbarMessage,
-      open: true
+      open: true,
+      severity: undefined
     });
   });
-  it('should make error snackbars copyable unless specified otherwise', async () => {
+  it('should allow copying error snackbars unless specified otherwise', async () => {
     const setSnackbar = payload => reducer(initialState, { type: actions.setSnackbar.type, payload }).snackbar;
-    expect(setSnackbar({ message: snackbarMessage, severity: 'error' })).toMatchObject({ copyable: true, open: true, severity: 'error' });
-    expect(setSnackbar({ message: snackbarMessage, severity: 'error', copyable: false })).toMatchObject({ copyable: false, severity: 'error' });
-    expect(setSnackbar({ message: snackbarMessage, copyable: true })).toMatchObject({ copyable: true, severity: undefined });
-    expect(setSnackbar(snackbarMessage)).toMatchObject({ copyable: false, message: snackbarMessage, open: true });
+    expect(setSnackbar({ message: snackbarMessage, severity: 'error' })).toMatchObject({ actions: [{ type: 'copy' }], open: true, severity: 'error' });
+    expect(setSnackbar({ message: snackbarMessage, severity: 'error', actions: [] })).toMatchObject({ actions: [], severity: 'error' });
+    expect(setSnackbar({ message: snackbarMessage, actions: [{ type: 'copy' }] })).toMatchObject({ actions: [{ type: 'copy' }], severity: undefined });
+    expect(setSnackbar(snackbarMessage)).toMatchObject({ actions: [], message: snackbarMessage, open: true });
   });
   it('should hide snackbars automatically unless specified otherwise', async () => {
     const setSnackbar = payload => reducer(initialState, { type: actions.setSnackbar.type, payload }).snackbar;
@@ -39,5 +39,10 @@ describe('app reducer', () => {
     expect(setSnackbar({ message: snackbarMessage }).autoHideDuration).toBe(6000);
     expect(setSnackbar({ message: snackbarMessage, autoHideDuration: 1000 }).autoHideDuration).toBe(1000);
     expect(setSnackbar({ message: snackbarMessage, autoHideDuration: null }).autoHideDuration).toBeNull();
+  });
+  it('should keep snackbars with actions until dismissed', async () => {
+    const setSnackbar = payload => reducer(initialState, actions.setSnackbar(payload)).snackbar;
+    expect(setSnackbar({ message: snackbarMessage, actions: [{ type: 'link', label: 'View', to: '/' }] })).toMatchObject({ autoHideDuration: null });
+    expect(setSnackbar({ message: snackbarMessage, severity: 'error' })).toMatchObject({ autoHideDuration: null });
   });
 });
