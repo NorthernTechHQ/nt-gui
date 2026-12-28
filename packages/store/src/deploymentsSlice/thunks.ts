@@ -46,7 +46,7 @@ import type { SortOptions } from '../constants';
 import { getDevicesById, getGlobalSettings, getIdAttribute, getOrganization, getUserCapabilities } from '../selectors';
 import { commonErrorFallback, commonErrorHandler, createAppAsyncThunk } from '../store';
 import { getDeviceAuth, getDeviceById, saveGlobalSettings } from '../thunks';
-import { mapTermsToFilters, stripUndefined } from '../utils';
+import { getIdFromLocation, mapTermsToFilters, stripUndefined } from '../utils';
 import { DEPLOYMENT_ROUTES, DEPLOYMENT_STATES, DEPLOYMENT_TYPES, deploymentPrototype } from './constants';
 import { getDeploymentsById, getDeploymentsByStatus as getDeploymentsByStatusSelector } from './selectors';
 
@@ -211,8 +211,7 @@ export const createDeployment = createAppAsyncThunk(
     return request
       .catch(err => commonErrorHandler(err, 'Error creating deployment.', dispatch))
       .then(data => {
-        const lastslashindex = data.headers.location.lastIndexOf('/');
-        const deploymentId = data.headers.location.substring(lastslashindex + 1);
+        const deploymentId = getIdFromLocation(data.headers[headerNames.location]);
         const deployment = {
           ...newDeployment,
           id: deploymentId,
