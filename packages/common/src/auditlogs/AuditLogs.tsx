@@ -204,10 +204,10 @@ export const AuditLogs = () => {
     setCsvLoading(true);
     dispatch(getAuditLogsCsvLink())
       .unwrap()
-      .then(address => {
-        createDownload(encodeURI(address), `Mender-AuditLog-${dayjs(startDate).format('YYYY-MM-DD')}-${dayjs(endDate).format('YYYY-MM-DD')}.csv`, token);
-        setCsvLoading(false);
-      });
+      .then(address =>
+        createDownload(encodeURI(address), `Mender-AuditLog-${dayjs(startDate).format('YYYY-MM-DD')}-${dayjs(endDate).format('YYYY-MM-DD')}.csv`, token)
+      )
+      .finally(() => setCsvLoading(false));
   };
 
   const onChangeSorting = () => {
