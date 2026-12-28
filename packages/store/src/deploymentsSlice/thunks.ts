@@ -40,6 +40,7 @@ import type {
 import { actions, sliceName } from '.';
 import storeActions from '../actions';
 import GeneralApi from '../api/general-api';
+import type { SnackbarAction } from '../appSlice';
 import { DEVICE_LIST_DEFAULTS, SORTING_OPTIONS, apiRoot, deploymentsApiUrl, deploymentsApiUrlV2, headerNames } from '../constants';
 import type { SortOptions } from '../constants';
 import { getDevicesById, getGlobalSettings, getIdAttribute, getOrganization, getUserCapabilities } from '../selectors';
@@ -54,6 +55,13 @@ const { receivedDevice, setSnackbar } = storeActions;
 
 // default per page until pagination and counting integrated
 const { page: defaultPage, perPage: defaultPerPage } = DEVICE_LIST_DEFAULTS;
+
+const getDeploymentLink = (id: string, route: string): SnackbarAction => ({
+  type: 'link',
+  label: 'View deployment',
+  state: { internal: true },
+  to: `${route}?open=true&id=${id}`
+});
 
 export const deriveDeploymentGroup = ({ filter, group, groups = [], name }: Deployment) =>
   group || (groups.length === 1 && !isUUID(name)) ? groups[0] : filter?.name;
@@ -214,7 +222,9 @@ export const createDeployment = createAppAsyncThunk(
         const tasks: Promise<unknown>[] = [
           Promise.resolve(dispatch(actions.createdDeployment(deployment))),
           dispatch(getSingleDeployment(deploymentId)),
-          Promise.resolve(dispatch(setSnackbar('Deployment created successfully')))
+          Promise.resolve(
+            dispatch(setSnackbar({ message: 'Deployment created successfully', actions: [getDeploymentLink(deploymentId, DEPLOYMENT_ROUTES.active.route)] }))
+          )
         ];
         // track in GA
         trackDeploymentCreation(totalDeploymentCount, hasDeployments, trial_expiration);
@@ -373,7 +383,9 @@ export const abortDeployment = createAppAsyncThunk(`${sliceName}/abortDeployment
         dispatch(actions.receivedDeployments(deployments)),
         dispatch(actions.receivedDeploymentsForStatus({ deploymentIds, status, total })),
         dispatch(actions.removedDeployment(deploymentId)),
-        dispatch(setSnackbar('The deployment was successfully aborted'))
+        dispatch(
+          setSnackbar({ message: 'The deployment was successfully aborted', actions: [getDeploymentLink(deploymentId, DEPLOYMENT_ROUTES.finished.route)] })
+        )
       ]);
     })
     .catch(err => commonErrorHandler(err, 'There was an error while aborting the deployment:', dispatch))

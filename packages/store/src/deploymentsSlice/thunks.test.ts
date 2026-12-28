@@ -99,7 +99,10 @@ const defaultResponseActions = {
       logContent: 'test'
     }
   },
-  snackbar: { type: appActions.setSnackbar.type, payload: 'Deployment created successfully' },
+  snackbar: {
+    type: appActions.setSnackbar.type,
+    payload: { message: 'Deployment created successfully', actions: [{ type: 'link', to: expect.stringMatching(/^\/deployments\/active\?open=true&id=.+/) }] }
+  },
   receive: { type: actions.receivedDeployment.type, payload: createdDeployment },
   receiveMultiple: { type: actions.receivedDeployments.type, payload: {} },
   receiveInprogress: { type: actions.receivedDeploymentsForStatus.type, payload: { deploymentIds: [], status: 'inprogress', total: 0 } },
@@ -136,7 +139,13 @@ describe('deployment actions', () => {
       defaultResponseActions.receiveMultiple,
       defaultResponseActions.receiveInprogress,
       defaultResponseActions.remove,
-      { ...defaultResponseActions.snackbar, payload: 'The deployment was successfully aborted' },
+      {
+        ...defaultResponseActions.snackbar,
+        payload: {
+          message: 'The deployment was successfully aborted',
+          actions: [{ type: 'link', to: `/deployments/finished?open=true&id=${defaultState.deployments.byId.d3.id}` }]
+        }
+      },
       { type: abortDeployment.fulfilled.type }
     ];
     return store

@@ -36,6 +36,7 @@ import type { Artifact, Manifest, ManifestsList, Release, ReleaseSliceType, Rele
 import { actions, sliceName } from '.';
 import storeActions from '../actions';
 import GeneralApi from '../api/general-api';
+import type { SnackbarLinkAction } from '../appSlice';
 import {
   DEVICE_LIST_DEFAULTS,
   SORTING_OPTIONS,
@@ -47,11 +48,11 @@ import {
   softwareIndicator
 } from '../constants';
 import type { SortOptions } from '../constants';
-import { formatReleases } from '../locationutils';
+import { formatReleases, generateReleasesPath } from '../locationutils';
 import type { AppDispatch } from '../store';
 import { commonErrorFallback, commonErrorHandler, createAppAsyncThunk } from '../store';
 import type { ErrorWithResponse } from '../utils';
-import { convertDeviceListStateToFilters, dispatchDelayed, progress } from '../utils';
+import { convertDeviceListStateToFilters, dispatchDelayed, getIdFromLocation, progress } from '../utils';
 import { ARTIFACT_GENERATION_TYPE } from './constants';
 import { getManifestsById, getManifestsListState, getReleasesById, getSoftwareListState } from './selectors';
 
@@ -169,6 +170,20 @@ export const getArtifactUrl = createAppAsyncThunk(`${sliceName}/getArtifactUrl`,
   return response.data.uri;
 });
 
+const linkActionBase: Pick<SnackbarLinkAction, 'state' | 'type'> = { state: { internal: true }, type: 'link' };
+const getReleaseLink = (selectedRelease?: string): SnackbarLinkAction => ({
+  ...linkActionBase,
+  label: selectedRelease ? 'View release' : 'View releases',
+  to: generateReleasesPath({ pageState: { selectedRelease } })
+});
+
+// the location refers to the manifest by name & the name in there is encoded already
+const getManifestLink = (location: string): SnackbarLinkAction => ({
+  ...linkActionBase,
+  label: 'View manifest',
+  to: `${generateReleasesPath({ pageState: {} })}?${formatReleases({ pageState: { tab: 'manifests', id: getIdFromLocation(location) } })}`
+});
+
 const pollLocation = async (location, attempt = 1, maxAttempts = 10, delay = TIMEOUTS.oneSecond) => {
   try {
     await GeneralApi.get(location);
@@ -228,7 +243,13 @@ export const createArtifact = createAppAsyncThunk(`${sliceName}/createArtifact`,
       const location = generateLocation.replace('/generate', '');
       return pollLocation(location);
     })
-    .then(() => Promise.all([dispatch(getReleases()), dispatch(selectRelease(meta.name!)), dispatch(setSnackbar('Upload successful'))]))
+    .then(() =>
+      Promise.all([
+        dispatch(getReleases()),
+        dispatch(selectRelease(meta.name!)),
+        dispatch(setSnackbar({ message: 'Upload successful', actions: [getReleaseLink(meta.name)] }))
+      ])
+    )
     .catch(err => {
       if (isCancel(err)) {
         return dispatch(setSnackbar('The artifact generation has been cancelled'));
@@ -238,7 +259,7 @@ export const createArtifact = createAppAsyncThunk(`${sliceName}/createArtifact`,
     .finally(() => dispatch(cleanUpUpload(uploadId)));
 });
 
-export const uploadArtifact = createAppAsyncThunk(`${sliceName}/uploadArtifact`, ({ file, meta }: ArtifactPayload, { dispatch }) => {
+export const uploadArtifact = createAppAsyncThunk(`${sliceName}/uploadArtifact`, ({ file, meta }: ArtifactPayload, { dispatch, getState }) => {
   const formData = new FormData();
   formData.append('size', file.size.toString());
   formData.append('description', meta.description);
@@ -250,12 +271,14 @@ export const uploadArtifact = createAppAsyncThunk(`${sliceName}/uploadArtifact`,
     dispatch(initUpload({ id: uploadId, upload: { name: file.name, size: file.size, progress: 0, cancelSource } })),
     GeneralApi.upload(`${deploymentsApiUrl}/artifacts`, formData, e => dispatch(uploadProgress({ id: uploadId, progress: progress(e) })), cancelSource.signal)
   ])
-    .then(() => {
-      const tasks: Promise<ReturnType<AppDispatch> | unknown>[] = [Promise.resolve(dispatch(setSnackbar('Upload successful'))), dispatch(getReleases())];
+    .then(async tasks => {
+      const { headers } = tasks[tasks.length - 1] as AxiosResponse;
+      await dispatch(getReleases());
+      const { release } = findArtifactIndexInRelease(getReleasesById(getState()), getIdFromLocation(headers[headerNames.location]));
+      dispatch(setSnackbar({ message: 'Upload successful', actions: [getReleaseLink(meta.name ?? release?.name)] }));
       if (meta.name) {
-        tasks.push(dispatch(selectRelease(meta.name)));
+        await dispatch(selectRelease(meta.name));
       }
-      return Promise.all(tasks);
     })
     .catch(err => {
       if (isCancel(err)) {
@@ -598,7 +621,7 @@ export const uploadManifest = createAppAsyncThunk(
       const location = headers[headerNames.location] as string;
       await pollLocation(location);
       await dispatch(getManifests()).unwrap();
-      dispatch(setSnackbar('Upload successful'));
+      dispatch(setSnackbar({ message: 'Upload successful', actions: [getManifestLink(location)] }));
     } catch (err) {
       if (isCancel(err)) {
         return dispatch(setSnackbar('The upload has been cancelled'));
@@ -627,7 +650,7 @@ export const generateManifest = createAppAsyncThunk(`${sliceName}/generateManife
     const location = headers[headerNames.location] as string;
     await pollLocation(location);
     await dispatch(getManifests()).unwrap();
-    dispatch(setSnackbar('Upload successful'));
+    dispatch(setSnackbar({ message: 'Upload successful', actions: [getManifestLink(location)] }));
   } catch (err) {
     if (isCancel(err)) {
       return dispatch(setSnackbar('The manifest generation has been cancelled'));
