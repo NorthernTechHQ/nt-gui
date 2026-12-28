@@ -38,7 +38,7 @@ export const ErrorMessage = meta.story({
       open: true,
       message: 'There was an error retrieving the device list. Request failed with status code 400 [Request ID: 1a2b3c4d]',
       severity: 'error',
-      copyable: true
+      actions: [{ type: 'copy' }]
     },
     setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
   }
@@ -50,7 +50,19 @@ export const Copyable = meta.story({
     snackbar: {
       open: true,
       message: 'This snackbar offers a copy button and stays until it is dismissed.',
-      copyable: true
+      actions: [{ type: 'copy' }]
+    },
+    setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
+  }
+});
+
+export const WithLinkAction = meta.story({
+  name: 'With a link action',
+  args: {
+    snackbar: {
+      open: true,
+      message: 'Deployment created successfully',
+      actions: [{ type: 'link', label: 'View deployment', to: '/deployments/active' }]
     },
     setSnackbar: (message: string) => alert(`Snackbar closed/updated: ${message}`)
   }

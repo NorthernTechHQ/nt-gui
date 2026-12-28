@@ -41,21 +41,7 @@ describe('SharedSnackbar Component', () => {
     expect(copyCheck).not.toHaveBeenCalled();
   });
 
-  it('leaves the snackbar untouched when a custom action is clicked', async () => {
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
-    const actionCheck = vi.fn();
-    const copyCheck = vi.fn(yes);
-    const onViewClick = vi.fn();
-    document.execCommand = copyCheck;
-
-    render(<SharedSnackbar snackbar={{ open: true, message: 'test', action: <button onClick={onViewClick}>View</button> }} setSnackbar={actionCheck} />);
-    await user.click(screen.getByRole('button', { name: 'View' }));
-    expect(onViewClick).toHaveBeenCalled();
-    expect(actionCheck).not.toHaveBeenCalled();
-    expect(copyCheck).not.toHaveBeenCalled();
-  });
-
-  it('keeps copyable snackbars open until they are closed explicitly', async () => {
+  it('keeps snackbars with actions open until they are closed explicitly', async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const actionCheck = vi.fn();
     const copyCheck = vi.fn(yes);
@@ -64,7 +50,7 @@ describe('SharedSnackbar Component', () => {
     const { baseElement } = render(
       <>
         <button>outside</button>
-        <SharedSnackbar snackbar={{ open: true, message: 'test', copyable: true, autoHideDuration: 1000 }} setSnackbar={actionCheck} />
+        <SharedSnackbar snackbar={{ open: true, message: 'test', actions: [{ type: 'copy' }], autoHideDuration: 1000 }} setSnackbar={actionCheck} />
       </>
     );
     expect(baseElement.firstChild!.lastChild).toMatchSnapshot();
@@ -83,31 +69,39 @@ describe('SharedSnackbar Component', () => {
     expect(actionCheck).toHaveBeenCalledWith('');
   });
 
-  it('renders custom actions next to the copy button', async () => {
+  it('supports combining actions', async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const actionCheck = vi.fn();
-    const onViewClick = vi.fn();
-
+    const copyCheck = vi.fn(yes);
+    document.execCommand = copyCheck;
     render(
       <SharedSnackbar
-        snackbar={{ open: true, message: 'test', copyable: true, action: <button onClick={onViewClick}>View</button> }}
+        snackbar={{
+          open: true,
+          message: 'test',
+          actions: [{ type: 'link', label: 'View', to: '/' }, { type: 'copy', label: 'Copy ID', text: 'some-id' }, { type: 'copy' }]
+        }}
         setSnackbar={actionCheck}
       />
     );
-    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'View' }));
-    expect(onViewClick).toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Copy ID' }));
+    expect(copyCheck).toHaveBeenCalledTimes(1);
     expect(actionCheck).not.toHaveBeenCalled();
+    // only the used action confirms the copying
+    expect(screen.getByRole('button', { name: 'Copied!' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: 'View' }));
+    expect(actionCheck).toHaveBeenCalledWith('');
   });
 
-  it('renders copyable errors as alerts with a copy button and a close button', async () => {
+  it('renders errors as alerts with a copy button and a close button', async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const actionCheck = vi.fn();
     const copyCheck = vi.fn(yes);
     document.execCommand = copyCheck;
 
     const { baseElement } = render(
-      <SharedSnackbar snackbar={{ open: true, message: 'Error code 400', severity: 'error', copyable: true }} setSnackbar={actionCheck} />
+      <SharedSnackbar snackbar={{ open: true, message: 'Error code 400', severity: 'error', actions: [{ type: 'copy' }] }} setSnackbar={actionCheck} />
     );
     expect(baseElement.firstChild!.firstChild).toMatchSnapshot();
     expect(screen.getByRole('alert')).toHaveTextContent('Error code 400');
@@ -124,16 +118,32 @@ describe('SharedSnackbar Component', () => {
     expect(actionCheck).toHaveBeenCalledWith('');
   });
 
-  it('passes custom actions on to alerts', async () => {
-    render(<SharedSnackbar snackbar={{ open: true, message: 'test', severity: 'success', action: <button>View</button> }} setSnackbar={vi.fn()} />);
-    expect(screen.getByRole('alert')).toHaveTextContent('test');
-    expect(screen.getByRole('button', { name: 'View' })).toBeInTheDocument();
+  it('offers links & stays open until they are used', async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const actionCheck = vi.fn();
+    render(
+      <>
+        <button>outside</button>
+        <SharedSnackbar
+          snackbar={{ open: true, message: 'test', autoHideDuration: 1000, actions: [{ type: 'link', label: 'View', to: '/deployments/active?id=1' }] }}
+          setSnackbar={actionCheck}
+        />
+      </>
+    );
+    await act(async () => vi.advanceTimersByTime(5000));
+    await user.click(screen.getByRole('button', { name: 'outside' }));
+    expect(actionCheck).not.toHaveBeenCalled();
     expect(screen.queryByRole('button', { name: 'Copy' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /close/i })).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: 'View' });
+    expect(link).toHaveAttribute('href', '/deployments/active?id=1');
+    await user.click(link);
+    expect(actionCheck).toHaveBeenCalledWith('');
   });
 
   it('keeps its look while closing', async () => {
     const { rerender } = render(
-      <SharedSnackbar snackbar={{ open: true, message: 'Error code 400', severity: 'error', copyable: true }} setSnackbar={vi.fn()} />
+      <SharedSnackbar snackbar={{ open: true, message: 'Error code 400', severity: 'error', actions: [{ type: 'copy' }] }} setSnackbar={vi.fn()} />
     );
     // closing resets the app level snackbar state to its defaults
     rerender(<SharedSnackbar snackbar={{ open: false, message: '' }} setSnackbar={vi.fn()} />);

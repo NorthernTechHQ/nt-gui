@@ -11,25 +11,27 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { SyntheticEvent } from 'react';
+import type { ComponentType, SyntheticEvent } from 'react';
 import { memo, useState } from 'react';
+import { Link as RouterLink } from 'react-router';
 
 import { Close as CloseIcon } from '@mui/icons-material';
 import type { AlertColor, SnackbarCloseReason, SnackbarProps } from '@mui/material';
 import { Alert, Button, IconButton, Snackbar } from '@mui/material';
 import { makeStyles } from 'tss-react/mui';
 
+import type { SnackbarAction, SnackbarCopyAction, SnackbarLinkAction } from '@northern.tech/store/appSlice';
 import copy from 'copy-to-clipboard';
 
 const useStyles = makeStyles()(theme => ({
   alert: { alignItems: 'center', boxShadow: theme.shadows[6], width: '100%' },
-  copyButton: { color: theme.palette.info.light },
+  actionButton: { color: theme.palette.info.light },
   copied: { color: theme.palette.success.light },
   snackbar: { maxWidth: 900, height: 'auto', lineHeight: '28px', padding: 24, whiteSpace: 'pre-line' }
 }));
 
-export interface SharedSnackbarContent extends Omit<SnackbarProps, 'message' | 'onClose'> {
-  copyable?: boolean;
+export interface SharedSnackbarContent extends Omit<SnackbarProps, 'action' | 'message' | 'onClose'> {
+  actions?: SnackbarAction[];
   message?: string;
   // this mirrors the app level snackbar state, where onClose only signals that clickaway dismissals should be ignored
   onClose?: boolean;
@@ -41,66 +43,110 @@ export interface SharedSnackbarProps {
   snackbar: SharedSnackbarContent;
 }
 
+interface SnackbarActionProps<T extends SnackbarAction = SnackbarAction> {
+  action: T;
+  hasSeverity: boolean;
+  message: string;
+  onDismiss: () => void;
+}
+
+const CopyAction = ({ action, hasSeverity, message }: Omit<SnackbarActionProps<SnackbarCopyAction>, 'onDismiss'>) => {
+  const { label = 'Copy', text = message } = action;
+  const [copiedText, setCopiedText] = useState<string | undefined>();
+  const { classes } = useStyles();
+  const isCopied = copiedText === text;
+
+  const onClick = () => {
+    copy(text);
+    setCopiedText(text);
+  };
+
+  return (
+    <Button className={hasSeverity ? undefined : isCopied ? classes.copied : classes.actionButton} color="inherit" onClick={onClick} size="small">
+      {isCopied ? 'Copied!' : label}
+    </Button>
+  );
+};
+
+const LinkAction = ({ action, hasSeverity, onDismiss }: Omit<SnackbarActionProps<SnackbarLinkAction>, 'message'>) => {
+  const { label, state, to } = action;
+  const { classes } = useStyles();
+  return (
+    <Button
+      className={hasSeverity ? undefined : classes.actionButton}
+      color="inherit"
+      component={RouterLink}
+      onClick={onDismiss}
+      size="small"
+      state={state}
+      to={to}
+    >
+      {label}
+    </Button>
+  );
+};
+
+const actionComponents: Record<SnackbarAction['type'], ComponentType<any>> = {
+  copy: CopyAction,
+  link: LinkAction
+};
+
+type SnackbarActionsProps = Omit<SnackbarActionProps, 'action'> & { actions: SnackbarAction[] };
+
+const SnackbarActions = ({ actions, onDismiss, ...remainder }: SnackbarActionsProps) => (
+  <>
+    {actions.map((action, index) => {
+      const Action = actionComponents[action.type];
+      return <Action key={`${action.type}-${index}`} action={action} onDismiss={onDismiss} {...remainder} />;
+    })}
+    <IconButton aria-label="close" color="inherit" size="small" onClick={onDismiss}>
+      <CloseIcon fontSize="small" />
+    </IconButton>
+  </>
+);
+
 const anchorOrigin = { vertical: 'bottom', horizontal: 'center' } as const;
 
 export const SharedSnackbar = ({ setSnackbar, snackbar }: SharedSnackbarProps) => {
-  const [copiedMessage, setCopiedMessage] = useState<string | undefined>();
   const [shownSnackbar, setShownSnackbar] = useState(snackbar);
   if (snackbar.open && snackbar !== shownSnackbar) {
     setShownSnackbar(snackbar);
   }
   const content = snackbar.open ? snackbar : { ...shownSnackbar, open: false };
-  const { action, autoHideDuration, copyable = false, message = '', onClose = false, severity, ...snackProps } = content;
+  const { actions = [], autoHideDuration, message = '', onClose = false, severity, ...snackProps } = content;
   const { classes } = useStyles();
-
-  const onCopyClick = () => {
-    copy(message);
-    setCopiedMessage(message);
-  };
+  const isPersistent = !!actions.length;
 
   const onDismiss = () => setSnackbar('');
 
   const onCloseSnackbar = (_: Event | SyntheticEvent<unknown>, reason: SnackbarCloseReason) => {
-    if ((copyable || onClose) && reason === 'clickaway') {
+    if ((isPersistent || onClose) && reason === 'clickaway') {
       return;
     }
     onDismiss();
   };
 
-  const isCopied = copiedMessage === message;
-  const actions = copyable ? (
-    <>
-      {action}
-      <Button className={severity ? undefined : isCopied ? classes.copied : classes.copyButton} color="inherit" size="small" onClick={onCopyClick}>
-        {isCopied ? 'Copied!' : 'Copy'}
-      </Button>
-      <IconButton aria-label="close" color="inherit" size="small" onClick={onDismiss}>
-        <CloseIcon fontSize="small" />
-      </IconButton>
-    </>
-  ) : (
-    action
-  );
+  const action = isPersistent ? <SnackbarActions actions={actions} hasSeverity={!!severity} message={message} onDismiss={onDismiss} /> : undefined;
 
   const commonProps = {
     ...snackProps,
     anchorOrigin,
     className: classes.snackbar,
-    autoHideDuration: copyable ? undefined : autoHideDuration,
+    autoHideDuration: isPersistent ? undefined : autoHideDuration,
     onClose: onCloseSnackbar
   };
 
   if (severity && !snackProps.children) {
     return (
       <Snackbar {...commonProps}>
-        <Alert className={classes.alert} severity={severity} action={actions}>
+        <Alert className={classes.alert} severity={severity} action={action}>
           {message}
         </Alert>
       </Snackbar>
     );
   }
 
-  return <Snackbar {...commonProps} action={actions} message={message} />;
+  return <Snackbar {...commonProps} action={action} message={message} />;
 };
 
 const areEqual = (prevProps: SharedSnackbarProps, nextProps: SharedSnackbarProps) => {
