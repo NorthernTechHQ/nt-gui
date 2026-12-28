@@ -25,6 +25,11 @@ export const baseConfig = defineConfig(
       globals: { ...globals.browser },
       parser: ts.parser,
       parserOptions: {
+        // get type information from TypeScript 7 (`@typescript/native`), typescript-eslint still needs TypeScript 6 next to it
+        // see https://typescript-eslint.io/packages/parser#experimental-native-backends
+        projectService: {
+          EXPERIMENTAL_backend: 'tsgo'
+        },
         tsconfigRootDir: resolve(process.cwd())
       }
     },
@@ -45,6 +50,15 @@ export const baseConfig = defineConfig(
       '@typescript-eslint/member-ordering': ['error', { default: { order: 'alphabetically-case-insensitive' } }],
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }]
+    }
+  },
+  {
+    // tsconfig wildcards never match dotfiles, so the project service can't find them
+    files: ['**/.*.{js,mjs,cjs,ts}'],
+    languageOptions: {
+      parserOptions: {
+        projectService: false
+      }
     }
   }
 );
