@@ -67,7 +67,7 @@ export const monitorSlice = createSlice({
     },
     receiveDeviceAlerts: (state, action: PayloadAction<{ alerts: SanitizedAlert[]; deviceId: string }>) => {
       const { deviceId, alerts } = action.payload;
-      state.alerts.byDeviceId[deviceId] = { alerts };
+      state.alerts.byDeviceId[deviceId] = { ...state.alerts.byDeviceId[deviceId], alerts };
     },
     receiveLatestDeviceAlerts: (state, action: PayloadAction<{ alerts: SanitizedAlert[]; deviceId: string }>) => {
       const { deviceId, alerts } = action.payload;
