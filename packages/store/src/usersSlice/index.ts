@@ -15,8 +15,10 @@ import type { User as BackendUser, DeploymentPhase, PersonalAccessToken, TenantI
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 
-import type { FilterOperator, PermissionSet, Role } from '../constants';
+import type { PermissionSet, Role } from '../constants';
 import { defaultPermissionSets, rolesById } from '../constants';
+import type { DeviceFilter } from '../devicesSlice';
+import type { OnboardingSliceType } from '../onboardingSlice';
 import type { ReadState } from './constants';
 import { READ_STATES } from './constants';
 
@@ -34,19 +36,14 @@ export type CustomColumn = {
   size: number;
 };
 
-type FilterOption = {
-  key: string;
-  operator: FilterOperator;
-  scope: string;
-  value: string;
-};
 export type GlobalSettings = {
   [x: string]: any;
   id_attribute?: {
     attribute: string;
     scope: string;
   };
-  previousFilters: FilterOption[];
+  offlineThreshold?: { interval: number; intervalUnit: string };
+  previousFilters: DeviceFilter[];
   previousPhases: DeploymentPhase[][];
   retries: number;
 };
@@ -63,18 +60,9 @@ export type UserSettings = {
   feedbackCollectedAt?: string;
   firstLoginTimestamp: null | string;
   mode?: 'light' | 'dark';
-  onboarding: Partial<{
-    address: string;
-    approach: 'physical' | 'virtual' | 'mcu' | null;
-    complete: boolean;
-    demoArtifactPort: number;
-    deviceType: string[] | string | null;
-    progress: string | null;
-    showTips: null | boolean;
-    showTipsDialog: boolean;
-  }>;
+  onboarding: Partial<OnboardingSliceType>;
   securityAlertDismissedTimestamp: null | string;
-  tooltips?: object;
+  tooltips?: Record<string, { readState: ReadState }>;
   trackingConsentGiven?: boolean;
 };
 

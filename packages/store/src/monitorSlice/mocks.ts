@@ -29,7 +29,7 @@ export const mockState = {
             id: '31346239-3839-6262-2d63-3365622d3437',
             name: 'SSH Daemon is not running',
             device_id: defaultDeviceId,
-            level: 'CRITICAL',
+            level: 'CRITICAL' as const,
             subject: {
               name: 'sshd',
               type: 'systemd',

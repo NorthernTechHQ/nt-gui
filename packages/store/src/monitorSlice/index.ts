@@ -31,7 +31,7 @@ export type MonitorSliceType = {
       perPage: number;
       total: number;
     };
-    byDeviceId: { alerts?: Record<string, SanitizedAlert>; latest?: Record<string, SanitizedAlert> };
+    byDeviceId: Record<string, { alerts?: SanitizedAlert[]; latest?: SanitizedAlert[] }>;
   };
   issueCounts: { byType: IssueCounts };
   settings: {
