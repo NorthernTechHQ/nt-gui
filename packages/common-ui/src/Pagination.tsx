@@ -91,6 +91,7 @@ export interface PaginationProps {
   rowsPerPage: number;
   rowsPerPageOptions?: number[];
   showCountInfo?: boolean;
+  slotProps?: TablePaginationProps['slotProps'];
 }
 
 const Pagination = (props: PaginationProps) => {
@@ -102,6 +103,7 @@ const Pagination = (props: PaginationProps) => {
     page = 0,
     rowsPerPageOptions = defaultRowsPerPageOptions,
     showCountInfo,
+    slotProps,
     ...remainingProps
   } = props;
   // this is required due to the MUI tablepagination being 0-indexed, whereas we work with 1-indexed apis
@@ -113,7 +115,7 @@ const Pagination = (props: PaginationProps) => {
       classes={{ spacer: 'flexbox no-basis', ...classes }}
       component="div"
       labelDisplayedRows={() => ''}
-      slotProps={{ select: { name: 'pagination', size: 'medium' } }}
+      slotProps={{ select: { name: 'pagination', size: 'medium' }, ...slotProps }}
       rowsPerPageOptions={rowsPerPageOptions}
       onRowsPerPageChange={e => onChangeRowsPerPage(Number(e.target.value))}
       page={propsPage}
