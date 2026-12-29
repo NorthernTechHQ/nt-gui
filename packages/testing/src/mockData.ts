@@ -19,6 +19,7 @@ import {
   emptyUiPermissions,
   maxSessionAge,
   rolesById,
+  rolesByName,
   scopedPermissionAreas,
   uiPermissionsById
 } from '@northern.tech/utils/constants';
@@ -167,7 +168,10 @@ export const adminUserCapabilities = {
   canReadUsers: true,
   canTroubleshoot: true,
   canUploadReleases: true,
-  canWriteDevices: true
+  canWriteDevices: true,
+  groupsPermissions: rolesById[rolesByName.admin].uiPermissions.groups,
+  releasesPermissions: rolesById[rolesByName.admin].uiPermissions.releases,
+  SPTenant: false
 };
 
 export const userId = 'a30a780b-b843-5344-80e3-0fd95a4f6fc3';
