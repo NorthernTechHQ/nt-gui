@@ -16,3 +16,5 @@ import type { MonitorSliceType } from '.';
 export type MonitorState = { monitor: MonitorSliceType };
 
 export const getIssueCountsByType = (state: MonitorState) => state.monitor.issueCounts.byType;
+export const getAlertListState = (state: MonitorState) => state.monitor.alerts.alertList;
+export const getAlertsByDeviceId = (state: MonitorState, deviceId: string) => state.monitor.alerts.byDeviceId[deviceId];
