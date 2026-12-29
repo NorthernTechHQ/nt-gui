@@ -513,7 +513,9 @@ export const getDeviceInfo = createAppAsyncThunk(`${sliceName}/getDeviceInfo`, (
 export const getAllDeviceCounts = createAppAsyncThunk(`${sliceName}/getAllDeviceCounts`, (_, { dispatch }) =>
   GeneralApi.get(`${inventoryApiUrlV2}/statistics`).then(({ data }) => {
     const { devices_by_status }: { devices_by_status: Record<DeviceAuthState, DeviceTierLimits> } = data;
-    Object.entries(devices_by_status).map(([status, countsPerTier]) => dispatch(actions.setDevicesCountByStatus({ countsPerTier, status })));
+    Object.entries(devices_by_status).map(([status, countsPerTier]) =>
+      dispatch(actions.setDevicesCountByStatus({ countsPerTier, status: status as DeviceAuthState }))
+    );
     return;
   })
 );
@@ -534,6 +536,7 @@ export const getTestDeviceCount = createAppAsyncThunk(`${sliceName}/getTestDevic
 
 type SetDeviceListStatePayload = {
   fetchAuth?: boolean;
+  filterSelection?: DeviceFilter[];
   forceRefresh?: boolean;
   shouldSelectDevices?: boolean;
 } & Partial<DeviceListState>;
@@ -1014,7 +1017,7 @@ export const setDeviceConfig = createAppAsyncThunk(
       .then(() => Promise.resolve(dispatch(getDeviceConfig(deviceId))))
 );
 type ApplyDeviceConfigPayload = {
-  config: DeviceConfiguration;
+  config: ManagementApiConfiguration;
   configDeploymentConfiguration: NewConfigurationDeployment;
   deviceId: string;
   isDefault: boolean;

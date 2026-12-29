@@ -37,8 +37,8 @@ type UseSessionProps = {
 };
 
 type MessageProps = {
-  body?: Uint8Array;
-  props: Record<string, string | number>;
+  body?: string | Uint8Array;
+  props?: Record<string, string | number>;
   typ: string;
 };
 

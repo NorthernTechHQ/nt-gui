@@ -62,7 +62,7 @@ export const getDeviceIdentityAttributes = createSelector(
 );
 
 export const getDeviceCountsByStatus = createSelector([getDevicesByStatus], byStatus =>
-  Object.values(DEVICE_STATES).reduce<Record<DeviceAuthState, number>>(
+  Object.values(DEVICE_STATES).reduce<Record<DeviceAuthState | 'total', number>>(
     (accu, deviceState) => {
       const { counts } = byStatus[deviceState];
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -72,7 +72,7 @@ export const getDeviceCountsByStatus = createSelector([getDevicesByStatus], bySt
       accu.total = accu.total + count;
       return accu;
     },
-    { total: 0 }
+    { accepted: 0, pending: 0, preauthorized: 0, rejected: 0, total: 0 }
   )
 );
 
@@ -106,8 +106,8 @@ export const getGroupData = createSelector([getGroupsByIdWithoutUngrouped], grou
   return { createdGroup, hasDynamicGroups, groups };
 });
 
-type SelectorGroup = DeviceGroup & { groupId: string };
-type SelectorGroups = { dynamic: SelectorGroup[]; static: SelectorGroup[]; ungrouped: SelectorGroup[] };
+type SelectorGroup = DeviceGroup & { groupId: string; name: string };
+export type SelectorGroups = { dynamic: SelectorGroup[]; static: SelectorGroup[]; ungrouped: SelectorGroup[] };
 
 export const getGroups = createSelector([getGroupsById], groupsById => {
   const groupNames = Object.keys(groupsById).sort();

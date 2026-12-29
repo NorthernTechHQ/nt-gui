@@ -11,12 +11,12 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { PreAuthSet, SelectAttribute } from '@northern.tech/types/MenderTypes';
+import type { PreAuthSet, Scope, SelectAttribute } from '@northern.tech/types/MenderTypes';
 
 import type { DEVICE_STATES, FilterOperator } from '../constants';
 import { ATTRIBUTE_SCOPES, DEVICE_FILTERING_OPTIONS } from '../constants';
 
-export const emptyFilter = { key: null, value: '', operator: DEVICE_FILTERING_OPTIONS.$eq.key as FilterOperator, scope: 'inventory' };
+export const emptyFilter = { key: null, value: '', operator: DEVICE_FILTERING_OPTIONS.$eq.key as FilterOperator, scope: 'inventory' as Scope };
 
 // see https://github.com/mendersoftware/go-lib-micro/tree/master/ws
 //     for the description of proto_header and the consts
@@ -51,7 +51,7 @@ export const DEVICE_CONNECT_STATES = {
   connected: 'connected',
   disconnected: 'disconnected',
   unknown: 'unknown'
-};
+} as const;
 
 export const dateTimeAttributes: SelectAttribute[] = ['check_in_time', 'created_ts', 'updated_ts'].map(attribute => ({
   attribute,
