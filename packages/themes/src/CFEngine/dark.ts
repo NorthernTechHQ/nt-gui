@@ -237,7 +237,7 @@ export const dark: ThemeOptions = {
             border: 'none !important'
           },
           '&.MuiOutlinedInput-root': {
-            '&:hover fieldset': {
+            '&:hover:not(.Mui-focused, .Mui-disabled, .Mui-error) fieldset': {
               border: `1px solid ${palette.primary.border}`
             }
           }

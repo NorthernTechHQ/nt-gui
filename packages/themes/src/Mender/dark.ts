@@ -59,9 +59,10 @@ export const dark: ThemeOptions = {
           [`& .${outlinedInputClasses.notchedOutline}`]: {
             borderColor: 'rgba(255, 255, 255, 0.42)'
           },
-          [`&:hover .${outlinedInputClasses.notchedOutline}`]: {
-            borderColor: 'rgba(255, 255, 255, 0.65)'
-          },
+          [`&:hover:not(.${outlinedInputClasses.focused}, .${outlinedInputClasses.disabled}, .${outlinedInputClasses.error}) .${outlinedInputClasses.notchedOutline}`]:
+            {
+              borderColor: 'rgba(255, 255, 255, 0.65)'
+            },
           [`&.${outlinedInputClasses.disabled} .${outlinedInputClasses.notchedOutline}`]: {
             borderColor: 'rgba(255, 255, 255, 0.42)'
           }
