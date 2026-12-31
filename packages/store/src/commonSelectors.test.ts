@@ -15,7 +15,7 @@ import { defaultState } from '@/testUtils';
 import { describe, expect, it } from 'vitest';
 
 import { getFilterAttributes } from './commonSelectors';
-import { DEVICE_FILTERING_OPTIONS } from './constants';
+import { ATTRIBUTE_SCOPES, DEVICE_FILTERING_OPTIONS } from './constants';
 
 describe('getFilterAttributes selector', () => {
   const state = {
@@ -33,7 +33,9 @@ describe('getFilterAttributes selector', () => {
       ...defaultState.users,
       globalSettings: {
         ...defaultState.users.globalSettings,
-        previousFilters: [{ key: 'mender-orchestrator-manifest.version', operator: DEVICE_FILTERING_OPTIONS.$eq.key, scope: 'inventory', value: 'v1' }]
+        previousFilters: [
+          { key: 'mender-orchestrator-manifest.version', operator: DEVICE_FILTERING_OPTIONS.$eq.key, scope: ATTRIBUTE_SCOPES.inventory, value: 'v1' }
+        ]
       }
     }
   };

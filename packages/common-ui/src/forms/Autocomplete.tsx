@@ -21,6 +21,7 @@ import { Autocomplete } from '@mui/material';
 type AutocompleteBaseProps<T> = AutocompleteProps<T, false, false, true>;
 
 export type ControlledAutoCompleteProps<T, TFieldValues extends FieldValues = FieldValues> = {
+  disableClearable?: boolean;
   freeSolo?: boolean;
   name: Path<TFieldValues>;
   /** ignored - the form controller provides the change handler */
@@ -29,9 +30,10 @@ export type ControlledAutoCompleteProps<T, TFieldValues extends FieldValues = Fi
   onInputChange?: AutocompleteBaseProps<T>['onInputChange'];
   renderInput: (params: AutocompleteRenderInputParams & { inputRef: RefCallBack }) => ReactNode;
   rules?: ControllerProps<TFieldValues, Path<TFieldValues>>['rules'];
-} & Omit<AutocompleteBaseProps<T>, 'freeSolo' | 'onChange' | 'onInputChange' | 'renderInput' | 'value'>;
+} & Omit<AutocompleteBaseProps<T>, 'disableClearable' | 'freeSolo' | 'onChange' | 'onInputChange' | 'renderInput' | 'value'>;
 
 export const ControlledAutoComplete = <T, TFieldValues extends FieldValues = FieldValues>({
+  disableClearable,
   freeSolo,
   name,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -63,7 +65,16 @@ export const ControlledAutoComplete = <T, TFieldValues extends FieldValues = Fie
             ? { freeSolo: true, inputValue: (value ?? '') as string, onInputChange: onInputChangeHandler }
             : { value: (value ?? null) as T | null, onChange: onChangeHandler }
         ) as Partial<AutocompleteBaseProps<T>>;
-        return <Autocomplete<T, false, false, true> handleHomeEndKeys {...field} {...modeProps} renderInput={wrappedRenderInput} {...remainder} />;
+        return (
+          <Autocomplete<T, false, false, true>
+            handleHomeEndKeys
+            {...field}
+            {...modeProps}
+            disableClearable={disableClearable as false | undefined}
+            renderInput={wrappedRenderInput}
+            {...remainder}
+          />
+        );
       }}
     />
   );

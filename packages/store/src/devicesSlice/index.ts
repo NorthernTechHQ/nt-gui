@@ -84,14 +84,14 @@ export type Device = BackendDeviceAuth &
     connect_status?: ConnectionState['status'];
     connect_updated_ts?: string;
     deploymentsCount?: number;
-    deviceDeployments?: DeviceDeployment;
+    deviceDeployments?: DeviceDeployment[];
     etag?: string;
     group?: string;
     id: string;
     isNew?: boolean;
     isOffline?: boolean;
     monitors?: MonitorConfiguration[];
-    status: Status;
+    status: Status['status'];
     twinsByIntegration?: Record<string, DeviceState & { twinError?: string }>;
   };
 export type DeviceFilter = {

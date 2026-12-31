@@ -514,7 +514,9 @@ export const getDeviceInfo = createAppAsyncThunk(`${sliceName}/getDeviceInfo`, (
 export const getAllDeviceCounts = createAppAsyncThunk(`${sliceName}/getAllDeviceCounts`, (_, { dispatch }) =>
   GeneralApi.get(`${inventoryApiUrlV2}/statistics`).then(({ data }) => {
     const { devices_by_status }: { devices_by_status: Record<DeviceAuthState, DeviceTierLimits> } = data;
-    Object.entries(devices_by_status).map(([status, countsPerTier]) => dispatch(actions.setDevicesCountByStatus({ countsPerTier, status })));
+    Object.entries(devices_by_status).map(([status, countsPerTier]) =>
+      dispatch(actions.setDevicesCountByStatus({ countsPerTier, status: status as DeviceAuthState }))
+    );
     return;
   })
 );
@@ -535,6 +537,7 @@ export const getTestDeviceCount = createAppAsyncThunk(`${sliceName}/getTestDevic
 
 type SetDeviceListStatePayload = {
   fetchAuth?: boolean;
+  filterSelection?: DeviceFilter[];
   forceRefresh?: boolean;
   shouldSelectDevices?: boolean;
 } & Partial<DeviceListState>;
@@ -1015,7 +1018,7 @@ export const setDeviceConfig = createAppAsyncThunk(
       .then(() => Promise.resolve(dispatch(getDeviceConfig(deviceId))))
 );
 type ApplyDeviceConfigPayload = {
-  config: DeviceConfiguration;
+  config: ManagementApiConfiguration;
   configDeploymentConfiguration: NewConfigurationDeployment;
   deviceId: string;
   isDefault: boolean;
@@ -1078,19 +1081,20 @@ export const setTestDeviceStatus = createAppAsyncThunk(
 
 type DeviceTwinPayload = { deviceId: string; integration: Integration };
 export const getDeviceTwin = createAppAsyncThunk(`${sliceName}/getDeviceTwin`, ({ deviceId, integration }: DeviceTwinPayload, { dispatch, getState }) => {
-  let providerResult = {};
-  return GeneralApi.get<DeviceState>(`${iotManagerBaseURL}/devices/${deviceId}/state`)
+  let twins: Record<string, DeviceState> = {};
+  let twinError = '';
+  return GeneralApi.get<Record<string, DeviceState>>(`${iotManagerBaseURL}/devices/${deviceId}/state`)
     .then(({ data }) => {
-      providerResult = { ...data, twinError: '' };
+      twins = data;
     })
     .catch(err => {
-      providerResult = {
-        twinError: `There was an error getting the ${EXTERNAL_PROVIDER[integration.provider].twinTitle.toLowerCase()} for device ${deviceId}. ${err}`
-      };
+      twinError = `There was an error getting the ${EXTERNAL_PROVIDER[integration.provider].twinTitle.toLowerCase()} for device ${deviceId}. ${err}`;
     })
     .finally(() => {
       const device = getDeviceByIdSelector(getState(), deviceId);
-      Promise.resolve(dispatch(actions.receivedDevice({ ...device, twinsByIntegration: { ...device.twinsByIntegration, ...providerResult } })));
+      const twinsByIntegration = { ...device.twinsByIntegration, ...twins };
+      twinsByIntegration[integration.id!] = { ...twinsByIntegration[integration.id!], twinError };
+      Promise.resolve(dispatch(actions.receivedDevice({ ...device, twinsByIntegration })));
     });
 });
 
@@ -1112,7 +1116,10 @@ export const setDeviceTwin = createAppAsyncThunk(
         const { [integration.id!]: currentState = {} } = twinsByIntegration;
         return Promise.resolve(
           dispatch(
-            actions.receivedDevice({ ...device, twinsByIntegration: { ...twinsByIntegration, [integration.id!]: { ...currentState, desired: settings } } })
+            actions.receivedDevice({
+              ...device,
+              twinsByIntegration: { ...twinsByIntegration, [integration.id!]: { ...currentState, desired: settings, twinError: '' } }
+            })
           )
         );
       })

@@ -11,7 +11,7 @@
 //    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //    See the License for the specific language governing permissions and
 //    limitations under the License.
-import type { AuditLog as AuditLogEvent } from '@northern.tech/types/types.gen';
+import type { AuditLog as AuditLogEvent, Scope } from '@northern.tech/types/types.gen';
 import type { DeviceIssueOption } from '@northern.tech/utils/constants';
 import { attributeDuplicateFilter, getDemoDeviceAddress as getDemoDeviceAddressHelper } from '@northern.tech/utils/helpers';
 import { createSelector } from '@reduxjs/toolkit';
@@ -98,6 +98,8 @@ export const getUserCapabilities = createSelector([getUserRoles, getIsServicePro
   };
 });
 
+export type UserCapabilities = ReturnType<typeof getUserCapabilities>;
+
 export const getTenantCapabilities = createSelector(
   [getFeatures, getOrganization, getIsEnterprise],
   (
@@ -130,6 +132,8 @@ export const getTenantCapabilities = createSelector(
     };
   }
 );
+
+export type FilterAttributeOption = { category: string; key: string; priority: number; scope: Scope; value: string };
 
 export const getFilterAttributes = createSelector(
   [getGlobalSettings, getFilteringAttributes],
@@ -177,7 +181,7 @@ export const getFilterAttributes = createSelector(
       firstRequestAttribute,
       ...systemAttributes.map(item => ({ key: item, value: item, scope: ATTRIBUTE_SCOPES.system, category: ATTRIBUTE_SCOPE_LABELS.default, priority: 4 }))
     ];
-    return attributeDuplicateFilter(attributes, 'key');
+    return attributeDuplicateFilter(attributes, 'key') as FilterAttributeOption[];
   }
 );
 

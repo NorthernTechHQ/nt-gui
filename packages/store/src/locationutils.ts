@@ -349,7 +349,7 @@ type AuditlogsPageState = {
 
 type AuditlogsExtras = { today: string; tonight: string };
 
-export const formatAuditlogs = ({ pageState }: { pageState: AuditlogsPageState }, { today, tonight }: AuditlogsExtras): string => {
+export const formatAuditlogs = ({ pageState }: { pageState: AuditlogsPageState }, { today, tonight }: Partial<AuditlogsExtras>): string => {
   const { detail, endDate, startDate, type, user } = pageState;
   let params = new URLSearchParams();
   let userId = user as string | undefined;
