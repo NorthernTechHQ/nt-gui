@@ -1,5 +1,22 @@
 ---
-## 0.12.1 - 2026-12-23
+## 0.13.0 - 2026-12-31
+
+
+
+### New features
+
+#### common-ui
+
+- Added broader action support in snackbars ([MEN-10255](https://northerntech.atlassian.net/browse/MEN-10255)) ([436cdc7](https://github.com/NorthernTechHQ/nt-gui/commit/436cdc78b5791dd34ae2f277db9c2903a023cce7)) by @mzedel
+
+---
+### All tickets resolved in this release
+
+| Ticket |
+|---|
+| [MEN-10255](https://northerntech.atlassian.net/browse/MEN-10255) |
+
+## @northern.tech/common-ui-0.12.1 - 2026-12-23
 
 
 
