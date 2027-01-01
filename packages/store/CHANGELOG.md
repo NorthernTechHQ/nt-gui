@@ -1,22 +1,61 @@
 ---
-## [0.53.1](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/store-0.53.0...@northern.tech/store-0.53.1) (2026-12-23)
+## 0.54.0 - 2026-12-31
 
 
-### Bug Fixes
 
-* **store:** add package directory to repository metadata ([0428b5b](https://github.com/NorthernTechHQ/nt-gui/commit/0428b5b4d7de79028b32065a8034043725419e0a))
+### New features
 
-## [0.53.0](https://github.com/NorthernTechHQ/nt-gui/compare/@northern.tech/store-0.52.0...@northern.tech/store-0.53.0) (2026-12-21)
+#### store
+
+- Added broader action support in snackbars ([MEN-10255](https://northerntech.atlassian.net/browse/MEN-10255)) ([81bef4b](https://github.com/NorthernTechHQ/nt-gui/commit/81bef4b35efdde17a61bbb679ae8ac0516c79bd1)) by @mzedel
+- Link to the affected content in success notifications ([4306acd](https://github.com/NorthernTechHQ/nt-gui/commit/4306acd4467fe2923d9958f73f0c3fd20539f71c)) by @mzedel
+
+---
+### All tickets resolved in this release
+
+| Ticket |
+|---|
+| [MEN-10255](https://northerntech.atlassian.net/browse/MEN-10255) |
+
+## @northern.tech/store-0.53.1 - 2026-12-23
 
 
-### Features
 
-* **store:** align deployment retrieval notifications w/ devices ([434e4b8](https://github.com/NorthernTechHQ/nt-gui/commit/434e4b8e1472b0e5c159cdb5401a1c923d20b328))
-* **store:** make snack notifications disappear by default ([544ac30](https://github.com/NorthernTechHQ/nt-gui/commit/544ac305062e16dc313b91fa32d2d84cc826bcb6))
-* **store:** marked error notifications accordingly ([607b695](https://github.com/NorthernTechHQ/nt-gui/commit/607b695930164eafa8a06d40b51cc5c25c842af8))
-* **utils:** removed now unused retry timer helpers ([9acfc1f](https://github.com/NorthernTechHQ/nt-gui/commit/9acfc1f53d3fb4fc46553ea93b59e03634e5b652))
+### Bug fixes
 
-## 0.52.0 - 2026-12-10
+#### store
+
+- Add package directory to repository metadata ([0428b5b](https://github.com/NorthernTechHQ/nt-gui/commit/0428b5b4d7de79028b32065a8034043725419e0a)) by @mineralsfree
+## @northern.tech/store-0.53.0 - 2026-12-21
+
+
+
+### New features
+
+#### store
+
+- Marked error notifications accordingly ([MEN-10254](https://northerntech.atlassian.net/browse/MEN-10254)) ([607b695](https://github.com/NorthernTechHQ/nt-gui/commit/607b695930164eafa8a06d40b51cc5c25c842af8)) by @mzedel
+- Make snack notifications disappear by default ([MEN-10253](https://northerntech.atlassian.net/browse/MEN-10253)) ([544ac30](https://github.com/NorthernTechHQ/nt-gui/commit/544ac305062e16dc313b91fa32d2d84cc826bcb6)) by @mzedel
+- Align deployment retrieval notifications w/ devices ([434e4b8](https://github.com/NorthernTechHQ/nt-gui/commit/434e4b8e1472b0e5c159cdb5401a1c923d20b328)) by @mzedel
+#### utils
+
+- Removed now unused retry timer helpers ([9acfc1f](https://github.com/NorthernTechHQ/nt-gui/commit/9acfc1f53d3fb4fc46553ea93b59e03634e5b652)) by @mzedel
+
+### Dependency updates
+
+#### deps
+
+- Update development-dependencies ([a39ba26](https://github.com/NorthernTechHQ/nt-gui/commit/a39ba264dd276d06d14dc3507b20b6bc510c6c78)) by @renovate-ring[bot]
+
+---
+### All tickets resolved in this release
+
+| Ticket |
+|---|
+| [MEN-10254](https://northerntech.atlassian.net/browse/MEN-10254) |
+| [MEN-10253](https://northerntech.atlassian.net/browse/MEN-10253) |
+
+## @northern.tech/store-0.52.0 - 2026-12-10
 
 
 
